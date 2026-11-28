@@ -7,6 +7,8 @@
 name: automerge-docs
 
 on:
+  # zizmor: ignore[dangerous-triggers] - no checkout or PR code execution; the job only
+  # reads the PR file list through the API and guards to same-repo, non-draft PRs.
   pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review]
 
