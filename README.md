@@ -21,6 +21,6 @@ Push to `main`. `.github/workflows/deploy.yml` builds and publishes `dist` to Gi
 
 ## Links
 
-- Issues: https://github.com/nathwn12/nathwn12.github.io/issues
-- Live: https://nathwn12.github.io
+- Issues: [https://github.com/nathwn12/nathwn12.github.io/issues](https://github.com/nathwn12/nathwn12.github.io/issues)
+- Live: [https://nathwn12.github.io](https://nathwn12.github.io)
 - Licence: [LICENSE](LICENSE)
