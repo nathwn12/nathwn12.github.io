@@ -17,13 +17,13 @@ const CLAIMS: Readonly<Record<string, string>> = {
   "oc-collections": "The OpenCode family, installable one at a time.",
   "oc-templates": "A plugin and an MCP server in one package.",
   "my-chromium-extensions": "Extensions that live unpacked, close to the browser.",
-  slowburn: "Practice loops that remember where you stopped.",
   "spotify-playlist-to-youtube": "A public playlist, moved without an API key.",
   potflix: "What plays locally, shown on the card.",
   "arc-installer": "Theme, repair, revert — one clean round trip.",
   "aimp-discord-presence": "Local playback, published as presence.",
   "vencord-bootstrap": "One line to install, repair, or dry-run.",
   bytefry: "Offline image crush, entirely on the machine.",
+  "nstack-fleet": "One policy, every repository, behind one checkup command.",
 };
 
 /** One owner for the tool count: the hand case note in projects.ts. */
@@ -48,8 +48,6 @@ const DETAILS: Readonly<Record<string, string>> = {
     "A v2 plugin and a stdio entry in one package, completing the protocol handshake with no SDK in the dependency tree.",
   "my-chromium-extensions":
     "Four manifests in one workspace; the presence reporters hand watch state to a native host because a browser cannot open the Discord pipe itself.",
-  slowburn:
-    "A-B points and slow/reverb settings persist per track. It is a Tauri desktop build of a fork he maintains, not a wrapper around someone else's release.",
   "spotify-playlist-to-youtube":
     "A portable executable over a loopback backend. Each track gets a ledger row with its reason, and the landed count is read back from the new playlist.",
   potflix:
@@ -62,6 +60,8 @@ const DETAILS: Readonly<Record<string, string>> = {
     "Detects stable, PTB, Canary and Development installs, then pulls the official engine at run time so the driver never pins a stale copy.",
   bytefry:
     "A WinForms window around WebView2 with the page's network policy closed; save and copy refuse while a render is still in flight.",
+  "nstack-fleet":
+    "One checkup entry loads detector-matched checks; --slow adds Go vet and Clippy as advisory text, and release-audit stays a separate command.",
 };
 
 /** The only technology tokens a tier-B meta cell may add. Chosen from the
@@ -180,7 +180,7 @@ const harnessRow: ShowcaseRow = {
   language: null,
   lifetime: null,
   pushedAt: null,
-  // The harness is the lead's own addition, not one of the 16 public repos,
+  // The harness is the lead's own addition, not a probe-backed public repo,
   // so it has no machine summary and keeps its authored claim.
   seeded: false,
   seed: false,

@@ -1,6 +1,6 @@
 ---
 project: nathwn12.github.io
-one_line: Explore the portfolio and resume in a terminal-themed single page ÔÇö TypeScript.
+one_line: Explore the portfolio and resume in a terminal-themed single page — TypeScript.
 stack: [TypeScript]
 status: draft
 since: 2026-04
@@ -23,12 +23,11 @@ The portfolio and record of Nathaniel Nikolai Ladero, a C# and .NET backend deve
 - [my-chromium-extensions](ai/my-chromium-extensions.json) · [markdown](ai/my-chromium-extensions.md)
 - [nathwn12](ai/nathwn12.json) · [markdown](ai/nathwn12.md)
 - [nathwn12.github.io](ai/nathwn12.github.io.json) · [markdown](ai/nathwn12.github.io.md)
+- [nstack-fleet](ai/nstack-fleet.json) · [markdown](ai/nstack-fleet.md)
 - [oc-collections](ai/oc-collections.json) · [markdown](ai/oc-collections.md)
 - [oc-templates](ai/oc-templates.json) · [markdown](ai/oc-templates.md)
-- [pear-slowed-reverb](ai/pear-slowed-reverb.json) · [markdown](ai/pear-slowed-reverb.md)
 - [potflix](ai/potflix.json) · [markdown](ai/potflix.md)
 - [puppet](ai/puppet.json) · [markdown](ai/puppet.md)
-- [slowburn](ai/slowburn.json) · [markdown](ai/slowburn.md)
 - [spotify-playlist-to-youtube](ai/spotify-playlist-to-youtube.json) · [markdown](ai/spotify-playlist-to-youtube.md)
 - [vencord-bootstrap](ai/vencord-bootstrap.json) · [markdown](ai/vencord-bootstrap.md)
 <!-- /docs:ai-card-index -->

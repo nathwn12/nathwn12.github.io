@@ -12,7 +12,7 @@ capabilities: []
 limits: []
 updated: 2026-11-22
 draft: true
-measured: 2026-11-28
+measured: 2026-11-30
 stale: true
 vanished: false
 ---
@@ -25,4 +25,4 @@ GitHub description: Browser automation and Windows computer use in one MCP serve
 
 npm: hand-mcp — 30-day 1816, all-time 1539 (snapshot 2026-11-25).
 
-Measured: repos 2026-11-28 · summaries 2026-11-28 · stats 2026-11-25. Schema nathwn12/ai-card/1.
+Measured: repos 2026-11-30 · summaries 2026-11-30 · stats 2026-11-25. Schema nathwn12/ai-card/1.

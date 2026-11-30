@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 /**
- * The site's machine description and the ledger's seeded copy come from one
- * committed snapshot: 16 summaries, 16 link lines, and every repo row that
- * has a summary speaking in its own words.
+ * The site's machine description and the ledger's seeded copy come from the
+ * committed snapshots: every eligible published repository is listed exactly
+ * once in dist/llms.txt, and no archived or retired repository is advertised.
+ * Eligibility is read from the account snapshot, never from a pinned count.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -12,6 +13,7 @@ import { describe, expect, test } from "vitest";
 import LedgerPage from "../src/components/LedgerPage";
 import { featuredRows, indexRows } from "../src/content/showcase";
 import summaries from "../src/content/ai-summaries.json";
+import probe from "../src/content/repos.probe.json";
 
 const root = resolve(import.meta.dirname, "..");
 const llms = readFileSync(resolve(root, "dist", "llms.txt"), "utf8");
@@ -20,17 +22,71 @@ const links = lines.filter((line) => line.startsWith("- ["));
 const html = renderToStaticMarkup(createElement(LedgerPage));
 const allRows = [...featuredRows, ...indexRows];
 
+/** The probe defines "published": public and not archived. */
+const eligible = probe.repos
+  .filter((repo) => repo.visibility === "PUBLIC" && repo.isArchived === false)
+  .map((repo) => repo.name)
+  .sort((a, b) => a.localeCompare(b));
+
+/** Explicit exclusions: retired or archived work stays out of active copy. */
+const RETIRED = ["slowburn", "pear-slowed-reverb", "craft-anything"];
+
+type SummaryRow = { repo: string; one_line: string; stack: string[] };
+
+function linkNames(source: string[]): string[] {
+  return source
+    .filter((line) => line.startsWith("- ["))
+    .map((line) => /^- \[([^\]]+)\]/.exec(line)?.[1] ?? "");
+}
+
+/** One validator, run against the committed file and against planted fixtures.
+ *  It checks the exact eligible set, one link and one summary per name, and
+ *  the exclusion of every retired entry — not just a count. */
+function linkProblems(
+  rows: SummaryRow[],
+  source: string[],
+  expected: string[] = eligible,
+): string[] {
+  const problems: string[] = [];
+  const want = [...expected].sort((a, b) => a.localeCompare(b));
+  const wantSet = new Set(want);
+  const names = linkNames(source);
+  if (new Set(names).size !== names.length) problems.push("duplicate link lines");
+  for (const name of want) if (!names.includes(name)) problems.push(`missing link: ${name}`);
+  for (const name of names) if (!wantSet.has(name)) problems.push(`ineligible link: ${name}`);
+
+  const summaryNames = rows.map((row) => row.repo);
+  if (new Set(summaryNames).size !== summaryNames.length) problems.push("duplicate summary rows");
+  for (const name of want) {
+    if (!summaryNames.includes(name)) problems.push(`missing summary: ${name}`);
+  }
+  for (const name of summaryNames) {
+    if (!wantSet.has(name)) problems.push(`ineligible summary: ${name}`);
+  }
+  for (const name of RETIRED) {
+    if (names.includes(name) || summaryNames.includes(name)) {
+      problems.push(`retired entry still listed: ${name}`);
+    }
+  }
+  return problems;
+}
+
 describe("the site's machine description", () => {
-  test("opens with an H1, a blockquote summary, then one line per repo", () => {
+  test("opens with an H1, a blockquote summary, then one link per eligible repo", () => {
     expect(lines[0]).toMatch(/^# /);
     expect(lines[1]).toBe("");
     expect(lines[2]).toMatch(/^> /);
     expect(lines[2]).toContain(summaries.measuredAt);
-    expect(links).toHaveLength(16);
+    expect(eligible.length).toBeGreaterThan(0);
+    expect(linkProblems(summaries.summaries, lines)).toEqual([]);
+    expect(links).toHaveLength(eligible.length);
   });
 
-  test("all 16 summary rows carry their own one-liner and stack", () => {
-    expect(summaries.summaries).toHaveLength(16);
+  test("every eligible repo has one summary with its own one-liner and stack", () => {
+    expect(summaries.summaries).toHaveLength(eligible.length);
+    expect(summaries.summaries.map((row) => row.repo).sort((a, b) => a.localeCompare(b))).toEqual(
+      eligible,
+    );
     for (const summary of summaries.summaries) {
       expect(summary.one_line.length).toBeGreaterThan(10);
       const line = links.find((item) => item.startsWith(`- [${summary.repo}]`));
@@ -82,5 +138,31 @@ describe("the ledger in each repo's own words", () => {
     const harness = allRows.find((row) => row.dir === "opencode-harness")!;
     expect(harness.seeded).toBe(false);
     expect(harness.claim).toBe("The public harness I drive every day.");
+  });
+});
+
+describe("RED PROOF: the eligibility guard rejects stale or missing links", () => {
+  test("an archived or retired repo is named, in either the snapshot or the links", () => {
+    const plantedRow: SummaryRow = {
+      repo: "slowburn",
+      one_line: "A retired app that must not be advertised.",
+      stack: ["TypeScript"],
+    };
+    expect(linkProblems([...summaries.summaries, plantedRow], lines)).toContain(
+      "ineligible summary: slowburn",
+    );
+    const plantedLines = [
+      ...lines,
+      "- [slowburn](https://github.com/nathwn12/slowburn): A retired app (TypeScript)",
+    ];
+    expect(linkProblems(summaries.summaries, plantedLines)).toContain(
+      "ineligible link: slowburn",
+    );
+  });
+
+  test("a missing live link is named", () => {
+    const dropped = eligible[0]!;
+    const without = lines.filter((line) => !line.startsWith(`- [${dropped}]`));
+    expect(linkProblems(summaries.summaries, without)).toContain(`missing link: ${dropped}`);
   });
 });
