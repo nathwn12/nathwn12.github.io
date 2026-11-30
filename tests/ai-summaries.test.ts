@@ -17,6 +17,12 @@ import {
   writeRecordIfChanged,
 } from "../scripts/probe-repos.mjs";
 import committed from "../src/content/ai-summaries.json";
+import probe from "../src/content/repos.probe.json";
+
+/** The probe snapshot owns eligibility; no count is pinned in the test. */
+const eligibleCount = probe.repos.filter(
+  (repo) => repo.visibility === "PUBLIC" && repo.isArchived === false,
+).length;
 
 const tempDirs: string[] = [];
 afterEach(() => {
@@ -77,7 +83,7 @@ describe("the measurement", () => {
         repo === "hand" ? { status: 404, text: "" } : { status: 200, text: FRONT },
     });
     expect(notes).toContain("skip hand: ai/llms.txt not found (404)");
-    expect(record.summaries).toHaveLength(15);
+    expect(record.summaries).toHaveLength(eligibleCount - 1);
     expect(record.summaries.some((summary) => summary.repo === "hand")).toBe(false);
   });
 
@@ -111,7 +117,7 @@ describe("the committed snapshot write", () => {
       "utf8",
     );
     expect(serializeRecord(committed)).toBe(onDisk);
-    expect(committed.summaries).toHaveLength(16);
+    expect(committed.summaries).toHaveLength(eligibleCount);
   });
 
   test("a byte-identical measurement does not touch the file", () => {

@@ -1,5 +1,5 @@
 /**
- * Probe the 16 published `ai/llms.txt` machine summaries and record them.
+ * Probe the published `ai/llms.txt` machine summaries and record them.
  *
  * `src/content/ai-summaries.json` is the committed render source: this script
  * is the only writer, it fetches no network at render time, and it writes only

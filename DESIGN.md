@@ -142,7 +142,7 @@ aside 2 / band 4 is the geometry that holds. No content sits outside the field.
 
 One mono data line at measure left, above each title, exactly
 `NN / LABEL / VALUE / DATE`: Work 3 ENGAGEMENTS; Open Source the account's own
-public repo count from `repos.probe.json` (`16 REPOS` today, never the curated
+public repo count from `repos.probe.json` (`17 REPOS` at the 2026-11-30 probe, never the curated
 row count); Approach 5 STEPS; Contact OPEN. Every value is derived in
 `src/content/coordinates.ts` from committed data; its date is that value's
 measured date — the npm snapshot (2026-11-19) for three chapters, the repo

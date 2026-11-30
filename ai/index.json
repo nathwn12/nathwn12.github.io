@@ -2,11 +2,11 @@
   "schema": "nathwn12/ai-index/1",
   "owner": "nathwn12",
   "site": "https://nathwn12.github.io",
-  "publicRepos": 16,
-  "cards": 16,
+  "publicRepos": 17,
+  "cards": 15,
   "measuredAt": {
-    "repos": "2026-11-28",
-    "summaries": "2026-11-28",
+    "repos": "2026-11-30",
+    "summaries": "2026-11-30",
     "stats": "2026-11-25"
   },
   "repos": [
@@ -51,6 +51,11 @@
       "md": "ai/nathwn12.github.io.md"
     },
     {
+      "name": "nstack-fleet",
+      "json": "ai/nstack-fleet.json",
+      "md": "ai/nstack-fleet.md"
+    },
+    {
       "name": "oc-collections",
       "json": "ai/oc-collections.json",
       "md": "ai/oc-collections.md"
@@ -61,11 +66,6 @@
       "md": "ai/oc-templates.md"
     },
     {
-      "name": "pear-slowed-reverb",
-      "json": "ai/pear-slowed-reverb.json",
-      "md": "ai/pear-slowed-reverb.md"
-    },
-    {
       "name": "potflix",
       "json": "ai/potflix.json",
       "md": "ai/potflix.md"
@@ -74,11 +74,6 @@
       "name": "puppet",
       "json": "ai/puppet.json",
       "md": "ai/puppet.md"
-    },
-    {
-      "name": "slowburn",
-      "json": "ai/slowburn.json",
-      "md": "ai/slowburn.md"
     },
     {
       "name": "spotify-playlist-to-youtube",

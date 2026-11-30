@@ -2,7 +2,7 @@
 project: nathwn12.github.io
 repo: nathwn12.github.io
 url: https://github.com/nathwn12/nathwn12.github.io
-one_line: Explore the portfolio and resume in a terminal-themed single page ÔÇö TypeScript.
+one_line: Explore the portfolio and resume in a terminal-themed single page — TypeScript.
 stack: [TypeScript]
 topics: [TypeScript]
 language: TypeScript
@@ -12,17 +12,17 @@ capabilities: []
 limits: []
 updated: 2026-11-22
 draft: true
-measured: 2026-11-28
+measured: 2026-11-30
 stale: true
 vanished: false
 ---
 
 # nathwn12.github.io
 
-Explore the portfolio and resume in a terminal-themed single page ÔÇö TypeScript.
+Explore the portfolio and resume in a terminal-themed single page — TypeScript.
 
 GitHub description: Explore the portfolio and resume in a terminal-themed single page — TypeScript.
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-11-28 · summaries 2026-11-28 · stats 2026-11-25. Schema nathwn12/ai-card/1.
+Measured: repos 2026-11-30 · summaries 2026-11-30 · stats 2026-11-25. Schema nathwn12/ai-card/1.

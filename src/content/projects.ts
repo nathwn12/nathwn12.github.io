@@ -12,14 +12,15 @@ import { ProjectSchema } from "../types/models";
  * `src/content/repos.probe.json`, measured by
  * `node scripts/probe-repos.mjs` at build time, which reads the live account:
  * `gh repo list nathwn12 --limit 200` filtered to public and non-archived.
- * Sixteen repositories are public; thirteen are listed as case studies, the
- * profile README and this site are metadata entries, and one public fork is
- * deliberately omitted from the cards. That omission lives in
- * `OMITTED_FROM_CARDS` below together with its reason; the probe and the
- * inventory test both read it, so the check agrees with the policy without a
- * card that would link to work the repository does not carry. The inventory
- * test fails when this selection and the probe disagree, so a repository that
- * appears, leaves, or changes primary language cannot go unnoticed.
+ * After the 2026-11-30 probe, seventeen repositories are public and fifteen
+ * are published (public and not archived): thirteen are listed as case studies
+ * and the profile README and this site are metadata entries. Every published
+ * repository is covered, so `OMITTED_FROM_CARDS` is empty — a future omission
+ * must name the repository and its reason there; the probe reads the same list
+ * and the inventory test fails when this selection and the probe disagree, so
+ * a repository that appears, leaves, or changes primary language cannot go
+ * unnoticed. Slowburn and Pear are archived and stay in the historical stats
+ * record only, never in an active listing.
  *
  * Language order is a fact: `tech[0]` is the repository's primary language as
  * GitHub reports it. Any further language named belongs to the source.
@@ -35,15 +36,14 @@ import { ProjectSchema } from "../types/models";
  */
 
 /**
- * Public repositories deliberately omitted from the case-study cards, with the
- * reason: the Pear fork's local source is patched for slowed + reverb but does
- * not carry the advertised feature work, so a card would promise a capability
- * the published repository does not ship. This is the only list of that
- * omission. `scripts/probe-repos.mjs` reads it from this file when comparing
- * the account against the cards, and `tests/project-inventory.test.ts` imports
- * it. No archive band and no second list that can drift.
+ * Public, non-archived repositories deliberately omitted from the case-study
+ * cards, each with its reason. None are omitted today: Slowburn and Pear are
+ * archived, and an archived repository must never be listed here because the
+ * account no longer publishes it. This is the only list of an omission, read
+ * by `scripts/probe-repos.mjs` when it compares the account with the cards.
+ * No archive band and no second list that can drift.
  */
-export const OMITTED_FROM_CARDS = ["pear-slowed-reverb"] as const;
+export const OMITTED_FROM_CARDS = [] as const;
 
 export type Token = "accent" | "accent-2" | "accent-3" | "accent-4";
 
@@ -261,29 +261,6 @@ export const projects: ProjectLore[] = [
     ],
   },
   {
-    id: "07",
-    name: "Slowburn",
-    dir: "slowburn",
-    url: "https://github.com/nathwn12/slowburn",
-    kind: "App",
-    role: "Own brand",
-    year: "2026",
-    description:
-      "Music practice on Windows with Slow + Reverb and an A-B loop — no account required.",
-    tech: ["TypeScript", "Rust", "Tauri", "React", "TanStack Router"],
-    highlights: [
-      "A-B loop points live on the seek bar and save per track, auto-applying when the track reopens.",
-      "Slow and reverb stay set per track, with a one-click reset to dry.",
-      "A fork of Museeks; the Slow and Reverb UX, A-B repeat, queue, skins, and mini mode are this fork's own work.",
-    ],
-    accent: "accent-3",
-    stats: [
-      { label: "last shipped", value: "2026", accent: "accent-3" },
-      { label: "surface", value: "Windows desktop", accent: "accent-3" },
-      { label: "base", value: "fork of Museeks", accent: "accent-3" },
-    ],
-  },
-  {
     id: "08",
     name: "sp2yt",
     dir: "spotify-playlist-to-youtube",
@@ -420,6 +397,29 @@ export const projects: ProjectLore[] = [
       { label: "last shipped", value: "2026", accent: "accent-3" },
       { label: "filters", value: "five", accent: "accent-3" },
       { label: "network", value: "connect-src 'none'", accent: "accent-3" },
+    ],
+  },
+  {
+    id: "16",
+    name: "nstack-fleet",
+    dir: "nstack-fleet",
+    url: "https://github.com/nathwn12/nstack-fleet",
+    kind: "Tool",
+    role: "Own brand",
+    year: "2026",
+    description:
+      "One policy, every repository: detector-matched checks behind one checkup command, so a human does not re-read machine output by hand.",
+    tech: ["JavaScript", "Node.js"],
+    highlights: [
+      "One bin/checkup.mjs entry loads every bin/checks/*.mjs module and runs the checks whose detector matches the repository.",
+      "Default runs are fast-only; --slow adds go vet and cargo clippy as advisory text and never fails a run.",
+      "release-audit stays a separate command, not a checkup check.",
+    ],
+    accent: "accent-2",
+    stats: [
+      { label: "last shipped", value: "2026", accent: "accent-2" },
+      { label: "surface", value: "one checkup command", accent: "accent-2" },
+      { label: "policy", value: "detector-matched", accent: "accent-2" },
     ],
   },
 ];

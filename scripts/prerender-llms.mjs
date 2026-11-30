@@ -1,7 +1,7 @@
 /**
  * Emit the site's machine description from the same committed snapshot the
- * ledger renders. No network, no DOM: the 16 repo lines are the portfolio in
- * each repo's own words, with its stack beside it.
+ * ledger renders. No network, no DOM: one line per eligible published repo,
+ * with its stack beside it.
  *
  *   # Title
  *
@@ -18,6 +18,9 @@ const snapshot = path.join(root, "src", "content", "ai-summaries.json");
 const out = path.join(root, "dist", "llms.txt");
 
 const record = JSON.parse(await readFile(snapshot, "utf8"));
+const probe = JSON.parse(
+  await readFile(path.join(root, "src", "content", "repos.probe.json"), "utf8"),
+);
 const summaries = [...record.summaries].sort((a, b) => a.repo.localeCompare(b.repo));
 if (summaries.length === 0) {
   throw new Error("prerender-llms: committed ai-summaries.json has no summaries");
@@ -26,7 +29,7 @@ if (summaries.length === 0) {
 const lines = [
   "# Nathaniel Nikolai Ladero — open source",
   "",
-  `> Sixteen public repositories, each described in its own words. Rebuilt from the committed machine-summary snapshot measured ${record.measuredAt}.`,
+  `> ${probe.publicRepos} public repositories, each described in its own words. Rebuilt from the committed machine-summary snapshot measured ${record.measuredAt}.`,
   "",
   ...summaries.map(
     (summary) =>
