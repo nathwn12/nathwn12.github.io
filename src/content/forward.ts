@@ -41,7 +41,7 @@ export const forward: ForwardItem[] = [
     id: "fw-workflow",
     section: "workflow",
     title: "AI-assisted development workflow",
-    body: "Uses LM Studio, OpenCode, and Codex for coding, refactoring, investigative development, and prompt engineering. Local models include DeepSeek V4 Flash (9B, MTP), Gemma 4 (26B, A4B), and Qwen 3.8 (35B, A3B). When a local model is selected, inference runs locally; data handling for hosted tools depends on the service and configuration.",
+    body: "Agentic workflows with OpenCode and Codex, against local open-weight models: DeepSeek V4 Flash (9B, MTP), Gemma 4 (26B, A4B), and Qwen 3.8 (35B, A3B). Work covers tool calling, prompt and context design, refactoring, and investigative coding. When a local model is selected, inference runs locally; data handling for hosted tools depends on the service and configuration.",
     tech: [
       "LM Studio",
       "OpenCode",
@@ -55,8 +55,8 @@ export const forward: ForwardItem[] = [
     id: "fw-mcp",
     section: "feat",
     title: "MCP tool servers shipped",
-    body: "Puppet drives Windows desktop control and Gladius drives headless Chrome, each served over MCP from a native binary. The rea-shim launcher serves the upstream rea reverse-engineering tools over MCP from one launch line.",
-    tech: ["Puppet", "Gladius", "rea-shim", "MCP"],
+    body: "Hand gives an agent a headless browser and the Windows desktop in one Rust binary; Gladius drives headless Chrome over CDP; Puppet controls the desktop without stealing focus. Each is served over MCP from a native binary, and the rea-shim launcher serves the upstream rea tools over MCP from one line.",
+    tech: ["Hand", "Gladius", "Puppet", "rea-shim", "MCP", "CDP", "UIA"],
   },
   {
     id: "fw-plugins",

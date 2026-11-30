@@ -153,7 +153,7 @@ export const displayName = `${legalParts[0] ?? ""} ${legalParts[legalParts.lengt
 /** The h1's supporting sentence: who, and what the work was. One sentence,
     read as identity first and capability second — it names the company once. */
 export const standfirst =
-  "At Xentra Infotech Solutions, I spent three years building C#/.NET services for payments, cash management, and access control. I still build every day: solo public projects, frontend apps, and practical tools for AI-assisted development.";
+  "AI Forward Engineer. Three years of production C#/.NET backend work at Xentra Infotech Solutions — payments, cash management, and access control — and nearly a year building agentic systems in the open: three MCP servers, an agent harness, and a retrieval index. 40,000+ npm installs.";
 
 /** The system areas are named by the standfirst's own list; their count is read
     off that list, never typed as a separate figure. */

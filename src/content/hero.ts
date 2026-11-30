@@ -14,7 +14,7 @@
 /** The record band's opening sentence. It was the cover's headline; it is a
  *  sentence now, and the payment figure underneath it is what backs it. */
 export const recordOpener: string =
-  "Payment backends that hold up under production load.";
+  "Agentic systems that hold up in the real world.";
 
 /** The availability status line shown on the cover. */
 export const availability: string =

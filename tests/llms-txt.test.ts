@@ -72,11 +72,13 @@ function linkProblems(
 }
 
 describe("the site's machine description", () => {
-  test("opens with an H1, a blockquote summary, then one link per eligible repo", () => {
+  test("opens with an H1 and the candidate profile, then the repo index", () => {
     expect(lines[0]).toMatch(/^# /);
-    expect(lines[1]).toBe("");
-    expect(lines[2]).toMatch(/^> /);
-    expect(lines[2]).toContain(summaries.measuredAt);
+    expect(llms).toContain("## Open source repositories");
+    const index = lines.indexOf("## Open source repositories");
+    const summaryLine = lines.slice(index).find((line) => line.startsWith("> "));
+    expect(summaryLine).toBeDefined();
+    expect(summaryLine).toContain(summaries.measuredAt);
     expect(eligible.length).toBeGreaterThan(0);
     expect(linkProblems(summaries.summaries, lines)).toEqual([]);
     expect(links).toHaveLength(eligible.length);

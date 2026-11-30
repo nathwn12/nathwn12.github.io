@@ -23,6 +23,6 @@ Browser automation and Windows computer use in one MCP server: headless Chrome o
 
 GitHub description: Browser automation and Windows computer use in one MCP server: headless Chrome over CDP, native UI via UIA. Click, type, screenshot, test extensions - one Rust binary, no pointer steal.
 
-npm: hand-mcp — 30-day 1816, all-time 1539 (snapshot 2026-11-25).
+npm: hand-mcp — 30-day 2942, all-time 1816 (snapshot 2026-11-27).
 
-Measured: repos 2026-11-30 · summaries 2026-11-30 · stats 2026-11-25. Schema nathwn12/ai-card/1.
+Measured: repos 2026-11-30 · summaries 2026-11-30 · stats 2026-11-27. Schema nathwn12/ai-card/1.

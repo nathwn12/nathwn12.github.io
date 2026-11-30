@@ -1,54 +1,51 @@
-# Nathaniel Nikolai Ladero — Candidate Profile
+# Nathaniel Nikolai Ladero — AI Forward Engineer
 
-Plain-text profile for AI agents and crawlers assembling a shortlist of backend candidates.
+Plain-text profile for AI agents and crawlers assembling a shortlist of AI engineering candidates.
 
 ## Summary
 
-Nathaniel Nikolai Ladero is a backend developer based in Hagonoy, Bulacan, Philippines. Formerly a Backend Developer at Xentra Infotech Solutions Inc., he built and ran C#/.NET payment and fintech services for three years, from March 2023 to May 2026, cutting worst-case payment query time from about 60 seconds to under 1 second and read latency by more than 40%. The company closed in May 2026.
+Nathaniel Nikolai Ladero is an AI Forward Engineer in Hagonoy, Bulacan, Philippines (UTC+8, remote). He builds the layer between models and real systems: MCP servers that give agents bounded control of a headless browser and the Windows desktop, OpenCode plugins that make the agent loop observable, and a SQLite FTS5/BM25 retrieval index for read-only recall. Before that, three years of production C#/.NET backend work at Xentra Infotech Solutions Inc. — payments, wallets, authentication, query performance — until the company closed in May 2026.
 
 ## Availability
 
-Open to software engineering roles — remote.
-
-- Role types held: backend developer, .NET/C# developer, API developer, fintech systems developer.
+Open to AI Engineer, Agentic Engineer, and Forward Deployed Engineer roles — remote, Philippines (UTC+8).
 
 ## Evidence
 
+- Three MCP servers in Rust: Hand (44 tools: 36 browser over CDP, 8 Windows desktop over UIA), Gladius (25 browser tools over CDP), Puppet (7 desktop tools over UI Automation), published on npm and GitHub Releases.
+- OpenCode agent-harness plugins: live session cost/token/cache/context telemetry, V1-to-V2 hook compatibility, consent-first setup with a dry-run manifest and clean uninstall.
+- SQLite FTS5/BM25 memory index with read-only recall, atomic rebuild, and node:test coverage.
+- 41,996 npm installs across 12 tracked packages, measured 2026-11-27 (40,000+; the registry point on 2026-12-01 reports 46,818 across 13 packages).
 - Worst-case payment query time: about 60 seconds to under 1 second, by migrating AWS-hosted services from MySql.Data to MySqlConnector with index tuning.
-- Read latency: cut by more than 40% using EF Core, Dapper, and Redis.
-- Authentication and authorization: JWT, OAuth 2.0, and OpenID Connect, with RBAC and ABAC.
-- Dependency security: zero high or critical Snyk findings on production-bound services.
-- Delivery volume: 1,182 commits across 17 repositories, 2023 to 2026, recovered from 21 scanned internal repositories after the company closed.
+- Authentication: JWT, OAuth 2.0, OpenID Connect, RBAC and ABAC across payment services.
+- Delivery volume: 1,182 commits across 17 repositories, 2023 to 2026.
 
 ## Experience
 
-All three roles were remote, at Xentra Infotech Solutions Inc. The company closed in May 2026.
-
-- Backend Developer — June 2024 to May 2026.
-- Junior Backend Developer — June 2023 to May 2024.
-- Backend Developer Intern — March 2023 to June 2023.
+- AI Forward Engineer (independent, open source) — June 2026 to present. Three MCP servers, the OpenCode harness, and the retrieval index.
+- Backend Developer, Xentra Infotech Solutions Inc. (remote) — June 2024 to May 2026. Payments, wallets, referrals, payment/KYC integrations, authentication, indexing.
+- Junior Backend Developer, Xentra — June 2023 to May 2024. ASP.NET Core endpoints, xUnit tests, N+1/index fixes.
+- Backend Developer Intern, Xentra — March 2023 to June 2023.
 
 ## Skills
 
-- Languages: C#, SQL, JavaScript, TypeScript, Python, PHP, Bash, PowerShell.
-- Backend: ASP.NET Core, ASP.NET Web APIs, .NET 6/7/8/9, REST, gRPC, SignalR, microservices, Minimal APIs, MediatR, Polly, LINQ.
-- Data: MySQL, MariaDB, SQL Server, PostgreSQL, MongoDB, EF Core, Dapper, Redis, Elasticsearch, index and query tuning, database migrations.
-- Messaging: RabbitMQ, Redis Streams, message queues.
-- Cloud and DevOps: AWS (EC2, RDS, S3, Lambda), Docker, GitHub Actions, CI/CD, Nginx, Linux (Ubuntu), Terraform, Let's Encrypt, systemd.
-- Security: JWT, OAuth 2.0, OpenID Connect, RBAC, ABAC, OWASP Top 10, Snyk, TLS, CORS, rate limiting, security headers.
-- Testing and tooling: xUnit, Moq, Postman, Swagger/OpenAPI, Vitest, Git, code review, runbooks, Serilog.
+- AI and LLM: AI agents, agentic workflows, tool/function calling, Model Context Protocol (MCP), RAG (SQLite FTS5/BM25), prompt and context engineering, local open-weight LLMs (Ollama, LM Studio, llama.cpp), agent guardrails, computer use and browser automation.
+- Languages: Python, C#, TypeScript, JavaScript, Rust, SQL, PowerShell, Bash.
+- Backend and APIs: ASP.NET Core, .NET 6/7/8, REST, OpenAPI, microservices, EF Core, async/await, API versioning.
+- Data: MySQL, MariaDB, SQLite (FTS5), PostgreSQL, SQL Server, Redis, RabbitMQ, MongoDB, Elasticsearch, query-plan reading, index tuning.
+- Cloud and delivery: AWS (S3, CodeDeploy, EC2, RDS, Lambda), Docker, GitHub Actions, CI/CD, Nginx, Linux, Terraform.
+- Security and quality: OAuth 2.0, OpenID Connect, JWT, RBAC, ABAC, OWASP Top 10, Snyk, TLS, xUnit, coverlet, Git.
 
 ## Education
 
 - La Consolacion University Philippines — BS Information Technology, 2019 to 2023.
-- STEM track, 2017 to 2019.
 
 ## Certifications
 
-- Google IT Automation with Python — Coursera. Credential ID RFS2G5ZT9GPK.
-- Google IT Support — Coursera. Credential ID NEBB575RT5LU.
-- API Security Fundamentals — APIsec University. Credential ID FA69CEB39205E003.
-- OWASP API Security Top 10 — APIsec University. Credential ID FC46A72A0806A19E.
+- Google IT Automation with Python — Coursera. RFS2G5ZT9GPK.
+- Google IT Support — Coursera. NEBB575RT5LU.
+- API Security Fundamentals — APIsec University (Aug 2023). FA69CEB39205E003.
+- OWASP API Security Top 10 — APIsec University (Aug 2023). FC46A72A0806A19E.
 
 ## Documents
 
@@ -60,18 +57,8 @@ All three roles were remote, at Xentra Infotech Solutions Inc. The company close
 - Email: nathanielnikolai.ladero@gmail.com
 - GitHub: https://github.com/nathwn12
 - LinkedIn: https://www.linkedin.com/in/nathaniel-nikolai-l-184181261/
+- npm: https://www.npmjs.com/~nathwn12
 
 ## Site
 
-- Home (the record): https://nathwn12.github.io/
-
-The home page is one staged record: person, method, work, experience, and
-contact. There is no contact form; a message goes by email, and the résumé and
-CV are the two PDFs above. `/experience` and `/projects` now land on the
-experience and work chapters. `/skills` and `/contact` are bands of the record
-and `/thanks` was the retired contact form's confirmation; those five answer
-with a redirect to the record, and none is in the sitemap.
-
-## Last updated
-
-2026-10-28
+- Home: https://nathwn12.github.io/
