@@ -1,69 +1,69 @@
 {
   "source": "npm download-count API and GitHub GraphQL, measured by scripts/open-source-stats.mjs",
-  "generatedAt": "2026-11-28T15:15:55.041Z",
-  "snapshotDate": "2026-11-25",
-  "npmMonth": 22449,
-  "npmAllTime": 38642,
+  "generatedAt": "2026-11-30T22:10:12.602Z",
+  "snapshotDate": "2026-11-27",
+  "npmMonth": 25049,
+  "npmAllTime": 41996,
   "packages": [
     {
       "name": "puppet-mcp",
-      "month": 2517,
-      "allTime": 4879
+      "month": 2571,
+      "allTime": 5177
     },
     {
       "name": "gladius-mcp",
-      "month": 1742,
-      "allTime": 3550
+      "month": 1778,
+      "allTime": 3782
     },
     {
       "name": "@nathwn12/janua",
-      "month": 2901,
-      "allTime": 2693
+      "month": 3456,
+      "allTime": 2901
     },
     {
       "name": "@nathwn12/oc-bifrost",
-      "month": 1320,
-      "allTime": 6229
+      "month": 1296,
+      "allTime": 6471
     },
     {
       "name": "oc-flight-deck",
-      "month": 3370,
-      "allTime": 9571
+      "month": 3227,
+      "allTime": 9850
     },
     {
       "name": "oc-harness-setup",
-      "month": 1425,
-      "allTime": 3186
+      "month": 1306,
+      "allTime": 3393
     },
     {
       "name": "oc-plugin-view",
-      "month": 951,
-      "allTime": 759
+      "month": 978,
+      "allTime": 951
     },
     {
       "name": "oc-talk",
-      "month": 4505,
-      "allTime": 3997
+      "month": 4898,
+      "allTime": 4505
     },
     {
       "name": "rea-shim",
-      "month": 1139,
-      "allTime": 2239
+      "month": 1202,
+      "allTime": 2387
     },
     {
       "name": "hand-mcp",
-      "month": 1816,
-      "allTime": 1539
+      "month": 2942,
+      "allTime": 1816
     },
     {
       "name": "oc-phone-link",
-      "month": 294,
-      "allTime": 0
+      "month": 881,
+      "allTime": 294
     },
     {
       "name": "oc-title",
-      "month": 469,
-      "allTime": 0
+      "month": 514,
+      "allTime": 469
     }
   ],
   "github": {

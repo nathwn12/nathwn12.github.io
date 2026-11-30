@@ -1,19 +1,14 @@
 /**
- * Emit the site's machine description from the same committed snapshot the
- * ledger renders. No network, no DOM: one line per eligible published repo,
- * with its stack beside it.
- *
- *   # Title
- *
- *   > Summary, with the snapshot date.
- *
- *   - [repo](url): one_line (stack)
+ * Emit the site's machine description: the candidate profile in public/llms.txt,
+ * then one line per eligible published repo from the committed snapshots.
+ * No network, no DOM; the profile and the snapshot stay the only sources.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
+const profile = path.join(root, "public", "llms.txt");
 const snapshot = path.join(root, "src", "content", "ai-summaries.json");
 const out = path.join(root, "dist", "llms.txt");
 
@@ -27,16 +22,20 @@ if (summaries.length === 0) {
 }
 
 const lines = [
-  "# Nathaniel Nikolai Ladero — open source",
+  (await readFile(profile, "utf8")).trimEnd(),
   "",
-  `> ${probe.publicRepos} public repositories, each described in its own words. Rebuilt from the committed machine-summary snapshot measured ${record.measuredAt}.`,
+  "## Open source repositories",
+  "",
+  `> ${probe.publicRepos} public repositories, each described in its own words. Machine-summary snapshot measured ${record.measuredAt}.`,
   "",
   ...summaries.map(
     (summary) =>
       `- [${summary.repo}](https://github.com/nathwn12/${summary.repo}): ${summary.one_line} (${summary.stack.join(", ")})`,
   ),
   "",
+  "Profile updated 2026-12-01.",
+  "",
 ];
 
 await writeFile(out, lines.join("\n"), "utf8");
-console.log(`OK: prerendered dist/llms.txt with ${summaries.length} repo links`);
+console.log(`OK: prerendered dist/llms.txt with the profile and ${summaries.length} repo links`);

@@ -116,10 +116,10 @@ export const projects: ProjectLore[] = [
     role: "Own brand",
     year: "2026",
     description:
-      "One MCP server for the headless browser and the Windows desktop: 35 tools over one stdio connection, with the browser and desktop engines compiled into a single Rust binary.",
+      "One MCP server for the headless browser and the Windows desktop: 44 tools over one stdio connection, with the browser and desktop engines compiled into a single Rust binary.",
     tech: ["Rust", "MCP stdio", "CDP", "Win32", "UIA"],
     highlights: [
-      "35 MCP tools on one stdio connection: 28 browser_* (owned headless Chromium over CDP) and 7 desktop_* (background-safe Windows, no cursor movement, no focus steal, no clipboard write).",
+      "44 MCP tools on one stdio connection: 36 browser_* (owned headless Chromium over CDP) and 8 desktop_* (background-safe Windows, no cursor movement, no focus steal, no clipboard write).",
       "The browser and desktop engines are compiled in: one binary, one process, one version string, versus two servers and two connections.",
       "Adds over the standalone engines: wheel and drag as trusted input, click button and clickCount, element and clip screenshots with png/jpeg/webp, isolated browser contexts, cross-origin frames by frame id.",
       "Evidence: independent verifier, 19 of 20 paths byte-identical to the frozen record, pointer tests 6/6, discovery 7/7, desktop no-steal 12/12 under site isolation, full suite exit 0, live calls through the published package.",
@@ -128,7 +128,7 @@ export const projects: ProjectLore[] = [
     accent: "accent-2",
     stats: [
       { label: "last shipped", value: "2026", accent: "accent-2" },
-      { label: "tools", value: "35 MCP tools", accent: "accent-2" },
+      { label: "tools", value: "44 MCP tools", accent: "accent-2" },
       { label: "connections", value: "one stdio", accent: "accent-2" },
     ],
   },

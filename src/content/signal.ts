@@ -58,7 +58,7 @@ const packages: SignalPackage[] = downloads.packages.map((item) => {
  *  hand-mcp's release week and the harness he drives daily, both from the
  *  committed content record. */
 const milestones = [
-  "hand-mcp published this week",
+  "hand-mcp: browser and desktop in one binary",
   "the OpenCode harness, driven daily",
 ];
 

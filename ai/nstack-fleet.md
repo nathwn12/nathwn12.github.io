@@ -25,4 +25,4 @@ GitHub description: One policy, every repository: the checkers that stop a human
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-11-30 · summaries 2026-11-30 · stats 2026-11-25. Schema nathwn12/ai-card/1.
+Measured: repos 2026-11-30 · summaries 2026-11-30 · stats 2026-11-27. Schema nathwn12/ai-card/1.
