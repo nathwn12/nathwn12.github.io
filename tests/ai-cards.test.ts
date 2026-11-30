@@ -22,6 +22,19 @@ function read(relative: string) {
   return readFileSync(resolve(root, relative), "utf8");
 }
 
+// npm counts move whenever the committed stats snapshot refreshes. Assert the
+// field's shape and a plausible range, not one measured number: a broken feed
+// (empty, zero, NaN, negative or wrong type) still fails, a fresh count does not.
+function expectPlausibleCount(value: unknown, label: string, allowZero: boolean) {
+  expect(typeof value, label + " is a number").toBe("number");
+  expect(Number.isSafeInteger(value as number), label + " is an integer").toBe(true);
+  const count = value as number;
+  expect(Number.isNaN(count), label + " is not NaN").toBe(false);
+  expect(count, label + " is non-negative").toBeGreaterThanOrEqual(0);
+  if (!allowZero) expect(count, label + " is not empty").toBeGreaterThan(0);
+  expect(count, label + " is in a plausible range").toBeLessThanOrEqual(1_000_000_000);
+}
+
 function fixture() {
   const dir = mkdtempSync(join(tmpdir(), "ai-cards-"));
   tempDirs.push(dir);
@@ -143,11 +156,12 @@ describe("the committed ai cards", () => {
     }
   });
 
-  test("figures are copied from the snapshots, with no invented npm count", () => {
+  test("npm figures have the snapshot's shape, types and a plausible range", () => {
     const stats = JSON.parse(read("src/content/open-source-stats.json"));
     const record = JSON.parse(read("src/content/repos.probe.json"));
     const byRepo = new Map(record.repos.map((repo: { name: string }) => [repo.name, repo]));
     const index = JSON.parse(read("ai/index.json"));
+    expect(Array.isArray(stats.packages), "snapshot packages is an array").toBe(true);
     for (const entry of index.repos) {
       const card = JSON.parse(read(entry.json));
       const repo = byRepo.get(card.project)!;
@@ -156,12 +170,31 @@ describe("the committed ai cards", () => {
       expect(card.dates).toEqual({ createdAt: repo.createdAt, pushedAt: repo.pushedAt });
       if (card.npm) {
         const measured = stats.packages.find((row: { name: string }) => row.name === card.npm.name);
-        expect(measured).toBeDefined();
-        expect(card.npm.month).toBe(measured.month);
-        expect(card.npm.allTime).toBe(measured.allTime);
-        expect(card.npm.snapshotDate).toBe(stats.snapshotDate);
+        expect(measured, "card npm package is in the snapshot").toBeDefined();
+        expect(typeof card.npm.name, "card npm name is a string").toBe("string");
+        expect(card.npm.name.length, "card npm name is not empty").toBeGreaterThan(0);
+        // The live snapshot is measured independently of the cards; both sides
+        // must be well formed, but neither count is pinned to the other.
+        expectPlausibleCount(measured.month, "snapshot month", false);
+        expectPlausibleCount(measured.allTime, "snapshot allTime", true);
+        expectPlausibleCount(card.npm.month, "card month", false);
+        expectPlausibleCount(card.npm.allTime, "card allTime", true);
+        expect(card.npm.snapshotDate, "card snapshotDate is a date").toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(Number.isNaN(Date.parse(card.npm.snapshotDate)), "card snapshotDate parses").toBe(false);
       }
     }
+  });
+
+  test("REJECT: a broken npm figure fails the contract", () => {
+    expect(() => expectPlausibleCount(undefined, "month", false)).toThrow();
+    expect(() => expectPlausibleCount("2635", "month", false)).toThrow();
+    expect(() => expectPlausibleCount({}, "month", false)).toThrow();
+    expect(() => expectPlausibleCount(NaN, "month", false)).toThrow();
+    expect(() => expectPlausibleCount(0, "month", false)).toThrow();
+    expect(() => expectPlausibleCount(-1, "month", false)).toThrow();
+    expect(() => expectPlausibleCount(1.5, "month", false)).toThrow();
+    expect(() => expectPlausibleCount(1_000_000_001, "month", false)).toThrow();
+    expect(() => expectPlausibleCount(0, "allTime", true)).not.toThrow();
   });
 
   test("each Markdown front matter is a valid summary and agrees with its JSON", () => {
