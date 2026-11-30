@@ -123,7 +123,7 @@ export default function LedgerPage() {
   const [active, setActive] = useState<string>("work");
 
   useEffect(() => {
-    document.title = `${name} — event horizon`;
+    document.title = `${name} — AI Forward Engineer`;
   }, []);
 
   useEffect(() => {

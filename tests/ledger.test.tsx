@@ -1002,7 +1002,7 @@ describe("the stripped floor", () => {
     expect(indexHtml).toContain('href="/fonts/newsreader-latin-var.woff2"');
     expect(indexHtml).toContain('as="font"');
     expect(indexHtml).toContain("crossorigin");
-    expect(indexHtml).toContain("<title>Nathaniel Nikolai Ladero — event horizon</title>");
+    expect(indexHtml).toContain("<title>Nathaniel Nikolai Ladero — AI Forward Engineer</title>");
   });
 
   test("tokens carry the committed palette, space scale and motion", () => {
@@ -1126,7 +1126,7 @@ describe("the stripped floor", () => {
   test("only the hero display shortens; the legal name stays everywhere else", () => {
     expect(name).toBe("Nathaniel Nikolai Ladero");
     expect(displayName).toBe("Nathaniel Ladero");
-    expect(indexHtml).toContain("<title>Nathaniel Nikolai Ladero — event horizon</title>");
+    expect(indexHtml).toContain("<title>Nathaniel Nikolai Ladero — AI Forward Engineer</title>");
     for (const meta of [
       'property="og:title" content="Nathaniel Nikolai Ladero',
       'name="twitter:title" content="Nathaniel Nikolai Ladero',
