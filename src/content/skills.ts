@@ -57,8 +57,8 @@ export const GROUP_NOTES: Record<string, string> = {
   "Cloud/DevOps": "Cloud infrastructure, containers, and release automation.",
   "Security & Auth":
     "Identity, access policy, dependency safety, and transport security.",
-  "AI-Assisted Development":
-    "AI-assisted development and local open-weight model workflows.",
+  "AI & Agentic Systems":
+    "Agents, MCP, retrieval, and the local-model workflow.",
   "Testing & Tools":
     "Testing, documentation, version control, and operational review.",
 };
@@ -154,7 +154,7 @@ export const repos: RepoGroup[] = [
   {
     fork: "community",
     repo: "community/ai",
-    label: "AI-Assisted Development",
+    label: "AI & Agentic Systems",
     packages: [
       { name: "OpenCode", slug: "opencode", version: "-", description: "Command-line coding agent", tier: "DAILY" },
       { name: "Codex", slug: "codex", version: "-", description: "Coding agent", tier: "DAILY" },

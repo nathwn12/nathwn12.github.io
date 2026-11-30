@@ -40,7 +40,7 @@ export const forward: ForwardItem[] = [
   {
     id: "fw-workflow",
     section: "workflow",
-    title: "AI-assisted development workflow",
+    title: "Agentic development workflow",
     body: "Agentic workflows with OpenCode and Codex, against local open-weight models: DeepSeek V4 Flash (9B, MTP), Gemma 4 (26B, A4B), and Qwen 3.8 (35B, A3B). Work covers tool calling, prompt and context design, refactoring, and investigative coding. When a local model is selected, inference runs locally; data handling for hosted tools depends on the service and configuration.",
     tech: [
       "LM Studio",

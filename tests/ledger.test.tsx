@@ -205,7 +205,7 @@ describe("the content survives the strip", () => {
       expect(work).toContain(row.lifetime!.toLocaleString("en-US"));
       expect(work).toContain(row.language);
     }
-    // The evidenced count is 35 in projects.ts, not the lead's suggested 40.
+    // The evidenced count is 44 in projects.ts, not the lead's suggested 40.
     const toolCount = projects
       .find((project) => project.dir === "hand")
       ?.stats.find((stat) => stat.label === "tools")?.value;
@@ -216,22 +216,23 @@ describe("the content survives the strip", () => {
 
   test("Work carries the commit record; the npm evidence stays in Open Source", () => {
     const work = html.slice(html.indexOf('id="work"'), html.indexOf('id="oss"'));
-    const evidence = [
-      ...signal.packages.map((item) => item.month.toLocaleString("en-US")),
+    const lifetime = [
       signal.allTime.toLocaleString("en-US"),
-      signal.month.toLocaleString("en-US"),
-      "last 30 days",
+      ...signal.packages.map((item) => item.allTime.toLocaleString("en-US")),
     ];
-    for (const figure of evidence) {
+    for (const figure of lifetime) {
       expect(work).not.toContain(figure);
     }
     expect(work).not.toContain('class="spark"');
     expect(work).toContain(figures.commits!);
 
     const oss = html.slice(html.indexOf('id="oss"'), html.indexOf('id="method"'));
-    for (const figure of evidence) {
+    for (const figure of lifetime) {
       expect(oss).toContain(figure);
     }
+    expect(oss).toContain("lifetime");
+    expect(oss).not.toContain("last 30 days");
+    expect(oss).not.toContain('class="spark"');
   });
 
   test("the shelf keeps every real repository link", () => {
@@ -701,9 +702,7 @@ describe("the Work consequence", () => {
 
   test("the hero role names the work and keeps the status line", () => {
     expect(systemArea).toBe("payment and cash-management services");
-    expect(heroRoleLine).toBe(
-      "Backend developer · payment and cash-management services",
-    );
+    expect(heroRoleLine).toBe("AI Forward Engineer · agentic systems");
     expect(html).toContain(`<p>${heroRoleLine}</p>`);
     expect(html).not.toContain("Backend systems, then the tools around them.");
     expect(html).toContain(statusLine);
@@ -748,7 +747,7 @@ describe("the Work zero seal", () => {
 });
 
 describe("chapter placement on the field", () => {
-  test("Open Source stacks the monthly figure in the band; the strip is full", () => {
+  test("Open Source stacks the lifetime figure in the band; the strip is full", () => {
     const css = read("src/styles/ledger.css");
     expect(css).toMatch(/\.sa \.top \{[^}]*grid-column:\s*band-start \/ field-end/);
     expect(css).toMatch(/\.sa \.top \{[^}]*flex-direction:\s*column/);
@@ -758,8 +757,8 @@ describe("chapter placement on the field", () => {
       html.indexOf('id="oss"'),
       html.indexOf('id="method"'),
     );
-    // Both npm figures stay in-band; the coordinate now counts repositories.
-    expect(ossSection.match(/class="count-up figure"/g) ?? []).toHaveLength(2);
+    // The lifetime npm figure stays in-band; the 30-day figure is gone.
+    expect(ossSection.match(/class="count-up figure"/g) ?? []).toHaveLength(1);
     expect(ossSection.indexOf('class="top"')).toBeLessThan(
       ossSection.indexOf('class="strip"'),
     );
