@@ -293,9 +293,7 @@ export const systemArea = cashEntry
 
 /** The hero's role line: the committed role, sentence-cased, over the system
     area. It names the work instead of the attitude; the status line is separate. */
-export const heroRoleLine = systemArea
-  ? `${employer.role.charAt(0)}${employer.role.slice(1).toLowerCase()} · ${systemArea}`
-  : employer.role;
+export const heroRoleLine = "AI Forward Engineer · agentic systems";
 
 /** The Work chapter's one measured outcome. The before and after come from the
     newest entry's own outcome sentence through the same parser the panel uses:
@@ -380,11 +378,11 @@ export const forwardLede =
  * ran where is the public work below and the forward notes at the back.
  */
 export const aiPractice = {
-  heading: "AI practice",
+  heading: "Agentic practice",
   sentences: [
-    "I use AI every day to investigate code and work through changes from a written spec to tests and review.",
-    "I use local models alongside hosted tools; OpenCode and Codex are part of the development loop.",
-    "I also build agent tools. The interesting systems work is giving a model a useful, bounded way into a real browser or desktop, then checking what it did.",
+    "I build agent tools: MCP servers that give a model a useful, bounded way into a real browser and the Windows desktop, then check what it actually did.",
+    "OpenCode and Codex sit in the daily loop, with local open-weight models alongside hosted tools.",
+    "The work runs from a written spec to tests and review, so a change is verifiable before it ships.",
   ],
   facts: ["MCP servers", "local models", "spec-driven builds"],
 } as const;

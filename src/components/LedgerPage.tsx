@@ -2,7 +2,7 @@ import { Fragment, useEffect, useState, type ReactNode } from "react";
 import HorizonVideo from "./HorizonVideo";
 import ZeroSeal from "./ZeroSeal";
 import WitnessMark from "./WitnessMark";
-import { CountUp, Heatmap, Sparkline } from "./Instruments";
+import { CountUp, Heatmap } from "./Instruments";
 import {
   employer,
   experience,
@@ -320,11 +320,7 @@ export default function LedgerPage() {
           <div className="top">
             <div>
               <CountUp value={signal.allTime} className="figure" />
-              <div className="flabel">npm downloads / all time</div>
-            </div>
-            <div>
-              <CountUp value={signal.month} className="figure" />
-              <div className="flabel">npm downloads / last 30 days</div>
+              <div className="flabel">npm installs / lifetime</div>
             </div>
           </div>
 
@@ -343,8 +339,7 @@ export default function LedgerPage() {
                     </Fragment>
                   ))}
                 </div>
-                <Sparkline values={item.daily} />
-                <div className="pval">{item.month.toLocaleString("en-US")}</div>
+                <div className="pval">{item.allTime.toLocaleString("en-US")}</div>
               </div>
             ))}
           </div>
