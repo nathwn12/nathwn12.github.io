@@ -157,9 +157,13 @@ describe("the content survives the strip", () => {
     expect(css).toMatch(/\.sa \.heat \.heatmap \{[^}]*flex-wrap:\s*wrap/);
   });
 
-  test("the npm strip trades columns for cell width and breaks only at tokens", () => {
+  test("the npm strip divides evenly and breaks only at tokens", () => {
     const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.sa \.strip \{[^}]*grid-template-columns:\s*repeat\(auto-fit, minmax\(110px, 1fr\)\)/);
+    // Twelve cells in 6 / 4 / 2 columns: every row is full at every breakpoint.
+    expect(css).toMatch(/\.sa \.strip \{[^}]*grid-template-columns:\s*repeat\(6, minmax\(0, 1fr\)\)/);
+    expect(css).toMatch(/@media \(max-width: 1100px\)[\s\S]*?\.sa \.strip \{[^}]*repeat\(4, minmax/);
+    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?\.sa \.strip \{[^}]*repeat\(2, minmax/);
+    expect(css).not.toMatch(/auto-fit/);
     expect(css).toMatch(/\.sa \.pname \{[^}]*overflow-wrap:\s*normal/);
     expect(css).toMatch(/\.sa \.pname \{[^}]*word-break:\s*normal/);
     expect(css).toMatch(/\.sa \.pname \{[^}]*hyphens:\s*none/);
@@ -231,7 +235,8 @@ describe("the content survives the strip", () => {
       expect(oss).toContain(figure);
     }
     expect(oss).toContain("lifetime");
-    expect(oss).toContain("30-day trajectory");
+    expect(oss).toContain("What this counts");
+    expect(oss).not.toContain("30-day trajectory");
     expect(oss).not.toContain("last 30 days");
     expect(oss).toMatch(/class="spark\b/);
   });
@@ -750,7 +755,7 @@ describe("the Work zero seal", () => {
 describe("chapter placement on the field", () => {
   test("Open Source stacks the lifetime figure in the band; the strip is full", () => {
     const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.sa \.top \{[^}]*grid-column:\s*band-start \/ field-end/);
+    expect(css).toMatch(/\.sa \.top \{[^}]*grid-column:\s*measure-start \/ field-end/);
     expect(css).toMatch(/\.sa \.top \{[^}]*flex-direction:\s*column/);
     expect(css).toMatch(/\.sa \.figure \{[^}]*text-align:\s*right/);
     expect(css).toMatch(/\.sa \.strip \{[^}]*grid-column:\s*measure-start \/ field-end/);

@@ -318,11 +318,11 @@ export default function LedgerPage() {
           <p className="intro">{workShelfIntro}</p>
 
           <div className="top">
-            <div className="trajectory">
-              <div className="flabel">30-day trajectory</div>
-              <Sparkline values={signal.trajectory} className="trajectory-line" />
+            <div className="counts-for">
+              <div className="flabel">What this counts</div>
+              <p className="counts-line">Lifetime installs across {signal.packages.length} npm packages — each strip below traces its own recent movement.</p>
             </div>
-            <div>
+            <div className="lifetime">
               <CountUp value={signal.allTime} className="figure" />
               <div className="flabel">npm installs / lifetime</div>
             </div>

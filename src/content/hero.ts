@@ -18,4 +18,4 @@ export const recordOpener: string =
 
 /** The availability status line shown on the cover. */
 export const availability: string =
-  "Open to software engineering roles — remote.";
+  "Open to AI engineering and forward-deployed roles — remote.";
