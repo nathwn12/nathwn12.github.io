@@ -231,8 +231,9 @@ describe("the content survives the strip", () => {
       expect(oss).toContain(figure);
     }
     expect(oss).toContain("lifetime");
+    expect(oss).toContain("30-day trajectory");
     expect(oss).not.toContain("last 30 days");
-    expect(oss).not.toContain('class="spark"');
+    expect(oss).toMatch(/class="spark\b/);
   });
 
   test("the shelf keeps every real repository link", () => {

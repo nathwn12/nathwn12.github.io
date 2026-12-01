@@ -37,7 +37,7 @@ if (!handTools) throw new Error("showcase.ts: hand tool count is missing");
  *  warm on the work itself, and free of any figure another chapter owns. */
 const DETAILS: Readonly<Record<string, string>> = {
   hand:
-    `Published this week. The browser engine drives Chromium over CDP and the desktop engine works in the background without moving the pointer or stealing focus — ${handTools} tools my own harness calls every day.`,
+    `Published in November 2026. The browser engine drives Chromium over CDP and the desktop engine works in the background without moving the pointer or stealing focus — ${handTools} my own harness calls every day.`,
   puppet:
     "Six narrow tools, each target-locked to a window revalidated before every call. Clipboard writes are refused unless explicitly allowed.",
   gladius:

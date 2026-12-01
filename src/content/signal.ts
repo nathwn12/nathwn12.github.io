@@ -53,6 +53,12 @@ const packages: SignalPackage[] = downloads.packages.map((item) => {
   };
 });
 
+const trajectory = Array.from(
+  { length: Math.max(0, ...packages.map((item) => item.daily.length)) },
+  (_, index) =>
+    packages.reduce((total, item) => total + (item.daily[index] ?? 0), 0),
+);
+
 /** The wide strip's curated line: non-figure milestones only. A number here
  *  would restate signal's own daily windows, so the notes name the work —
  *  hand-mcp's release week and the harness he drives daily, both from the
@@ -72,6 +78,7 @@ export const signal = {
   allTime: downloads.total,
   month,
   packages,
+  trajectory,
   cells,
   activityText: activitySummary(cells),
   github: {
