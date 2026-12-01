@@ -16,7 +16,7 @@ import { signal, specLines } from "../src/content/signal";
 import { featuredRows, indexRows, metaOf, workShelfIntro } from "../src/content/showcase";
 import probe from "../src/content/repos.probe.json";
 import { CONTACT_EMAIL } from "../src/lib/contact";
-import { publicRepoCount } from "../src/lib/repo-probe";
+import { publishedRepoCount, publicRepoCount } from "../src/lib/repo-probe";
 import { coldRead, coordinates } from "../src/content/coordinates";
 
 const root = resolve(import.meta.dirname, "..");
@@ -159,10 +159,13 @@ describe("the content survives the strip", () => {
 
   test("the npm strip divides evenly and breaks only at tokens", () => {
     const css = read("src/styles/ledger.css");
-    // Twelve cells in 6 / 4 / 2 columns: every row is full at every breakpoint.
-    expect(css).toMatch(/\.sa \.strip \{[^}]*grid-template-columns:\s*repeat\(6, minmax\(0, 1fr\)\)/);
-    expect(css).toMatch(/@media \(max-width: 1100px\)[\s\S]*?\.sa \.strip \{[^}]*repeat\(4, minmax/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?\.sa \.strip \{[^}]*repeat\(2, minmax/);
+    // A prime count divides into no column grid, so the strip wraps as flex and
+    // the remainder row shares the width: no cell is ever stranded by a hole.
+    expect(css).toMatch(/\.sa \.strip \{[^}]*display:\s*flex/);
+    expect(css).toMatch(/\.sa \.strip \{[^}]*flex-wrap:\s*wrap/);
+    expect(css).toMatch(/\.sa \.strip \.cell \{[^}]*flex:\s*1 1 0/);
+    expect(css).toMatch(/@media \(max-width: 1100px\)[\s\S]*?\.sa \.strip \.cell \{[^}]*calc\(25%/);
+    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?\.sa \.strip \.cell \{[^}]*calc\(50%/);
     expect(css).not.toMatch(/auto-fit/);
     expect(css).toMatch(/\.sa \.pname \{[^}]*overflow-wrap:\s*normal/);
     expect(css).toMatch(/\.sa \.pname \{[^}]*word-break:\s*normal/);
@@ -184,11 +187,10 @@ describe("the content survives the strip", () => {
     expect(html).toContain(signal.ticker.join(" · "));
   });
 
-  test("the ledger has three tier-A rows and eleven tier-B rows", () => {
+  test("the ledger has three tier-A rows and the rest as tier-B", () => {
     expect(featuredRows).toHaveLength(3);
-    expect(indexRows).toHaveLength(11);
     expect(html.match(/class="tier-a"/g) ?? []).toHaveLength(3);
-    expect(html.match(/class="tier-b"/g) ?? []).toHaveLength(11);
+    expect(html.match(/class="tier-b"/g) ?? []).toHaveLength(indexRows.length);
     expect(html.match(/class="card"/g) ?? []).toHaveLength(0);
     expect(html.match(/class="item"/g) ?? []).toHaveLength(0);
   });
@@ -243,9 +245,14 @@ describe("the content survives the strip", () => {
 
   test("the shelf keeps every real repository link", () => {
     const work = html.slice(html.indexOf('id="oss"'), html.indexOf('id="method"'));
-    expect(work).toContain("opencode-harness");
-    expect(work).toContain("The public harness I drive every day.");
-    expect(work.match(/target="_blank"/g) ?? []).toHaveLength(14);
+    expect(work.match(/target="_blank"/g) ?? []).toHaveLength(featuredRows.length + indexRows.length);
+    // Every card must point at a repository the account still publishes: the
+    // harness went private, so its card is gone rather than a 404.
+    const published = new Set(probe.repos.map((repo) => repo.name));
+    for (const row of [...featuredRows, ...indexRows]) {
+      expect(published.has(row.dir)).toBe(true);
+    }
+    expect(work).not.toContain("opencode-harness");
   });
 
   test("the shelf is one ruled ledger, never boxed cards", () => {
@@ -498,7 +505,7 @@ describe("the 12-column field law", () => {
 describe("the coordinate and margin lines", () => {
   const stamps = [
     ["work", "01", "Work", `${experience.length} ENGAGEMENTS`],
-    ["oss", "02", "Open Source", `${probe.publicRepos} REPOS`],
+    ["oss", "02", "Open Source", `${probe.publishedRepos} REPOS`],
     ["method", "03", "Approach", `${specLines.length} STEPS`],
     ["contact", "04", "Contact", "OPEN"],
   ] as const;
@@ -525,8 +532,8 @@ describe("the coordinate and margin lines", () => {
   });
 
   test("the Open Source coordinate is the account's public repo count", () => {
-    expect(publicRepoCount(probe)).toBe(probe.publicRepos);
-    expect(coordinates.oss.value).toBe(`${probe.publicRepos} REPOS`);
+    expect(publishedRepoCount(probe)).toBe(probe.publishedRepos);
+    expect(coordinates.oss.value).toBe(`${probe.publishedRepos} REPOS`);
     expect(coordinates.oss.date).toBe(probe.measuredAt);
   });
 
@@ -534,8 +541,12 @@ describe("the coordinate and margin lines", () => {
     expect(() => publicRepoCount({ measuredAt: probe.measuredAt, repos: probe.repos })).toThrow(
       /publicRepos is missing or invalid/,
     );
+    expect(publicRepoCount(probe)).toBe(probe.publicRepos);
     expect(() => publicRepoCount({ ...probe, publicRepos: -1 })).toThrow(
       /publicRepos is missing or invalid/,
+    );
+    expect(() => publishedRepoCount({ ...probe, publishedRepos: -1 })).toThrow(
+      /publishedRepos is missing or invalid/,
     );
   });
 
@@ -606,7 +617,7 @@ describe("the corrected record", () => {
     expect(html).toContain(workShelfIntro);
     expect(html).not.toContain("his own harness");
     expect(html).toContain("my own harness");
-    expect(html).toContain("The public harness I drive every day.");
+    expect(html).not.toContain("opencode-harness");
   });
 
   test("the Work dates and prose use typographic punctuation", () => {
@@ -1206,7 +1217,7 @@ describe("the lead's pixel-pass residuals", () => {
     expect(coordinates.oss.margin).toContain(`measured ${probe.measuredAt.replace(/-/g, "\u2011")}`);
     expect(coordinates.oss.margin).not.toContain(probe.measuredAt);
     expect(coordinates.oss.margin).toContain(
-      `${probe.publicRepos} public, ${featuredRows.length + indexRows.length} shown`,
+      `${probe.publishedRepos} public, ${featuredRows.length + indexRows.length} shown`,
     );
     // The coordinate line and the bake-date stamp still print the raw values.
     expect(html).toContain(probe.measuredAt);

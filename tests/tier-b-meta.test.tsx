@@ -87,13 +87,9 @@ describe("one honest meta cell per tier-B row", () => {
     }
   });
 
-  test("the ten repo rows and the harness each produce one derived value", () => {
-    const repoRows = indexRows.filter((row) => row.dir !== "opencode-harness");
-    expect(repoRows).toHaveLength(10);
-    expect(repoRows.filter((row) => metaOf(row).endsWith(" installs"))).toHaveLength(1);
-    expect(repoRows.filter((row) => !metaOf(row).endsWith(" installs"))).toHaveLength(9);
-    expect(metaOf(indexRows.find((row) => row.dir === "opencode-harness")!)).toBe(
-      "OpenCode",
-    );
+  test("every index row produces one derived value", () => {
+    expect(indexRows).toHaveLength(10);
+    expect(indexRows.filter((row) => metaOf(row).endsWith(" installs"))).toHaveLength(1);
+    expect(indexRows.filter((row) => !metaOf(row).endsWith(" installs"))).toHaveLength(9);
   });
 });

@@ -26,7 +26,7 @@ const lines = [
   "",
   "## Open source repositories",
   "",
-  `> ${probe.publicRepos} public repositories, each described in its own words. Machine-summary snapshot measured ${record.measuredAt}.`,
+  `> ${probe.publishedRepos} public repositories, each described in its own words. Machine-summary snapshot measured ${record.measuredAt}.`,
   "",
   ...summaries.map(
     (summary) =>

@@ -130,7 +130,8 @@ describe("the committed ai cards", () => {
       .map((repo: { name: string }) => repo.name)
       .sort();
     expect(index.schema).toBe("nathwn12/ai-index/1");
-    expect(index.publicRepos).toBe(record.publicRepos);
+    // The index carries the published count: archived public repos are not work.
+    expect(index.publicRepos).toBe(record.publishedRepos);
     expect(index.cards).toBe(published.length);
     expect(index.repos.map((row: { name: string }) => row.name)).toEqual(published);
     for (const name of published) {

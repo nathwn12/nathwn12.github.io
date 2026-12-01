@@ -172,7 +172,13 @@ export async function collectDownloads(
   for (const name of packages) {
     const allTime = await fetchPackageDownloads(name, through, fetcher);
     const daily = await fetchPackageDaily(name, fetcher);
-    results.push({ ...allTime, daily: daily.days });
+    // Published inside the unsettled buffer: the lifetime window is empty by
+    // definition, and the package's whole life sits inside the 30-day window,
+    // so that measured total IS its lifetime. Zero would print "no installs"
+    // under a live sparkline.
+    const downloads =
+      allTime.downloads === 0 && daily.total > 0 ? daily.total : allTime.downloads;
+    results.push({ ...allTime, downloads, daily: daily.days });
   }
   const total = results.reduce((sum, item) => sum + item.downloads, 0);
   if (!Number.isSafeInteger(total)) {

@@ -27,7 +27,7 @@ function fixture(measuredAt = "2026-11-22") {
   mkdirSync(content, { recursive: true });
   writeFileSync(
     join(content, "repos.probe.json"),
-    JSON.stringify({ measuredAt, publicRepos: 16, repos: [] }),
+    JSON.stringify({ measuredAt, publicRepos: 16, publishedRepos: 15, repos: [] }),
     "utf8",
   );
   writeFileSync(

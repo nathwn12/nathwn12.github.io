@@ -135,7 +135,7 @@ export function buildCards({ repos, summaries, stats, projects }) {
     schema: INDEX_SCHEMA,
     owner: "nathwn12",
     site: "https://nathwn12.github.io",
-    publicRepos: repos.publicRepos,
+    publicRepos: repos.publishedRepos,
     cards: cards.length,
     measuredAt,
     repos: cards.map((card) => ({

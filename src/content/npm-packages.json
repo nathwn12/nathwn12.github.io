@@ -1,14 +1,15 @@
 [
-  "puppet-mcp",
-  "gladius-mcp",
   "@nathwn12/janua",
   "@nathwn12/oc-bifrost",
+  "gladius-mcp",
+  "hand-mcp",
+  "oc-discord-rpc",
   "oc-flight-deck",
   "oc-harness-setup",
+  "oc-phone-link",
   "oc-plugin-view",
   "oc-talk",
-  "rea-shim",
-  "hand-mcp",
-  "oc-phone-link",
-  "oc-title"
+  "oc-title",
+  "puppet-mcp",
+  "rea-shim"
 ]

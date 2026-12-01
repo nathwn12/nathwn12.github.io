@@ -12,7 +12,7 @@ capabilities: []
 limits: []
 updated: 2026-11-22
 draft: true
-measured: 2026-11-30
+measured: 2026-12-01
 stale: true
 vanished: false
 ---
@@ -21,8 +21,8 @@ vanished: false
 
 Give your AI agent a real headless browser to test, screenshot, and check layout.
 
-GitHub description: Give your AI agent a real headless browser to test, screenshot, and check layout.
+GitHub description: Give agents a headless browser over MCP/CDP to test, screenshot, and check layout — no Node or Playwright in the runtime.
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-11-30 · summaries 2026-11-30 · stats 2026-11-27. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-01 · summaries 2026-11-30 · stats 2026-11-28. Schema nathwn12/ai-card/1.
