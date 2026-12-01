@@ -112,6 +112,7 @@ function measure() {
       "gh repo list nathwn12 --limit 200 --json " + FIELDS.join(","),
     accountCommand: "gh api users/nathwn12 --jq .public_repos",
     publicRepos,
+    publishedRepos: repos.length,
     repos,
   };
 }
@@ -153,6 +154,9 @@ function check() {
   const live = measure();
   if (record.publicRepos !== live.publicRepos) {
     problems.push(`publicRepos ${record.publicRepos} -> ${live.publicRepos} on the account`);
+  }
+  if (record.publishedRepos !== live.publishedRepos) {
+    problems.push(`publishedRepos ${record.publishedRepos} -> ${live.publishedRepos} on the account`);
   }
   const drift = diff("record", "live", record.repos.map((r) => r.name), live.repos.map((r) => r.name));
   for (const name of drift.onlyB) problems.push(`public now, missing from the record: ${name}`);

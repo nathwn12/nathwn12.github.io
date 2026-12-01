@@ -122,7 +122,7 @@ describe("pruning needs an explicit --yes", () => {
     mkdirSync(content, { recursive: true });
     writeFileSync(
       join(content, "repos.probe.json"),
-      JSON.stringify({ measuredAt: "2026-11-22", publicRepos: 16, repos: [] }),
+      JSON.stringify({ measuredAt: "2026-11-22", publicRepos: 16, publishedRepos: 15, repos: [] }),
       "utf8",
     );
     const snapshot = {

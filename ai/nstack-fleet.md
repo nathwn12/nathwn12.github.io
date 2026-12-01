@@ -12,7 +12,7 @@ capabilities: []
 limits: []
 updated: 2026-11-30
 draft: true
-measured: 2026-11-30
+measured: 2026-12-01
 stale: false
 vanished: false
 ---
@@ -21,8 +21,8 @@ vanished: false
 
 One policy, every repository: the checkers that stop a human re-reading machine output.
 
-GitHub description: One policy, every repository: the checkers that stop a human re-reading machine output.
+GitHub description: Check every repository against one detector-matched policy with a single checkup command.
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-11-30 · summaries 2026-11-30 · stats 2026-11-27. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-01 · summaries 2026-11-30 · stats 2026-11-28. Schema nathwn12/ai-card/1.

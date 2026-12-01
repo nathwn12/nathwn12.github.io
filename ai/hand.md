@@ -12,7 +12,7 @@ capabilities: []
 limits: []
 updated: 2026-11-22
 draft: true
-measured: 2026-11-30
+measured: 2026-12-01
 stale: true
 vanished: false
 ---
@@ -21,8 +21,8 @@ vanished: false
 
 Browser automation and Windows computer use in one MCP server: headless Chrome over CDP, native UI via UIA. Click, type, screenshot, test extensions - one Rust binary, no pointer steal.
 
-GitHub description: Browser automation and Windows computer use in one MCP server: headless Chrome over CDP, native UI via UIA. Click, type, screenshot, test extensions - one Rust binary, no pointer steal.
+GitHub description: Give an AI agent one MCP server for headless Chrome and the Windows desktop: 45 tools, one Rust binary, no pointer steal.
 
-npm: hand-mcp — 30-day 2942, all-time 1816 (snapshot 2026-11-27).
+npm: hand-mcp — 30-day 2942, all-time 2635 (snapshot 2026-11-28).
 
-Measured: repos 2026-11-30 · summaries 2026-11-30 · stats 2026-11-27. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-01 · summaries 2026-11-30 · stats 2026-11-28. Schema nathwn12/ai-card/1.

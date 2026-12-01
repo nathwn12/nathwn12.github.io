@@ -136,10 +136,10 @@ describe("the ledger in each repo's own words", () => {
       if (row.seed) expect(row.claim).toContain("seed");
       if (row.stale) expect(row.claim).toContain("stale");
     }
-    // The harness has no public summary, so it keeps its authored claim.
-    const harness = allRows.find((row) => row.dir === "opencode-harness")!;
-    expect(harness.seeded).toBe(false);
-    expect(harness.claim).toBe("The public harness I drive every day.");
+    // No row may be authored past the probe: every card is a published repo.
+    for (const row of allRows) {
+      expect(probe.repos.map((repo) => repo.name)).toContain(row.dir);
+    }
   });
 });
 

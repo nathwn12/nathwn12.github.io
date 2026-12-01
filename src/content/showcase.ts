@@ -37,7 +37,7 @@ if (!handTools) throw new Error("showcase.ts: hand tool count is missing");
  *  warm on the work itself, and free of any figure another chapter owns. */
 const DETAILS: Readonly<Record<string, string>> = {
   hand:
-    `Published in November 2026. The browser engine drives Chromium over CDP and the desktop engine works in the background without moving the pointer or stealing focus — ${handTools} my own harness calls every day.`,
+    `Shipped through 2026 into 0.6.1. The browser engine drives Chromium over CDP and the desktop engine works in the background without moving the pointer or stealing focus — ${handTools} my own harness calls every day.`,
   puppet:
     "Six narrow tools, each target-locked to a window revalidated before every call. Clipboard writes are refused unless explicitly allowed.",
   gladius:
@@ -156,40 +156,15 @@ const rows: ShowcaseRow[] = projects.map((project, index) => {
     seeded: Boolean(summary),
     seed: summary?.draft ?? false,
     stale: summary?.stale ?? false,
-    vanished: summary?.vanished ?? false,
-    lastSeen: summary?.lastSeen ?? null,
+    // A missing ai/llms.txt is not a vanished repository: the probe is the
+    // authority on whether the repo still exists, so a live repo never wears
+    // an "unavailable" token because its summary file 404'd.
+    vanished: Boolean(summary?.vanished) && !repo,
+    lastSeen: summary?.vanished && !repo ? (summary.lastSeen ?? null) : null,
   };
 });
 
-/** Lead addition, for the owner's veto: the public harness he drives daily.
- *  Grounded in the harness atlas, not in repos.probe.json — so it carries no
- *  probe-derived language or pushed date and no npm lifetime figure. */
-const harnessClaim = "The public harness I drive every day.";
-const harnessDetail =
-  "Doctrine-guarded and self-policing: nine seats, a verify allowlist, and the Atlas as the only channel into live configuration. The rules are written down because the loop is the asset.";
-const harnessTech = ["OpenCode"];
-const harnessRow: ShowcaseRow = {
-  num: String(rows.length + 1).padStart(2, "0"),
-  name: "OpenCode Harness",
-  dir: "opencode-harness",
-  url: "https://github.com/nathwn12/opencode-harness",
-  claim: harnessClaim,
-  detail: harnessDetail,
-  tech: harnessTech,
-  metaSource: `${harnessClaim} ${harnessDetail} ${harnessTech.join(" ")}`,
-  language: null,
-  lifetime: null,
-  pushedAt: null,
-  // The harness is the lead's own addition, not a probe-backed public repo,
-  // so it has no machine summary and keeps its authored claim.
-  seeded: false,
-  seed: false,
-  stale: false,
-  vanished: false,
-  lastSeen: null,
-};
-
-const allRows: ShowcaseRow[] = [...rows, harnessRow];
+const allRows: ShowcaseRow[] = rows;
 
 /** The shelf intro for the approved Open Source variant. */
 export const workShelfIntro =

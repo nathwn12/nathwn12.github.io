@@ -27,7 +27,7 @@ const summaryFile = resolve(root, "src", "content", "ai-summaries.json");
 const repoProbe = resolve(import.meta.dirname, "probe-repos.mjs");
 const summaryProbe = resolve(import.meta.dirname, "probe-summaries.mjs");
 
-const REPO_KEYS = ["measuredAt", "publicRepos", "repos"];
+const REPO_KEYS = ["measuredAt", "publicRepos", "publishedRepos", "repos"];
 const SUMMARY_KEYS = ["measuredAt", "summaries"];
 const SUMMARY_ROW_KEYS = ["repo", "one_line", "updated"];
 

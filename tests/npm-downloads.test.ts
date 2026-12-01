@@ -42,7 +42,8 @@ describe("npm all-time download aggregation", () => {
 
   test("the package inventory has exact, unique names", () => {
     expect(NPM_PACKAGES).toEqual(expectedPackages);
-    expect(new Set(NPM_PACKAGES).size).toBe(12);
+    expect(new Set(NPM_PACKAGES).size).toBe(NPM_PACKAGES.length);
+    expect(NPM_PACKAGES).toContain("oc-discord-rpc");
     expect(snapshot.packages.map((item) => item.name)).toEqual(expectedPackages);
     expect(() =>
       validatePackageNames(["puppet-mcp", "puppet-mcp"]),
