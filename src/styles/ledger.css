@@ -816,35 +816,67 @@ video.horizon-media.is-playing {
 /* The npm evidence now lives inside Open Source: the monthly figure is the
    right band; the per-package strip and the activity row fill the measure. */
 .sa .top {
-  grid-column: band-start / field-end;
+  /* Same field as the intro and the strip below it: the band is not a
+     right-hand sidebar, and at 768 that column is only 228px wide. */
+  grid-column: measure-start / field-end;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-32);
-  /* Below the margin the figures stack under the intro; the 0 body row gap
-     let the display figure's ink ride up into the intro's last line. */
+  align-items: stretch;
+  gap: var(--space-24);
   margin-block-start: var(--space-48);
 }
 
-/* The two npm figures are one measured pair, not a stack in an empty corner. */
+/* The note is prose, not a caption: full measure on the field, never
+   squeezed into the figure's narrow band. */
+.sa .top .counts-for {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  max-width: var(--measure);
+}
+
+.sa .top .counts-for .flabel {
+  text-align: left;
+  margin-block-start: 0;
+}
+
+.sa .top .counts-line {
+  font-family: var(--font-text);
+  font-size: var(--text-lede);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.sa .top .lifetime {
+  align-self: flex-end;
+}
+
 @media (min-width: 1101px) {
   .sa .top {
     grid-column: aside-start / field-end;
     flex-direction: row;
-    align-items: flex-start;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: var(--space-24);
-    /* Here the figures sit beside the intro — no x-overlap, no stack to fix. */
+    gap: var(--space-32);
+    /* Here the note sits beside the intro — no x-overlap, no stack to fix. */
     margin-block-start: 0;
   }
 
-  .sa .top > div {
-    flex: 1 1 0;
-    min-width: 0;
+  .sa .top .counts-for {
+    flex: 1 1 auto;
+    max-width: var(--measure-wide);
+    padding-block-end: var(--space-8);
+  }
+
+  .sa .top .lifetime {
+    flex: 0 0 auto;
+    align-self: flex-end;
   }
 
   .sa .top .figure {
-    /* The pair must fit aside-start / field-end, not just the right band. */
+    /* The figure must fit aside-start / field-end, not just the right band. */
     font-size: clamp(3rem, 7.6vw, 8rem);
   }
 
@@ -883,26 +915,35 @@ video.horizon-media.is-playing {
 .sa .strip {
   grid-column: measure-start / field-end;
   display: grid;
-  /* Trade columns for cell width instead of shrinking text: 10 at 1440,
-     6 at 768, 2 at 390. The slash gets an explicit wrap point in the markup. */
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  border-block-start: 1px solid var(--color-rule-strong);
+  /* Twelve packages divide evenly into 6 columns, 4 and 2, so the grid never
+     leaves an orphan cell alone on a half-empty row. The 1px gap is the rule
+     itself: cells paint the ground back over a ruled bed, which gives clean
+     hairlines between rows as well as columns. */
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--color-rule);
+  border-block: 1px solid var(--color-rule-strong);
   margin-block-start: var(--space-24);
 }
 
+@media (max-width: 1100px) {
+  .sa .strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .sa .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .sa .cell {
-  padding: var(--space-12);
-  border-inline-end: 1px solid var(--color-rule);
+  background: var(--color-ground);
+  padding: var(--space-16);
   min-width: 0;
 }
 
-.sa .cell:last-child {
-  border-inline-end: 0;
-}
-
-/* Real inline constraint: the full package name wraps inside its own cell,
-   but only at its own break opportunities (slash, hyphen). A nowrap+ellipsis
-   box clips glyphs; anywhere-wrap broke tokens mid-word. Neither is allowed. */
 .sa .pname {
   font-family: var(--font-data);
   font-size: var(--text-mono);
@@ -919,19 +960,6 @@ video.horizon-media.is-playing {
   width: 100%;
   height: var(--space-48);
   margin: var(--space-8) 0;
-}
-
-.sa .top .trajectory {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-self: stretch;
-  gap: var(--space-8);
-}
-
-.sa .top .trajectory .spark {
-  height: 64px;
-  margin: 0;
 }
 
 .sa .spark polyline {
