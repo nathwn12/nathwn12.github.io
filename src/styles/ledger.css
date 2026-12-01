@@ -921,6 +921,19 @@ video.horizon-media.is-playing {
   margin: var(--space-8) 0;
 }
 
+.sa .top .trajectory {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-self: stretch;
+  gap: var(--space-8);
+}
+
+.sa .top .trajectory .spark {
+  height: 64px;
+  margin: 0;
+}
+
 .sa .spark polyline {
   fill: none;
   stroke: var(--color-signal);
