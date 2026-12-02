@@ -7,21 +7,39 @@ import {
   activitySummary,
   formatThrough,
   githubFigure,
-  monthFigure,
 } from "../lib/open-source-stats";
-import type { NpmDownloadSnapshot } from "../lib/npm-downloads";
-import { publishedRepoCount } from "../lib/repo-probe";
+import { publishedRepoCount, publicRepoCount } from "../lib/repo-probe";
+import {
+  figureFor,
+  isRenderable,
+  rowById,
+  statusOfId,
+  UNAVAILABLE,
+  valueFor,
+  type LedgerStatus,
+} from "../lib/signal-ledger";
 
 /**
- * The signal cluster reads only committed snapshots. Nothing here is fetched,
- * guessed or retyped: a figure that the snapshots do not carry is absent.
+ * The signal cluster reads only committed snapshots through the generated
+ * trace ledger. Nothing here is fetched, guessed or retyped: a figure that
+ * its ledger row does not authorise is absent. Structural corruption still
+ * throws; a stale, divergent or unavailable row degrades to "unavailable".
  */
 export const fmt = (value: number): string => value.toLocaleString("en-US");
 
-const month = monthFigure(stats, npmPackages, downloads as NpmDownloadSnapshot);
-if (month === null) {
-  throw new Error("content/signal.ts: npm month and all-time snapshots disagree");
-}
+export const statusOf = (id: string): LedgerStatus => statusOfId(id);
+export const renderable = (id: string): boolean => isRenderable(statusOfId(id));
+export const ledgerFigure = (id: string): string => figureFor(id);
+
+const required = (id: string): number => {
+  const value = valueFor(id);
+  if (value === null) throw new Error(`content/signal.ts: ${id} has no committed value`);
+  return value;
+};
+
+const allTime = required("npm.lifetime");
+const monthRow = rowById("npm.month");
+const month = monthRow && monthRow.value !== null ? monthRow.value : null;
 
 const commits = githubFigure(stats, "commits");
 const contributions = githubFigure(stats, "contributions");
@@ -31,45 +49,72 @@ if (commits === null || contributions === null || pullRequests === null) {
 }
 
 const cells = activityCells(stats);
-const through = formatThrough(downloads.snapshotDate);
-const githubThrough = formatThrough(stats.github.calendarRange[1]);
+const snapshotDate = downloads.snapshotDate;
+const npmDate = rowById("npm.lifetime")?.sourceDate ?? snapshotDate;
+const newestRow = rowById("npm.newest");
+const newestDay = newestRow?.sourceDate ?? null;
+const githubDate = rowById("github.commits")?.sourceDate ?? stats.github.calendarRange[1];
+const githubThrough = formatThrough(githubDate);
 
 export interface SignalPackage {
   name: string;
-  month: number;
+  /** Null when the committed month measurement is divergent. */
+  month: number | null;
   allTime: number;
   daily: number[];
   window: string;
+  status: LedgerStatus;
+  renderable: boolean;
 }
 
 const packages: SignalPackage[] = downloads.packages.map((item) => {
+  const id = `npm.package.${item.name}`;
+  const row = rowById(id);
+  if (!row || row.value === null) {
+    throw new Error(`content/signal.ts: no committed ledger row for ${item.name}`);
+  }
   const measured = stats.packages.find((entry) => entry.name === item.name);
   return {
     name: item.name,
-    month: measured?.month ?? 0,
-    allTime: item.downloads,
+    month: measured?.month ?? null,
+    allTime: row.value,
     daily: item.daily.map((day) => day.downloads),
     window: `${item.daily[0].day} — ${item.daily[item.daily.length - 1].day}`,
+    status: statusOfId(id),
+    renderable: isRenderable(statusOfId(id)),
   };
 });
 
-/** The wide strip's curated line: non-figure milestones only. A number here
- *  would restate signal's own daily windows, so the notes name the work —
- *  hand-mcp's release week and the harness he drives daily, both from the
- *  committed content record. */
+/** The method as a spec sheet: short imperatives, no lede over one line. */
+export const specLines = [
+  { key: "INVESTIGATE", value: "code before changing it" },
+  { key: "SPEC", value: "written brief, then tests, then review" },
+  { key: "RUN", value: "local models beside hosted tools" },
+  { key: "BUILD", value: "bounded ways into a real browser" },
+  { key: "VERIFY", value: "what the model actually did" },
+] as const;
+
+/** Non-figure milestones only: a number here would restate signal's own
+ *  daily windows, so the notes name the work, not a count. */
 const milestones = [
   "hand-mcp: browser and desktop in one binary",
   "the OpenCode harness, driven daily",
-];
+] as const;
 
 export const signal = {
-  snapshotDate: downloads.snapshotDate,
-  /** The account's own repo count and the real date it was measured. The
-   *  curated rows below are a selection, not this figure. */
+  snapshotDate,
+  /** Published repositories: a curated count, not the account's public total. */
   publicRepos: publishedRepoCount(probe),
+  publicReposTotal: publicRepoCount(probe),
   repoMeasuredAt: probe.measuredAt,
-  stamp: `npm measured ${through} · GitHub annual through ${githubThrough}`,
-  allTime: downloads.total,
+  /** Names both the UTC source date and the newest npm-reported day. */
+  stamp: `npm downloads measured ${formatThrough(npmDate)} (UTC) · newest reported day ${newestDay ? formatThrough(newestDay) : UNAVAILABLE} · GitHub annual through ${githubThrough}`,
+  newest: {
+    day: newestDay,
+    value: newestRow?.value ?? null,
+    status: statusOfId("npm.newest"),
+  },
+  allTime,
   month,
   packages,
   cells,
@@ -85,12 +130,3 @@ export const signal = {
   /** One line that fits the wide strip; the chapters carry the rest. */
   ticker: milestones.slice(0, 2),
 } as const;
-
-/** The method as a spec sheet: short imperatives, no lede over one line. */
-export const specLines = [
-  { key: "INVESTIGATE", value: "code before changing it" },
-  { key: "SPEC", value: "written brief, then tests, then review" },
-  { key: "RUN", value: "local models beside hosted tools" },
-  { key: "BUILD", value: "bounded ways into a real browser" },
-  { key: "VERIFY", value: "what the model actually did" },
-] as const;

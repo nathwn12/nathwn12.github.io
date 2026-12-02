@@ -1,20 +1,14 @@
 #!/usr/bin/env node
-/**
- * Measure the open-source figures on /projects and commit them as JSON.
- *
- *   node scripts/open-source-stats.mjs --dry-run   print every fetched number, write nothing
- *   node scripts/open-source-stats.mjs            write both committed snapshots
- *
- * Site-owned and modeled on the profile repo's scripts/stats.mjs, never imported
- * from it and never writing to it. npm month and all-time figures come from the
- * extension point in scripts/npm-downloads.mjs: its package inventory, maintainer
- * check, 365-day windows, three-day settlement buffer and exact dated snapshots
- * all carry through. Nothing here fetches at build or runtime; the workflow
- * measures, commits, and the site only reads the committed JSON.
- *
- * Fail closed: a partial or invalid measurement throws before either file is
- * written, so a failed run keeps the last complete dated snapshot on disk.
- */
+/** Measure the open-source figures on /projects and commit them as JSON.
+
+    node scripts/open-source-stats.mjs --dry-run   print every fetched number, write nothing
+    node scripts/open-source-stats.mjs            write both committed snapshots
+
+npm figures come from the extension point in scripts/npm-downloads.mjs: its
+package inventory, maintainer guard, anchor day and exactly-once daily buckets
+carry through. The site only reads committed JSON; nothing fetches at build or
+runtime. Every cross-check runs before either file is written, so a partial
+measurement keeps the last complete snapshots on disk. */
 
 import { execFile } from "node:child_process";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
@@ -22,9 +16,10 @@ import { dirname, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import {
+  NPM_ENDPOINTS,
   NPM_PACKAGES,
   collectDownloads,
-  snapshotDate,
+  isCanonicalDate,
   validatePackageNames,
 } from "./npm-downloads.mjs";
 
@@ -40,10 +35,8 @@ const isoDate = (date) => date.toISOString().slice(0, 10);
 const addDays = (date, days) =>
   isoDate(new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS));
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
-const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
-/** Honour 429-retry-after (capped), then a fixed backoff; fail loudly.
-    Returns the Response, because the npm extension point reads it itself. */
+/** Honour 429-retry-after (capped), then a fixed backoff; fail loudly. */
 export async function fetchResponse(url, init) {
   for (let attempt = 0; ; attempt++) {
     const response = await fetch(url, init);
@@ -77,14 +70,14 @@ const npmInit = () => ({
   signal: AbortSignal.timeout(15_000),
 });
 
-/** The last whole month for one package, with the same maintainer guard as
-    the all-time path. A month that cannot be validated is a failure, never a
-    zero and never a figure rendered as "unavailable" by guesswork. */
-export async function fetchPackageMonth(name, fetcher = npmFetch) {
+/** The last whole month for one package. With an anchor, its edges must match
+    the anchored daily window exactly, so a point/range disagreement fails the
+    measurement instead of printing a plausible-looking month. */
+export async function fetchPackageMonth(name, fetcher = npmFetch, through = null) {
   const packageName = validatePackageNames([name])[0];
   const metadata = await (
     await fetcher(
-      `https://registry.npmjs.org/${encodeURIComponent(packageName)}`,
+      NPM_ENDPOINTS.registry.replace("{package}", encodeURIComponent(packageName)),
       npmInit(),
     )
   ).json();
@@ -97,16 +90,18 @@ export async function fetchPackageMonth(name, fetcher = npmFetch) {
   }
   const body = await (
     await fetcher(
-      `https://api.npmjs.org/downloads/point/last-month/${encodeURIComponent(packageName)}`,
+      NPM_ENDPOINTS.month.replace("{package}", encodeURIComponent(packageName)),
       npmInit(),
     )
   ).json();
   if (
     body?.package !== packageName ||
-    !datePattern.test(body.start ?? "") ||
-    !datePattern.test(body.end ?? "") ||
+    !isCanonicalDate(body.start) ||
+    !isCanonicalDate(body.end) ||
     !Number.isSafeInteger(body.downloads) ||
-    body.downloads < 0
+    body.downloads < 0 ||
+    (through !== null &&
+      (body.end !== through || body.start !== addDays(through, -(ACTIVITY_DAYS - 1))))
   ) {
     throw new Error(`npm returned no complete month for ${packageName}`);
   }
@@ -182,15 +177,14 @@ export async function githubActivity() {
 }
 
 /** The newest days in the calendar, oldest first. A date inside the window
-    that the calendar does not carry throws: a missing day is missing data,
-    never a zero-activity day. */
+    that the calendar does not carry throws: a missing day is missing data. */
 export function recentDays(days, count = ACTIVITY_DAYS) {
   if (!Array.isArray(days) || days.length === 0) {
     throw new Error("the contribution calendar is empty");
   }
   const byDate = new Map(days.map((day) => [day.date, day.contributionCount]));
   const last = days.at(-1).date;
-  if (!datePattern.test(last)) throw new Error(`invalid contribution date: ${last}`);
+  if (!isCanonicalDate(last)) throw new Error(`invalid contribution date: ${last}`);
   return Array.from({ length: count }, (_, index) => {
     const date = addDays(last, index - count + 1);
     if (!byDate.has(date)) throw new Error(`the contribution calendar is missing ${date}`);
@@ -209,33 +203,105 @@ function requireCount(value, label) {
   return value;
 }
 
-/** The npm half of the measurement. Keyless, so it can run without a token. */
-export async function measureNpm({ now = new Date(), fetcher = npmFetch } = {}) {
-  const through = snapshotDate(now);
-  const npm = await collectDownloads({ names: NPM_PACKAGES, now, fetcher });
-  const months = [];
-  for (const name of NPM_PACKAGES) months.push(await fetchPackageMonth(name, fetcher));
-
-  const monthByName = new Map(months.map((item) => [item.name, item.month]));
-  const allTimeByName = new Map(npm.packages.map((item) => [item.name, item.downloads]));
-  if (npm.packages.map((item) => item.name).join("|") !== NPM_PACKAGES.join("|")) {
-    throw new Error("npm all-time package order changed");
+/** Independently fetched month and all-time figures must agree bucket for
+    bucket with the anchored snapshot before anything can be written. */
+export function reconcileNpm(npm, months, names = NPM_PACKAGES) {
+  if (
+    !npm ||
+    !isCanonicalDate(npm.snapshotDate) ||
+    npm.coverage?.through !== npm.snapshotDate ||
+    !Array.isArray(npm.packages) ||
+    npm.packages.map((item) => item?.name).join("|") !== names.join("|") ||
+    !Array.isArray(months)
+  ) {
+    throw new Error("npm all-time and month measurements do not share one anchored inventory");
   }
-  const packages = NPM_PACKAGES.map((name) => {
-    if (!monthByName.has(name) || !allTimeByName.has(name)) {
+  const monthBy = new Map(months.map((item) => [item?.name, item]));
+  const packages = names.map((name, index) => {
+    const bucket = npm.packages[index];
+    const month = monthBy.get(name);
+    if (
+      !bucket ||
+      !month ||
+      month.name !== name ||
+      !Number.isSafeInteger(month.month) ||
+      month.month < 0 ||
+      !Array.isArray(bucket.daily) ||
+      bucket.daily.length !== ACTIVITY_DAYS
+    ) {
       throw new Error(`missing npm measurement for ${name}`);
     }
-    return { name, month: monthByName.get(name), allTime: allTimeByName.get(name) };
+    if (month.start !== bucket.daily[0]?.day || month.end !== bucket.daily.at(-1)?.day) {
+      throw new Error(`npm point and range windows disagree for ${name}`);
+    }
+    if (month.end !== npm.snapshotDate) {
+      throw new Error(`npm month does not reach the anchor for ${name}`);
+    }
+    const dailyTotal = bucket.daily.reduce((sum, day) => sum + day.downloads, 0);
+    if (!Number.isSafeInteger(dailyTotal) || dailyTotal !== month.month) {
+      throw new Error(`npm month and daily buckets disagree for ${name}`);
+    }
+    return { name, month: month.month, allTime: bucket.downloads };
   });
   const npmMonth = packages.reduce((sum, item) => sum + item.month, 0);
   if (!Number.isSafeInteger(npmMonth)) throw new Error("combined month total exceeds safe integer range");
+  return { through: npm.snapshotDate, npmMonth, packages };
+}
+
+/** Both committed snapshots must land with the same date, total, package
+    order and per-package all-time figures. This is the last gate before a
+    write; months are checked too for a freshly measured pair. */
+export function assertSnapshotsAgree(npm, report, { requireMonths = true } = {}) {
+  if (
+    !npm ||
+    !report ||
+    !isCanonicalDate(npm.snapshotDate) ||
+    report.snapshotDate !== npm.snapshotDate ||
+    !Number.isSafeInteger(npm.total) ||
+    report.npmAllTime !== npm.total ||
+    !Number.isSafeInteger(report.npmMonth) ||
+    report.npmMonth < 0 ||
+    !Array.isArray(npm.packages) ||
+    !Array.isArray(report.packages) ||
+    npm.packages.map((item) => item?.name).join("|") !==
+      report.packages.map((item) => item?.name).join("|")
+  ) {
+    throw new Error("committed npm snapshots disagree on date, total or package order");
+  }
+  const allTime = report.packages.reduce((sum, item) => sum + item.allTime, 0);
+  const month = report.packages.reduce((sum, item) => sum + item.month, 0);
+  if (
+    report.packages.some(
+      (item, index) =>
+        !item ||
+        !Number.isSafeInteger(item.allTime) ||
+        item.allTime !== npm.packages[index].downloads ||
+        !Number.isSafeInteger(item.month) ||
+        item.month < 0,
+    ) ||
+    !Number.isSafeInteger(allTime) ||
+    allTime !== npm.total ||
+    (requireMonths && (!Number.isSafeInteger(month) || month !== report.npmMonth))
+  ) {
+    throw new Error("committed npm snapshots disagree on per-package figures");
+  }
+}
+
+/** The npm half of the measurement. Keyless, so it runs without a token. */
+export async function measureNpm({ now = new Date(), fetcher = npmFetch } = {}) {
+  const npm = await collectDownloads({ names: NPM_PACKAGES, now, fetcher });
+  const months = [];
+  for (const name of NPM_PACKAGES) months.push(await fetchPackageMonth(name, fetcher, npm.snapshotDate));
+  const { through, npmMonth, packages } = reconcileNpm(npm, months);
   return { through, npmMonth, npm, packages };
 }
 
-/** A tokenless local bake: npm is refreshed, the GitHub half is carried over. */
+/** Tokenless local bake: npm is refreshed, the GitHub half is carried over. */
 export async function refreshNpmOnly({ dryRun = false } = {}) {
   const { through, npmMonth, npm, packages } = await measureNpm();
   const committed = JSON.parse(await readFile(STATS_OUTPUT, "utf8"));
+  const committedNpm = JSON.parse(await readFile(NPM_OUTPUT, "utf8"));
+  assertSnapshotsAgree(committedNpm, committed, { requireMonths: false });
   const report = {
     ...committed,
     generatedAt: new Date().toISOString(),
@@ -244,6 +310,7 @@ export async function refreshNpmOnly({ dryRun = false } = {}) {
     npmAllTime: npm.total,
     packages,
   };
+  assertSnapshotsAgree(npm, report);
   if (!dryRun) {
     await writeAtomic(NPM_OUTPUT, npm);
     await writeAtomic(STATS_OUTPUT, report);
@@ -274,6 +341,7 @@ export async function measure({ now = new Date(), fetcher = npmFetch } = {}) {
     },
     activity: activityWindow,
   };
+  assertSnapshotsAgree(npm, report);
   return { report, npm };
 }
 
@@ -299,8 +367,6 @@ if (invokedDirectly) {
     try {
       const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
       if (!token) {
-        // The keyless local path. GitHub figures stay as last baked by the
-        // tokened workflow; only the npm fields move to the new settle date.
         const npmOnly = await refreshNpmOnly({ dryRun: args.has("--dry-run") });
         if (args.has("--dry-run")) {
           console.log(JSON.stringify(npmOnly.report, null, 2));

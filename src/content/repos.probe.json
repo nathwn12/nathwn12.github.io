@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-01",
+  "measuredAt": "2026-12-02",
   "command": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
   "accountCommand": "gh api users/nathwn12 --jq .public_repos",
   "publicRepos": 17,
@@ -46,7 +46,7 @@
       "parent": null,
       "primaryLanguage": "Rust",
       "createdAt": "2026-10-11",
-      "pushedAt": "2026-11-30",
+      "pushedAt": "2026-12-02",
       "description": "Give agents a headless browser over MCP/CDP to test, screenshot, and check layout — no Node or Playwright in the runtime."
     },
     {
@@ -79,7 +79,7 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-10-02",
-      "pushedAt": "2026-11-30",
+      "pushedAt": "2026-12-02",
       "description": "Profile README. The work lives in the repos linked below."
     },
     {
@@ -101,7 +101,7 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-11-28",
-      "pushedAt": "2026-11-29",
+      "pushedAt": "2026-12-01",
       "description": "Check every repository against one detector-matched policy with a single checkup command."
     },
     {
@@ -112,7 +112,7 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-10-08",
-      "pushedAt": "2026-11-30",
+      "pushedAt": "2026-12-01",
       "description": "Install OpenCode plugins, MCP servers, and CLIs one package at a time from a single npm workspace."
     },
     {
@@ -154,7 +154,7 @@
       "visibility": "PUBLIC",
       "isFork": false,
       "parent": null,
-      "primaryLanguage": "Python",
+      "primaryLanguage": "Rust",
       "createdAt": "2026-11-11",
       "pushedAt": "2026-12-01",
       "description": "Copy a public Spotify playlist into YouTube Music without an API key."

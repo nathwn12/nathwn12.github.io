@@ -45,22 +45,28 @@ jobs:
         # Measure step. The full check, alarm included, runs after measuring.
         run: bun run check:refresh
 
+      - name: Assert the committed trace ledger matches its sources
+        run: bun run check:ledger
+
       - name: Measure and write the committed snapshots
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/open-source-stats.mjs
+
+      - name: Regenerate the trace ledger from the measured snapshots
+        run: node scripts/gen-signal-ledger.mjs
 
       - name: Assert freshness after measuring
         run: bun run check
 
       - name: Commit the snapshots when they changed
         run: |
-          if git diff --quiet -- src/content/npm-downloads.json src/content/open-source-stats.json; then
+          if git diff --quiet -- src/content/npm-downloads.json src/content/open-source-stats.json src/content/signal-ledger.json; then
             echo "open-source snapshots unchanged, nothing to commit"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content/npm-downloads.json src/content/open-source-stats.json
+          git add src/content/npm-downloads.json src/content/open-source-stats.json src/content/signal-ledger.json
           git commit -m "chore: refresh the open-source stats snapshots"
           git push

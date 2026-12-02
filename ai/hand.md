@@ -12,7 +12,7 @@ capabilities: []
 limits: []
 updated: 2026-11-22
 draft: true
-measured: 2026-12-01
+measured: 2026-12-02
 stale: true
 vanished: false
 ---
@@ -23,6 +23,6 @@ Browser automation and Windows computer use in one MCP server: headless Chrome o
 
 GitHub description: Give an AI agent one MCP server for headless Chrome and the Windows desktop: 45 tools, one Rust binary, no pointer steal.
 
-npm: hand-mcp — 30-day 2942, all-time 2635 (snapshot 2026-11-28).
+npm: hand-mcp — 30-day 3465, all-time 3465 (snapshot 2026-11-30).
 
-Measured: repos 2026-12-01 · summaries 2026-11-30 · stats 2026-11-28. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-02 · summaries 2026-12-01 · stats 2026-11-30. Schema nathwn12/ai-card/1.

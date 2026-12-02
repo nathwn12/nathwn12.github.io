@@ -150,10 +150,22 @@ export const name = "Nathaniel Nikolai Ladero";
 const legalParts = name.split(" ");
 export const displayName = `${legalParts[0] ?? ""} ${legalParts[legalParts.length - 1] ?? ""}`.trim();
 
-/** The h1's supporting sentence: who, and what the work was. One sentence,
-    read as identity first and capability second — it names the company once. */
+/** The cold read's proposition: what hiring this engineer buys, then the
+    delivered evidence. The systems and stack are the record's own words; the
+    figures are parsed above. npm adoption is not restated here — its dated
+    snapshot belongs to the Open Source chapter. */
+const standfirstEvidence = [
+  `Formerly a ${employer.role.toLowerCase()} at ${employer.shortName} (${employer.period})`,
+  figures.commits && figures.repositories
+    ? `the delivered record holds ${figures.commits} commits across ${figures.repositories} repositories`
+    : "",
+  times.before && times.after
+    ? `the newest entry measures a worst-case payment query from about ${times.before.replace(/ s$/, "")} seconds to ${times.after}`
+    : "",
+].filter(Boolean).join("; ") + ".";
+
 export const standfirst =
-  "AI Forward Engineer. Three years of production C#/.NET backend work at Xentra Infotech Solutions — payments, cash management, and access control — and nearly a year building agentic systems in the open: three MCP servers, an agent harness, and a retrieval index. 40,000+ npm installs.";
+  `Hire a backend engineer who ships production C#/.NET systems: payments, cash management, and access control, built with EF Core, Dapper, and Redis. ${standfirstEvidence}`;
 
 /** The system areas are named by the standfirst's own list; their count is read
     off that list, never typed as a separate figure. */

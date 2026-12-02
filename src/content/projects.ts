@@ -12,7 +12,7 @@ import { ProjectSchema } from "../types/models";
  * `src/content/repos.probe.json`, measured by
  * `node scripts/probe-repos.mjs` at build time, which reads the live account:
  * `gh repo list nathwn12 --limit 200` filtered to public and non-archived.
- * After the 2026-12-01 probe, seventeen repositories are public and fifteen
+ * After the 2026-12-02 probe, seventeen repositories are public and fifteen
  * are published (public and not archived): thirteen are listed as case studies
  * and the profile README and this site are metadata entries. Every published
  * repository is covered, so `OMITTED_FROM_CARDS` is empty — a future omission
@@ -24,9 +24,9 @@ import { ProjectSchema } from "../types/models";
  *
  * Language order is a fact: `tech[0]` is the repository's primary language as
  * GitHub reports it. Any further language named belongs to the source.
- * oc-collections leads Rust because GitHub's primary is Rust, and the two
- * imported MCP crates carry the larger share of the code; TypeScript stays
- * named because the packages are TypeScript. oc-templates leads JavaScript
+ * oc-collections leads JavaScript because GitHub reports it as primary; the
+ * imported Rust crates were removed, and TypeScript stays named because the
+ * packages are TypeScript. oc-templates leads JavaScript
  * after GitHub re-measured its primary, with TypeScript still named because
  * the scaffold is written in it.
  *
@@ -188,7 +188,7 @@ export const projects: ProjectLore[] = [
     year: "2026",
     description:
       "The nathwn12 OpenCode family in one place — plugins, harness setup, and MCP launchers, each installable on its own.",
-    tech: ["Rust", "TypeScript", "npm workspaces", "OpenCode plugin API", "MCP"],
+    tech: ["JavaScript", "TypeScript", "npm workspaces", "OpenCode plugin API", "MCP"],
     highlights: [
       "Six installable packages plus the index: oc-bifrost, oc-flight-deck, oc-harness-setup, rea-shim, gladius-mcp, and puppet-mcp.",
       "Plugins install from npm; the two MCP servers keep their own engine release lanes.",
@@ -269,8 +269,8 @@ export const projects: ProjectLore[] = [
     role: "Own brand",
     year: "2026",
     description:
-      "A public Spotify playlist rebuilt in YouTube Music without an API key — one portable exe over a local backend bound to 127.0.0.1.",
-    tech: ["Python", "WebView2", "YouTube Music", "Spotify"],
+      "A public Spotify playlist rebuilt in YouTube Music without an API key — one portable exe with a native window, no WebView and no local server.",
+    tech: ["Rust", "Python", "WebView2", "YouTube Music", "Spotify"],
     highlights: [
       "Reads the track list from Spotify's own public endpoints, matches each track in YouTube Music, and builds the new playlist on the account.",
       "Writes a ledger row per track with its reason, then reads the landed count back from the new playlist instead of trusting its own counter.",
@@ -280,7 +280,7 @@ export const projects: ProjectLore[] = [
     stats: [
       { label: "last shipped", value: "2026", accent: "accent-2" },
       { label: "packaging", value: "one portable exe", accent: "accent-2" },
-      { label: "server", value: "127.0.0.1:8787", accent: "accent-2" },
+      { label: "server", value: "none", accent: "accent-2" },
     ],
   },
   {
@@ -385,7 +385,7 @@ export const projects: ProjectLore[] = [
     year: "2026",
     description:
       "Deep-fry an image on Windows in a WinForms window around Edge WebView2 — repeat-JPEG crush, a WebGL bulge and five filters, all offline, then save.",
-    tech: ["C#", "WinForms", "WebView2", "WebGL"],
+    tech: ["JavaScript", "C#", "WinForms", "WebView2", "WebGL"],
     highlights: [
       "A desktop build of Meme Deep Fryer: repeat-JPEG crush, a WebGL bulge and five filters running offline in a WinForms window around Microsoft Edge WebView2.",
       "The page declares `connect-src 'none'`, and the host cancels every navigation, new window and permission request, so nothing leaves the machine.",
