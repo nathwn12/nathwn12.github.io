@@ -83,6 +83,7 @@ export function buildCards({ repos, summaries, stats, projects }) {
   const published = repos.repos.filter(
     (repo) => repo.visibility === "PUBLIC" && repo.isArchived === false,
   );
+  const publishedNames = new Set(published.map((repo) => repo.name));
   if (published.length === 0) throw new Error("repos.probe.json: no published repositories");
 
   const measuredAt = {
@@ -115,7 +116,7 @@ export function buildCards({ repos, summaries, stats, projects }) {
         updated: summary?.updated ?? repos.measuredAt,
         draft: summary?.draft ?? true,
         stale: summary?.stale ?? false,
-        vanished: summary?.vanished ?? false,
+        vanished: Boolean(summary?.vanished) && !publishedNames.has(repo.name),
         npm:
           npmName && npmStat
             ? {

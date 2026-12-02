@@ -14,7 +14,7 @@ updated: 2026-11-30
 draft: true
 measured: 2026-12-02
 stale: false
-vanished: true
+vanished: false
 ---
 
 # nstack-fleet
