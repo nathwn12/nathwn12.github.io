@@ -9,8 +9,9 @@ import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
-import { CoordTail } from "../src/components/LedgerPage";
+import LedgerPage, { CoordTail } from "../src/components/LedgerPage";
 import { coordinates } from "../src/content/coordinates";
+import { signal } from "../src/content/signal";
 import {
   displayStatus,
   figureOfRow,
@@ -215,5 +216,16 @@ describe("an undated chapter head", () => {
     expect(undated.replace(/<[^>]*>/g, "")).toBe(` / ${coordinates.oss.value}`);
     const dated = renderToStaticMarkup(createElement(CoordTail, { coord: coordinates.oss }));
     expect(dated).toContain('class="coord-date"');
+  });
+});
+
+describe("provisional coverage stays inside the stamp", () => {
+  test("the label and its dated time are one text block, not a sibling", () => {
+    const page = renderToStaticMarkup(createElement(LedgerPage));
+    expect(page).not.toContain('class="provisional-note"');
+    const stamp = page.match(/<div class="stamp">[\s\S]*?<\/div>/)?.[0] ?? "";
+    expect(stamp).toContain("provisional newest bucket");
+    expect(stamp).toMatch(/<time dateTime="\d{4}-\d{2}-\d{2}">/i);
+    expect(stamp).toContain(signal.stamp);
   });
 });

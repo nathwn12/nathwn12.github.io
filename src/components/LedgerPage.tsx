@@ -441,16 +441,20 @@ export default function LedgerPage() {
               }</div>
             </div>
           </div>
-          <div className="stamp">{signal.stamp}</div>
-          {signal.newest.day !== null && (
-            <p className="provisional-note">
-              provisional newest bucket ·{" "}
-              <time dateTime={signal.newest.day}>
-                {formatThrough(signal.newest.day)}
-              </time>{" "}
-              · {signal.newest.value !== null && renderable("npm.newest") ? fmt(signal.newest.value) : UNAVAILABLE} downloads
-            </p>
-          )}
+          <div className="stamp">
+            {signal.stamp}
+            {signal.newest.day !== null && (
+              <>
+                {" · provisional newest bucket "}
+                <time dateTime={signal.newest.day}>
+                  {formatThrough(signal.newest.day)}
+                </time>
+                {signal.newest.value !== null && renderable("npm.newest")
+                  ? ` · ${fmt(signal.newest.value)} downloads`
+                  : ` · ${UNAVAILABLE}`}
+              </>
+            )}
+          </div>
         </Cluster>
 
         <Cluster id="method" index="03" label="Approach" variant="ma" active={active}>
