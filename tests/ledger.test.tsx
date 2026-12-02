@@ -9,8 +9,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
 import LedgerPage from "../src/components/LedgerPage";
-import { aiPractice, consequenceHeadline, consequenceLede, contactBlock, displayName, figures, heroRoleLine, name, proofRows, spineStamp, statusLine, systemArea, teamSize, teamWord, workBand, workFacts } from "../src/content/ledger";
-import { experience, formerRoleLine, spineDate, teamLine } from "../src/content/experience";
+import { aiPractice, consequenceHeadline, consequenceLede, contactBlock, displayName, figures, heroRoleLine, name, proofRows, spineStamp, standfirst, statusLine, systemArea, teamSize, teamWord, workBand, workFacts } from "../src/content/ledger";
+import { experience, formerRoleLine, provenance, spineDate, teamLine, tenureSpan } from "../src/content/experience";
 import { projects } from "../src/content/projects";
 import { signal, specLines } from "../src/content/signal";
 import { featuredRows, indexRows, metaOf, workShelfIntro } from "../src/content/showcase";
@@ -525,10 +525,28 @@ describe("the coordinate and margin lines", () => {
       );
       expect(coordinates[id].value).toBe(value);
       expect(coordinates[id].date).toBe(
-        id === "oss" ? probe.measuredAt : signal.snapshotDate,
+        id === "work"
+          ? spineDate(tenureSpan)
+          : id === "oss"
+            ? probe.measuredAt
+            : "",
       );
     }
     expect(html).not.toContain('class="ch-index"');
+  });
+
+  test("each coordinate date comes from its own source, not the npm snapshot", () => {
+    expect(coordinates.work.date).toBe(spineDate(tenureSpan));
+    expect(coordinates.work.date).not.toBe(signal.snapshotDate);
+    expect(coordinates.oss.date).toBe(probe.measuredAt);
+    expect(coordinates.method.date).toBe("");
+    expect(coordinates.contact.date).toBe("");
+    for (const id of ["work", "method", "contact"] as const) {
+      const at = html.indexOf(`id="${id}"`);
+      const next = html.indexOf('<section id="', at + 8);
+      const section = html.slice(at, next === -1 ? undefined : next);
+      expect(section).not.toContain(signal.snapshotDate);
+    }
   });
 
   test("the Open Source coordinate is the account's public repo count", () => {
@@ -602,6 +620,33 @@ describe("the coordinate and margin lines", () => {
 });
 
 describe("the corrected record", () => {
+  test("the cold read opens on shipped work, not an installs headline", () => {
+    const [proposition] = standfirst.split(/(?<=\.)\s+/);
+    expect(proposition!).toContain("Hire a backend engineer who ships");
+    expect(proposition!).toContain("payments, cash management, and access control");
+    expect(proposition!).toContain("C#/.NET");
+    expect(standfirst).toContain(figures.commits!);
+    expect(standfirst).toContain(figures.repositories!);
+    for (const banned of [
+      "40,000+", "nearly a year", "retrieval index", "three MCP servers",
+    ]) {
+      expect(html).not.toContain(banned);
+    }
+    for (const banned of [
+      "40,000+", "installs", "nearly a year", "retrieval index", "three MCP servers",
+    ]) {
+      expect(coldRead.join(" ")).not.toContain(banned);
+      expect(standfirst).not.toContain(banned);
+    }
+    const delivered = [
+      ...experience.flatMap((entry) => [entry.outcome, entry.description]),
+      provenance,
+    ];
+    for (const sentence of standfirst.split(/(?<=\.)\s+/)) {
+      for (const line of delivered) expect(sentence).not.toBe(line);
+    }
+  });
+
   test("derived data uses the committed casing", () => {
     expect(signal.stamp).toContain("GitHub annual");
     expect(signal.stamp).not.toContain("github annual");

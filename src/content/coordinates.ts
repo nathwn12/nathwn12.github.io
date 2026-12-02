@@ -15,7 +15,7 @@ export type CoordinateKey = "work" | "oss" | "method" | "contact";
 export interface Coordinate {
   /** The chapter's one figure, already formatted for display. */
   value: string;
-  /** The measured date every chapter shares. */
+  /** The date of this value's own source; empty when that source has none. */
   date: string;
   /** The single caveat that sits beside the claim. */
   margin: string;
@@ -25,7 +25,6 @@ export interface Coordinate {
   cron?: string;
 }
 
-const date = signal.snapshotDate;
 const periodYears = employer.period.match(/\d{4}/g) ?? [];
 
 /** The hero's second beat: the opening claim, then the standfirst's two
@@ -35,7 +34,7 @@ export const coldRead = [recordOpener, ...standfirst.split(/(?<=\.)\s+/)];
 export const coordinates: Record<CoordinateKey, Coordinate> = {
   work: {
     value: `${experience.length} ENGAGEMENTS`,
-    date,
+    date: spineDate(tenureSpan),
     margin: `${employer.shortName} · ${periodYears.join(" – ")}`,
     marginLong: `${employer.shortName} · ${spineDate(tenureSpan)}`,
   },
@@ -51,13 +50,13 @@ export const coordinates: Record<CoordinateKey, Coordinate> = {
   },
   method: {
     value: `${specLines.length} STEPS`,
-    date,
+    date: "",
     // Intentionally bare: the facts line below the prose already says this.
     margin: "",
   },
   contact: {
     value: availability.split(" ")[0]!.toUpperCase(),
-    date,
+    date: "",
     margin: contactBlock.nextStep,
   },
 };
