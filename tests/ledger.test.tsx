@@ -520,9 +520,19 @@ describe("the coordinate and margin lines", () => {
         section.indexOf('<span class="ch-coordinate">'),
         section.indexOf("<h2"),
       );
-      expect(head.replace(/<[^>]+>/g, "")).toBe(
-        `${num} / ${label.toUpperCase()} / ${value} / ${coordinates[id].date}`,
+      const text = head.replace(/<[^>]+>/g, "");
+      const date = coordinates[id].date;
+      expect(text).toBe(
+        date
+          ? `${num} / ${label.toUpperCase()} / ${value} / ${date}`
+          : `${num} / ${label.toUpperCase()} / ${value}`,
       );
+      if (date) {
+        expect(section).toContain('class="coord-date"');
+      } else {
+        expect(text).not.toMatch(/ \/$/);
+        expect(section).not.toContain('class="coord-date"');
+      }
       expect(coordinates[id].value).toBe(value);
       expect(coordinates[id].date).toBe(
         id === "work"
@@ -1289,7 +1299,21 @@ describe("the lead's hand-pass tablet faults", () => {
   test("coordinate value and date are indivisible tokens", () => {
     const css = read("src/styles/ledger.css");
     expect(html.match(/class="coord-value"/g) ?? []).toHaveLength(4);
-    expect(html.match(/class="coord-date"/g) ?? []).toHaveLength(4);
+    const dated = ORDER.filter((id) => coordinates[id].date !== "");
+    expect(dated).toEqual(["work", "oss"]);
+    expect(html.match(/class="coord-date"/g) ?? []).toHaveLength(dated.length);
+    for (const id of ORDER) {
+      if (coordinates[id].date) continue;
+      const at = html.indexOf(`id="${id}"`);
+      const next = html.indexOf('<section id="', at + 8);
+      const section = html.slice(at, next === -1 ? undefined : next);
+      const head = section.slice(
+        section.indexOf('<span class="ch-coordinate">'),
+        section.indexOf("<h2"),
+      );
+      expect(head.replace(/<[^>]+>/g, "")).not.toMatch(/ \/$/);
+      expect(section).not.toContain('class="coord-date"');
+    }
     expect(css).toMatch(/\.coord-value,\s*\.coord-date \{[^}]*white-space:\s*nowrap/);
   });
 
