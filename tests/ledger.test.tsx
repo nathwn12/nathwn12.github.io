@@ -16,8 +16,9 @@ import { signal, specLines } from "../src/content/signal";
 import { featuredRows, indexRows, metaOf, workShelfIntro } from "../src/content/showcase";
 import probe from "../src/content/repos.probe.json";
 import { CONTACT_EMAIL } from "../src/lib/contact";
+import { UNAVAILABLE, rowById, valueOfRow } from "../src/lib/signal-ledger";
 import { publishedRepoCount, publicRepoCount } from "../src/lib/repo-probe";
-import { coldRead, coordinates } from "../src/content/coordinates";
+import { coldRead, coordinates, ossCoordinate } from "../src/content/coordinates";
 
 const root = resolve(import.meta.dirname, "..");
 const read = (rel: string) => readFileSync(resolve(root, rel), "utf8");
@@ -626,6 +627,35 @@ describe("the coordinate and margin lines", () => {
     expect(css).toMatch(/@media \(max-width: 1100px\)[\s\S]*?\.chapter-margin \{[^}]*padding-block-start:\s*0/);
     expect(css).toMatch(/@media \(max-width: 1100px\)[\s\S]*?\.chapter-margin \{[^}]*display:\s*block[^}]*max-width:\s*none/);
     expect(css).toMatch(/\.chapter-margin \{[^}]*display:\s*block[^}]*grid-column:\s*measure-start \/ field-end[^}]*max-width:\s*none/);
+  });
+});
+
+describe("the Open Source coordinate freshness gate", () => {
+  // These cases pass an explicit clock to the helper that builds
+  // coordinates.oss.value. Fixture row states test the validator only;
+  // the live path is asserted against the rendered page above.
+  const measuredAt = new Date("2026-12-02T00:00:00Z");
+  const agedAt = new Date("2026-12-20T00:00:00Z");
+
+  test("a fresh ledger row keeps the exact REPOS token on the live path", () => {
+    expect(ossCoordinate(measuredAt)).toBe(`${probe.publishedRepos} REPOS`);
+    expect(ossCoordinate(measuredAt)).toBe(coordinates.oss.value);
+    expect(ossCoordinate(measuredAt)).toMatch(/^\d+ REPOS$/);
+    expect(html).toContain(`<span class="coord-value">${coordinates.oss.value}</span>`);
+  });
+
+  test("an aged ledger row renders no number at all", () => {
+    const degraded = ossCoordinate(agedAt);
+    expect(degraded).toBe(UNAVAILABLE);
+    expect(degraded).not.toMatch(/\d/);
+    expect(degraded).not.toContain("REPOS");
+  });
+
+  test("provisional row state renders, unavailable and null-valued rows do not", () => {
+    const published = rowById("repos.published")!;
+    expect(valueOfRow({ ...published, status: "provisional" }, measuredAt)).toBe(published.value);
+    expect(valueOfRow({ ...published, status: "unavailable" }, measuredAt)).toBeNull();
+    expect(valueOfRow({ ...published, value: null }, measuredAt)).toBeNull();
   });
 });
 
