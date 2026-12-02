@@ -5,7 +5,8 @@
  * once in dist/llms.txt, and no archived or retired repository is advertised.
  * Eligibility is read from the account snapshot, never from a pinned count.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -16,7 +17,16 @@ import summaries from "../src/content/ai-summaries.json";
 import probe from "../src/content/repos.probe.json";
 
 const root = resolve(import.meta.dirname, "..");
-const llms = readFileSync(resolve(root, "dist", "llms.txt"), "utf8");
+const builtLlms = resolve(root, "dist", "llms.txt");
+if (!existsSync(builtLlms)) {
+  mkdirSync(resolve(root, "dist"), { recursive: true });
+  const built = spawnSync(process.execPath, [resolve(root, "scripts", "prerender-llms.mjs")], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  if (built.status !== 0) throw new Error(`prerender-llms failed: ${built.stderr}`);
+}
+const llms = readFileSync(builtLlms, "utf8");
 const lines = llms.split("\n");
 const links = lines.filter((line) => line.startsWith("- ["));
 const html = renderToStaticMarkup(createElement(LedgerPage));
@@ -166,5 +176,40 @@ describe("RED PROOF: the eligibility guard rejects stale or missing links", () =
     const dropped = eligible[0]!;
     const without = lines.filter((line) => !line.startsWith(`- [${dropped}]`));
     expect(linkProblems(summaries.summaries, without)).toContain(`missing link: ${dropped}`);
+  });
+});
+
+describe("the machine description carries no unsourced figure", () => {
+  const profile = readFileSync(resolve(root, "public", "llms.txt"), "utf8");
+  const ledger = JSON.parse(
+    readFileSync(resolve(root, "src", "content", "signal-ledger.json"), "utf8"),
+  );
+  const lifetime = ledger.rows.find((row) => row.id === "npm.lifetime");
+
+  test("retired npm and tool counts are absent from the profile", () => {
+    for (const stale of [
+      "41,996",
+      "46,818",
+      "40,000+",
+      "12 tracked packages",
+      "44 tools",
+      "7 desktop tools",
+      "into 0.6.1",
+      "1,182 commits across 17 repositories",
+    ]) {
+      expect(profile, stale).not.toContain(stale);
+    }
+  });
+
+  test("the generated evidence names its row, source date and command", () => {
+    expect(llms).toContain("## Measured evidence");
+    expect(llms).toContain(lifetime.rendered);
+    expect(llms).toContain(lifetime.sourceFile);
+    expect(llms).toContain(lifetime.sourceDate);
+    expect(llms).toContain("UTC source date");
+    expect(llms).toContain("provisional");
+    expect(llms).toContain(`${probe.publishedRepos} published repositories`);
+    expect(llms).toContain(`${probe.publicRepos} public on the account`);
+    expect(linkProblems(summaries.summaries, lines)).toEqual([]);
   });
 });

@@ -9,15 +9,16 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
 import LedgerPage from "../src/components/LedgerPage";
-import { aiPractice, consequenceHeadline, consequenceLede, contactBlock, displayName, figures, heroRoleLine, name, proofRows, spineStamp, statusLine, systemArea, teamSize, teamWord, workBand, workFacts } from "../src/content/ledger";
-import { experience, formerRoleLine, spineDate, teamLine } from "../src/content/experience";
+import { aiPractice, consequenceHeadline, consequenceLede, contactBlock, displayName, figures, heroRoleLine, name, proofRows, spineStamp, standfirst, statusLine, systemArea, teamSize, teamWord, workBand, workFacts } from "../src/content/ledger";
+import { experience, formerRoleLine, provenance, spineDate, teamLine, tenureSpan } from "../src/content/experience";
 import { projects } from "../src/content/projects";
 import { signal, specLines } from "../src/content/signal";
 import { featuredRows, indexRows, metaOf, workShelfIntro } from "../src/content/showcase";
 import probe from "../src/content/repos.probe.json";
 import { CONTACT_EMAIL } from "../src/lib/contact";
+import { UNAVAILABLE, rowById, valueOfRow } from "../src/lib/signal-ledger";
 import { publishedRepoCount, publicRepoCount } from "../src/lib/repo-probe";
-import { coldRead, coordinates } from "../src/content/coordinates";
+import { coldRead, coordinates, ossCoordinate } from "../src/content/coordinates";
 
 const root = resolve(import.meta.dirname, "..");
 const read = (rel: string) => readFileSync(resolve(root, rel), "utf8");
@@ -520,15 +521,43 @@ describe("the coordinate and margin lines", () => {
         section.indexOf('<span class="ch-coordinate">'),
         section.indexOf("<h2"),
       );
-      expect(head.replace(/<[^>]+>/g, "")).toBe(
-        `${num} / ${label.toUpperCase()} / ${value} / ${coordinates[id].date}`,
+      const text = head.replace(/<[^>]+>/g, "");
+      const date = coordinates[id].date;
+      expect(text).toBe(
+        date
+          ? `${num} / ${label.toUpperCase()} / ${value} / ${date}`
+          : `${num} / ${label.toUpperCase()} / ${value}`,
       );
+      if (date) {
+        expect(section).toContain('class="coord-date"');
+      } else {
+        expect(text).not.toMatch(/ \/$/);
+        expect(section).not.toContain('class="coord-date"');
+      }
       expect(coordinates[id].value).toBe(value);
       expect(coordinates[id].date).toBe(
-        id === "oss" ? probe.measuredAt : signal.snapshotDate,
+        id === "work"
+          ? spineDate(tenureSpan)
+          : id === "oss"
+            ? probe.measuredAt
+            : "",
       );
     }
     expect(html).not.toContain('class="ch-index"');
+  });
+
+  test("each coordinate date comes from its own source, not the npm snapshot", () => {
+    expect(coordinates.work.date).toBe(spineDate(tenureSpan));
+    expect(coordinates.work.date).not.toBe(signal.snapshotDate);
+    expect(coordinates.oss.date).toBe(probe.measuredAt);
+    expect(coordinates.method.date).toBe("");
+    expect(coordinates.contact.date).toBe("");
+    for (const id of ["work", "method", "contact"] as const) {
+      const at = html.indexOf(`id="${id}"`);
+      const next = html.indexOf('<section id="', at + 8);
+      const section = html.slice(at, next === -1 ? undefined : next);
+      expect(section).not.toContain(signal.snapshotDate);
+    }
   });
 
   test("the Open Source coordinate is the account's public repo count", () => {
@@ -601,7 +630,63 @@ describe("the coordinate and margin lines", () => {
   });
 });
 
+describe("the Open Source coordinate freshness gate", () => {
+  // These cases pass an explicit clock to the helper that builds
+  // coordinates.oss.value. Fixture row states test the validator only;
+  // the live path is asserted against the rendered page above.
+  const measuredAt = new Date("2026-12-02T00:00:00Z");
+  const agedAt = new Date("2026-12-20T00:00:00Z");
+
+  test("a fresh ledger row keeps the exact REPOS token on the live path", () => {
+    expect(ossCoordinate(measuredAt)).toBe(`${probe.publishedRepos} REPOS`);
+    expect(ossCoordinate(measuredAt)).toBe(coordinates.oss.value);
+    expect(ossCoordinate(measuredAt)).toMatch(/^\d+ REPOS$/);
+    expect(html).toContain(`<span class="coord-value">${coordinates.oss.value}</span>`);
+  });
+
+  test("an aged ledger row renders no number at all", () => {
+    const degraded = ossCoordinate(agedAt);
+    expect(degraded).toBe(UNAVAILABLE);
+    expect(degraded).not.toMatch(/\d/);
+    expect(degraded).not.toContain("REPOS");
+  });
+
+  test("provisional row state renders, unavailable and null-valued rows do not", () => {
+    const published = rowById("repos.published")!;
+    expect(valueOfRow({ ...published, status: "provisional" }, measuredAt)).toBe(published.value);
+    expect(valueOfRow({ ...published, status: "unavailable" }, measuredAt)).toBeNull();
+    expect(valueOfRow({ ...published, value: null }, measuredAt)).toBeNull();
+  });
+});
+
 describe("the corrected record", () => {
+  test("the cold read opens on shipped work, not an installs headline", () => {
+    const [proposition] = standfirst.split(/(?<=\.)\s+/);
+    expect(proposition!).toContain("Hire a backend engineer who ships");
+    expect(proposition!).toContain("payments, cash management, and access control");
+    expect(proposition!).toContain("C#/.NET");
+    expect(standfirst).toContain(figures.commits!);
+    expect(standfirst).toContain(figures.repositories!);
+    for (const banned of [
+      "40,000+", "nearly a year", "retrieval index", "three MCP servers",
+    ]) {
+      expect(html).not.toContain(banned);
+    }
+    for (const banned of [
+      "40,000+", "installs", "nearly a year", "retrieval index", "three MCP servers",
+    ]) {
+      expect(coldRead.join(" ")).not.toContain(banned);
+      expect(standfirst).not.toContain(banned);
+    }
+    const delivered = [
+      ...experience.flatMap((entry) => [entry.outcome, entry.description]),
+      provenance,
+    ];
+    for (const sentence of standfirst.split(/(?<=\.)\s+/)) {
+      for (const line of delivered) expect(sentence).not.toBe(line);
+    }
+  });
+
   test("derived data uses the committed casing", () => {
     expect(signal.stamp).toContain("GitHub annual");
     expect(signal.stamp).not.toContain("github annual");
@@ -1217,7 +1302,10 @@ describe("the lead's pixel-pass residuals", () => {
     expect(coordinates.oss.margin).toContain(`measured ${probe.measuredAt.replace(/-/g, "\u2011")}`);
     expect(coordinates.oss.margin).not.toContain(probe.measuredAt);
     expect(coordinates.oss.margin).toContain(
-      `${probe.publishedRepos} public, ${featuredRows.length + indexRows.length} shown`,
+      `${probe.publishedRepos} published, ${featuredRows.length + indexRows.length} shown`,
+    );
+    expect(coordinates.oss.margin).not.toContain(
+      `${probe.publishedRepos} public`,
     );
     // The coordinate line and the bake-date stamp still print the raw values.
     expect(html).toContain(probe.measuredAt);
@@ -1241,7 +1329,21 @@ describe("the lead's hand-pass tablet faults", () => {
   test("coordinate value and date are indivisible tokens", () => {
     const css = read("src/styles/ledger.css");
     expect(html.match(/class="coord-value"/g) ?? []).toHaveLength(4);
-    expect(html.match(/class="coord-date"/g) ?? []).toHaveLength(4);
+    const dated = ORDER.filter((id) => coordinates[id].date !== "");
+    expect(dated).toEqual(["work", "oss"]);
+    expect(html.match(/class="coord-date"/g) ?? []).toHaveLength(dated.length);
+    for (const id of ORDER) {
+      if (coordinates[id].date) continue;
+      const at = html.indexOf(`id="${id}"`);
+      const next = html.indexOf('<section id="', at + 8);
+      const section = html.slice(at, next === -1 ? undefined : next);
+      const head = section.slice(
+        section.indexOf('<span class="ch-coordinate">'),
+        section.indexOf("<h2"),
+      );
+      expect(head.replace(/<[^>]+>/g, "")).not.toMatch(/ \/$/);
+      expect(section).not.toContain('class="coord-date"');
+    }
     expect(css).toMatch(/\.coord-value,\s*\.coord-date \{[^}]*white-space:\s*nowrap/);
   });
 

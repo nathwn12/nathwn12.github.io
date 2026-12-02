@@ -1,74 +1,74 @@
 {
   "source": "npm download-count API and GitHub GraphQL, measured by scripts/open-source-stats.mjs",
-  "generatedAt": "2026-12-01T06:53:38.756Z",
-  "snapshotDate": "2026-11-28",
-  "npmMonth": 26023,
-  "npmAllTime": 45360,
+  "generatedAt": "2026-12-02T08:11:43.654Z",
+  "snapshotDate": "2026-11-30",
+  "npmMonth": 29913,
+  "npmAllTime": 51876,
   "packages": [
     {
       "name": "@nathwn12/janua",
-      "month": 3456,
-      "allTime": 3398
+      "month": 3293,
+      "allTime": 3665
     },
     {
       "name": "@nathwn12/oc-bifrost",
-      "month": 1296,
-      "allTime": 6653
+      "month": 1669,
+      "allTime": 7074
     },
     {
       "name": "gladius-mcp",
-      "month": 1778,
-      "allTime": 3830
+      "month": 2012,
+      "allTime": 4101
     },
     {
       "name": "hand-mcp",
-      "month": 2942,
-      "allTime": 2635
+      "month": 3465,
+      "allTime": 3465
     },
     {
       "name": "oc-discord-rpc",
-      "month": 974,
-      "allTime": 974
+      "month": 1527,
+      "allTime": 1527
     },
     {
       "name": "oc-flight-deck",
-      "month": 3227,
-      "allTime": 10025
+      "month": 3794,
+      "allTime": 10863
     },
     {
       "name": "oc-harness-setup",
-      "month": 1306,
-      "allTime": 3579
+      "month": 1287,
+      "allTime": 3655
     },
     {
       "name": "oc-phone-link",
-      "month": 881,
-      "allTime": 326
+      "month": 1447,
+      "allTime": 1447
     },
     {
       "name": "oc-plugin-view",
-      "month": 978,
-      "allTime": 967
+      "month": 1289,
+      "allTime": 1289
     },
     {
       "name": "oc-talk",
-      "month": 4898,
-      "allTime": 4659
+      "month": 4896,
+      "allTime": 5353
     },
     {
       "name": "oc-title",
-      "month": 514,
-      "allTime": 481
+      "month": 865,
+      "allTime": 865
     },
     {
       "name": "puppet-mcp",
-      "month": 2571,
-      "allTime": 5253
+      "month": 2841,
+      "allTime": 5572
     },
     {
       "name": "rea-shim",
-      "month": 1202,
-      "allTime": 2580
+      "month": 1528,
+      "allTime": 3000
     }
   ],
   "github": {

@@ -26,6 +26,12 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const DAY_MS = 86_400_000;
 const STRIP_DAYS = 30;
 
+const canonicalDate = (value: unknown): value is string => {
+  if (typeof value !== "string" || !DATE.test(value)) return false;
+  const ms = Date.parse(`${value}T00:00:00Z`);
+  return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === value;
+};
+
 const isCount = (value: unknown): value is number =>
   Number.isSafeInteger(value) && (value as number) >= 0;
 
@@ -36,23 +42,25 @@ const nextDate = (date: string, days: number) =>
 
 /**
  * The this-month npm figure is shown only when the whole measurement agrees:
- * the same settlement date as the committed all-time snapshot, the exact
- * package inventory in order, per-package months summing to the total, and the
- * all-time figures matching the other committed snapshot. Anything else is
- * `null`, which the readout renders as "unavailable" — never a guess and never
- * a partial sum.
+ * the same anchored settlement date as the committed all-time snapshot, the
+ * exact package inventory in order, per-package months summing to the total,
+ * and the all-time figures matching the other committed snapshot. Anything
+ * else is `null` — never a guess and never a partial sum.
  */
 export function monthFigure(
   value: unknown,
   expectedNames: readonly string[],
   npmSnapshot: NpmDownloadSnapshot,
 ): number | null {
-  if (!value || typeof value !== "object") return null;
+  if (!value || typeof value !== "object" || !npmSnapshot || typeof npmSnapshot !== "object") {
+    return null;
+  }
   const stats = value as Partial<OpenSourceStatsSnapshot>;
   if (
-    typeof stats.snapshotDate !== "string" ||
-    !DATE.test(stats.snapshotDate) ||
+    !canonicalDate(stats.snapshotDate) ||
+    !canonicalDate(npmSnapshot.snapshotDate) ||
     stats.snapshotDate !== npmSnapshot.snapshotDate ||
+    npmSnapshot.coverage?.through !== npmSnapshot.snapshotDate ||
     !isCount(stats.npmMonth) ||
     !isCount(stats.npmAllTime) ||
     stats.npmAllTime !== npmSnapshot.total ||
@@ -105,7 +113,7 @@ export function activityCells(value: unknown): ActivityCell[] {
   }
   const days = stats.activity;
   for (const day of days) {
-    if (!day || typeof day.date !== "string" || !DATE.test(day.date)) {
+    if (!day || !canonicalDate(day.date)) {
       throw new Error("the activity calendar holds an invalid date");
     }
     if (!isCount(day.value)) throw new Error(`invalid activity count for ${day.date}`);
@@ -116,7 +124,7 @@ export function activityCells(value: unknown): ActivityCell[] {
     }
     return day.date;
   }, "" as string);
-  if (!cursor || !DATE.test(cursor)) throw new Error("the activity calendar is empty");
+  if (!cursor || !canonicalDate(cursor)) throw new Error("the activity calendar is empty");
   if (
     !Array.isArray(stats.github?.calendarRange) ||
     stats.github.calendarRange[1] !== cursor
@@ -137,17 +145,17 @@ export function activityCells(value: unknown): ActivityCell[] {
 }
 
 /**
- * The GitHub figures and the npm figures are written by the same daily job into
- * one committed measurement, so they share one honesty contract. Ten days holds
- * a week of missed scheduled runs and the three-day npm settlement offset; past
- * that the readout degrades rather than presenting an ageing number as current.
+ * The GitHub figures and the npm figures are written by the same job into one
+ * committed measurement, so they share one honesty contract. Ten days holds a
+ * week of missed scheduled runs and the newest reported npm day; past that the
+ * readout degrades rather than presenting an ageing number as current.
  */
 export const MAX_GITHUB_FRESH_DAYS = 10;
 
 export function githubSnapshotAgeDays(value: unknown, now = new Date()): number | null {
   if (!value || typeof value !== "object") return null;
   const snapshotDate = (value as Partial<OpenSourceStatsSnapshot>).snapshotDate;
-  if (typeof snapshotDate !== "string" || !DATE.test(snapshotDate)) return null;
+  if (!canonicalDate(snapshotDate)) return null;
   const snapshotMs = Date.parse(`${snapshotDate}T00:00:00Z`);
   const todayMs = Date.parse(`${now.toISOString().slice(0, 10)}T00:00:00Z`);
   if (
