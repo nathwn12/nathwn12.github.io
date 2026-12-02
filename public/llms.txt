@@ -12,13 +12,11 @@ Open to AI Engineer, Agentic Engineer, and Forward Deployed Engineer roles — r
 
 ## Evidence
 
-- Three MCP servers in Rust: Hand (44 tools: 36 browser over CDP, 8 Windows desktop over UIA), Gladius (25 browser tools over CDP), Puppet (7 desktop tools over UI Automation), published on npm and GitHub Releases.
+- Three MCP servers in Rust — Hand, Gladius and Puppet — published on npm and GitHub Releases.
 - OpenCode agent-harness plugins: live session cost/token/cache/context telemetry, V1-to-V2 hook compatibility, consent-first setup with a dry-run manifest and clean uninstall.
 - SQLite FTS5/BM25 memory index with read-only recall, atomic rebuild, and node:test coverage.
-- 41,996 npm installs across 12 tracked packages, measured 2026-11-27 (40,000+; the registry point on 2026-12-01 reports 46,818 across 13 packages).
 - Worst-case payment query time: about 60 seconds to under 1 second, by migrating AWS-hosted services from MySql.Data to MySqlConnector with index tuning.
 - Authentication: JWT, OAuth 2.0, OpenID Connect, RBAC and ABAC across payment services.
-- Delivery volume: 1,182 commits across 17 repositories, 2023 to 2026.
 
 ## Experience
 

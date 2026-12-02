@@ -2,6 +2,7 @@ import { projects } from "./projects";
 import probe from "./repos.probe.json";
 import aiSummaries from "./ai-summaries.json";
 import downloads from "./npm-downloads.json";
+import { rowById, isRenderable, UNAVAILABLE, statusOfId } from "../lib/signal-ledger";
 
 /**
  * The work is the open-source record: what each tool does, why it exists, and
@@ -37,7 +38,7 @@ if (!handTools) throw new Error("showcase.ts: hand tool count is missing");
  *  warm on the work itself, and free of any figure another chapter owns. */
 const DETAILS: Readonly<Record<string, string>> = {
   hand:
-    `Shipped through 2026 into 0.6.1. The browser engine drives Chromium over CDP and the desktop engine works in the background without moving the pointer or stealing focus — ${handTools} my own harness calls every day.`,
+    `Shipped through 2026. The browser engine drives Chromium over CDP and the desktop engine works in the background without moving the pointer or stealing focus — ${handTools} my own harness calls every day.`,
   puppet:
     "Six narrow tools, each target-locked to a window revalidated before every call. Clipboard writes are refused unless explicitly allowed.",
   gladius:
@@ -84,6 +85,8 @@ export interface ShowcaseRow {
   /** Null when neither the probe nor the machine summary names one. */
   language: string | null;
   lifetime: number | null;
+  /** True when the mapped package exists but its ledger row cannot be shown. */
+  lifetimeUnavailable: boolean;
   /** The probe's last-push date, when the repo is in the probe. */
   pushedAt: string | null;
   /** The row speaks from the repo's own machine summary when one exists. */
@@ -121,23 +124,47 @@ const byRepo = new Map(probe.repos.map((repo) => [repo.name, repo]));
 const bySummary = new Map(
   aiSummaries.summaries.map((summary) => [summary.repo, summary]),
 );
-const byPackage = new Map(downloads.packages.map((item) => [item.name, item.downloads]));
+/** A missing or renamed package is a defect, never a zero-install claim. */
+export function lifetimeOf(
+  names: readonly string[],
+  byPackage: ReadonlyMap<string, number>,
+): number | null {
+  if (names.length === 0) return null;
+  let sum = 0;
+  for (const name of names) {
+    const value = byPackage.get(name);
+    if (value === undefined || !Number.isSafeInteger(value) || value < 0) {
+      throw new Error(`showcase.ts: npm package ${name} is missing from the committed ledger`);
+    }
+    sum += value;
+  }
+  return sum;
+}
+
+const ledgerPackageValue = (name: string): number | null => {
+  const row = rowById(`npm.package.${name}`);
+  if (!row || row.value === null || !isRenderable(statusOfId(`npm.package.${name}`))) return null;
+  return row.value;
+};
+
+const byPackage = new Map(
+  downloads.packages.map((item) => [item.name, ledgerPackageValue(item.name) ?? item.downloads]),
+);
 
 const rows: ShowcaseRow[] = projects.map((project, index) => {
   const repo = byRepo.get(project.dir);
   const summary = bySummary.get(project.dir);
   const names = PACKAGE_NAMES[project.dir] ?? [];
-  const lifetime = names.reduce(
-    (sum, name) => sum + (byPackage.get(name) ?? 0),
-    0,
-  );
+  const lifetime = lifetimeOf(names, byPackage);
+  const lifetimeUnavailable =
+    names.length > 0 && names.some((name) => ledgerPackageValue(name) === null);
   // Status tokens ride the claim, in the row's voice, never as decoration.
   // A repo that calls itself a draft is marked `seed`; a summary older than
   // the repo's last push is marked `stale`. Neither is hidden.
   const tokens = [
     summary?.draft ? "seed" : null,
     summary?.stale ? "stale" : null,
-    summary?.vanished ? `unavailable since ${summary.lastSeen}` : null,
+    summary?.vanished && !repo ? `unavailable since ${summary.lastSeen}` : null,
   ].filter(Boolean);
   return {
     num: String(index + 1).padStart(2, "0"),
@@ -151,7 +178,8 @@ const rows: ShowcaseRow[] = projects.map((project, index) => {
     tech: project.tech.slice(0, 3),
     metaSource: [summary?.one_line, repo?.description].filter(Boolean).join(" "),
     language: repo?.primaryLanguage ?? summary?.stack?.find(Boolean) ?? project.tech[0] ?? null,
-    lifetime: names.length > 0 ? lifetime : null,
+    lifetime,
+    lifetimeUnavailable,
     pushedAt: repo?.pushedAt ?? null,
     seeded: Boolean(summary),
     seed: summary?.draft ?? false,
@@ -188,8 +216,9 @@ export function stackTokensOf(row: ShowcaseRow): string[] {
  *  a repo with an npm release, otherwise the probe language plus at most two
  *  allowlisted tokens from its own prose. Never blank by construction. */
 export function metaOf(row: ShowcaseRow): string {
+  if (row.lifetimeUnavailable) return UNAVAILABLE;
   if (row.lifetime !== null) {
-    return `${row.lifetime.toLocaleString("en-US")} installs`;
+    return `${row.lifetime.toLocaleString("en-US")} downloads`;
   }
   return [row.language, ...stackTokensOf(row)].filter(Boolean).join(" · ");
 }

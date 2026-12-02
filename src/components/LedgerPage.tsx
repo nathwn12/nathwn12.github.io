@@ -23,8 +23,10 @@ import {
   workBand,
   workFacts,
 } from "../content/ledger";
-import { coldRead, coordinates, type CoordinateKey } from "../content/coordinates";
-import { signal, specLines } from "../content/signal";
+import { coldRead, coordinates, type Coordinate, type CoordinateKey } from "../content/coordinates";
+import { fmt, renderable, signal, specLines } from "../content/signal";
+import { formatThrough } from "../lib/open-source-stats";
+import { UNAVAILABLE } from "../lib/signal-ledger";
 import {
   featuredRows,
   indexRows,
@@ -46,13 +48,34 @@ const SECTIONS = [
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 
 /** The numbers cell: a real download count, else the probe's last push. */
-export const figureOf = (row: { lifetime: number | null; pushedAt: string | null }): string | null => {
+export const figureOf = (row: {
+  lifetime: number | null;
+  lifetimeUnavailable: boolean;
+  pushedAt: string | null;
+}): string | null => {
+  if (row.lifetimeUnavailable) return UNAVAILABLE;
   if (row.lifetime !== null) return row.lifetime.toLocaleString("en-US");
   if (!row.pushedAt) return null;
   const [, month, day] = row.pushedAt.split("-");
   const label = MONTHS[Number(month) - 1];
   return label && day ? `pushed ${Number(day)} ${label}` : `pushed ${row.pushedAt}`;
 };
+
+/** The tail carries the value always, and the date only when one is known. */
+export function CoordTail({ coord }: { coord: Coordinate }) {
+  return (
+    <span className="coord-tail">
+      {` / `}
+      <span className="coord-value">{coord.value}</span>
+      {coord.date ? (
+        <>
+          {` / `}
+          <span className="coord-date">{coord.date}</span>
+        </>
+      ) : null}
+    </span>
+  );
+}
 
 function Cluster({
   id,
@@ -88,12 +111,7 @@ function Cluster({
               {index}
             </span>
             {` / ${label.toUpperCase()}`}
-            <span className="coord-tail">
-              {` / `}
-              <span className="coord-value">{coord.value}</span>
-              {` / `}
-              <span className="coord-date">{coord.date}</span>
-            </span>
+            <CoordTail coord={coord} />
           </span>
           <h2 id={`${id}-title`} className="ch-name">
             {label}
@@ -320,11 +338,11 @@ export default function LedgerPage() {
           <div className="top">
             <div className="counts-for">
               <div className="flabel">What this counts</div>
-              <p className="counts-line">Lifetime installs across {signal.packages.length} npm packages — each strip below traces its own recent movement.</p>
+              <p className="counts-line">Lifetime downloads across {signal.packages.length} npm packages — each strip below traces its own recent movement.</p>
             </div>
             <div className="lifetime">
-              <CountUp value={signal.allTime} className="figure" />
-              <div className="flabel">npm installs / lifetime</div>
+              <CountUp value={renderable("npm.lifetime") ? signal.allTime : null} className="figure" />
+              <div className="flabel">npm downloads / lifetime</div>
             </div>
           </div>
 
@@ -344,7 +362,11 @@ export default function LedgerPage() {
                   ))}
                 </div>
                 <Sparkline values={item.daily} />
-                <div className="pval">{item.allTime.toLocaleString("en-US")}</div>
+                <div className="pval">{
+                  item.renderable && item.allTime !== null
+                    ? fmt(item.allTime)
+                    : UNAVAILABLE
+                }</div>
               </div>
             ))}
           </div>
@@ -390,23 +412,23 @@ export default function LedgerPage() {
           <div className="lower">
             <div className="micros">
               <div className="micro">
-                <CountUp value={signal.github.commits} />
+                <CountUp value={renderable("github.commits") ? signal.github.commits : null} />
                 <span>commits / 12 mo</span>
               </div>
               <div className="micro">
-                <CountUp value={signal.repos} />
-                <span>public repos</span>
+                <CountUp value={renderable("repos.published") ? signal.publicRepos : null} />
+                <span>published repos</span>
               </div>
               <div className="micro">
-                <CountUp value={signal.github.contributions} />
+                <CountUp value={renderable("github.contributions") ? signal.github.contributions : null} />
                 <span>contributions / 12 mo</span>
               </div>
               <div className="micro">
-                <CountUp value={signal.github.pullRequests} />
+                <CountUp value={renderable("github.pullRequests") ? signal.github.pullRequests : null} />
                 <span>pull requests / 12 mo</span>
               </div>
               <div className="micro">
-                <CountUp value={signal.packageCount} />
+                <CountUp value={renderable("npm.packages") ? signal.packageCount : null} />
                 <span>npm packages</span>
               </div>
             </div>
@@ -414,10 +436,21 @@ export default function LedgerPage() {
               <div className="heat">
                 <Heatmap />
               </div>
-              <div className="hnote">{signal.activityText}</div>
+              <div className="hnote">{
+                renderable("github.activity") ? signal.activityText : UNAVAILABLE
+              }</div>
             </div>
           </div>
           <div className="stamp">{signal.stamp}</div>
+          {signal.newest.day !== null && (
+            <p className="provisional-note">
+              provisional newest bucket ·{" "}
+              <time dateTime={signal.newest.day}>
+                {formatThrough(signal.newest.day)}
+              </time>{" "}
+              · {signal.newest.value !== null && renderable("npm.newest") ? fmt(signal.newest.value) : UNAVAILABLE} downloads
+            </p>
+          )}
         </Cluster>
 
         <Cluster id="method" index="03" label="Approach" variant="ma" active={active}>

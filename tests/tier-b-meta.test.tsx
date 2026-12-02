@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * Tier-B rows carry one honest meta cell: exact all-time installs when the
+ * Tier-B rows carry one honest meta cell: exact all-time downloads when the
  * repo ships on npm, otherwise the probe language plus up to two allowlisted
  * tokens found literally in that repo's own prose. Nothing blank survives.
  */
@@ -10,6 +10,7 @@ import { describe, expect, test } from "vitest";
 import LedgerPage from "../src/components/LedgerPage";
 import {
   indexRows,
+  lifetimeOf,
   metaOf,
   PACKAGE_NAMES,
   STACK_ALLOWLIST,
@@ -53,7 +54,7 @@ describe("one honest meta cell per tier-B row", () => {
     }
   });
 
-  test("installs cells equal the snapshot value for the mapped package", () => {
+  test("download cells equal the snapshot value for the mapped package", () => {
     const byPackage = new Map(
       downloads.packages.map((item) => [item.name, item.downloads]),
     );
@@ -65,9 +66,9 @@ describe("one honest meta cell per tier-B row", () => {
         0,
       );
       expect(row.lifetime).toBe(expected);
-      expect(metaOf(row)).toBe(`${expected.toLocaleString("en-US")} installs`);
+      expect(metaOf(row)).toBe(`${expected.toLocaleString("en-US")} downloads`);
       expect(entries.join(" ")).toContain(
-        `<span class="b-meta">${expected.toLocaleString("en-US")} installs</span>`,
+        `<span class="b-meta">${expected.toLocaleString("en-US")} downloads</span>`,
       );
     }
   });
@@ -89,7 +90,19 @@ describe("one honest meta cell per tier-B row", () => {
 
   test("every index row produces one derived value", () => {
     expect(indexRows).toHaveLength(10);
-    expect(indexRows.filter((row) => metaOf(row).endsWith(" installs"))).toHaveLength(1);
-    expect(indexRows.filter((row) => !metaOf(row).endsWith(" installs"))).toHaveLength(9);
+    expect(indexRows.filter((row) => metaOf(row).endsWith(" downloads"))).toHaveLength(1);
+    expect(indexRows.filter((row) => !metaOf(row).endsWith(" downloads"))).toHaveLength(9);
+  });
+});
+
+describe("a missing package cannot render a zero", () => {
+  test("an absent or renamed npm name throws instead of summing to zero", () => {
+    expect(() => lifetimeOf(["not-published"], new Map())).toThrow(
+      /npm package not-published is missing from the committed ledger/,
+    );
+    expect(() => lifetimeOf([...PACKAGE_NAMES["oc-collections"]!, "gone"], new Map())).toThrow(
+      /missing from the committed ledger/,
+    );
+    expect(lifetimeOf([], new Map())).toBeNull();
   });
 });
