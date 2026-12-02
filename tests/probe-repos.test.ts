@@ -71,16 +71,21 @@ describe("the repo snapshot write", () => {
 });
 
 describe("the language claim after a refresh", () => {
-  test("the refreshed repo's first tech chip matches the committed record", () => {
-    const dir = "spotify-playlist-to-youtube";
-    const recorded = committed.repos.find((repo) => repo.name === dir);
-    const project = projects.find((row) => row.dir === dir);
-    expect(recorded, "the refreshed repo is in the committed record").toBeDefined();
-    expect(project, "the refreshed repo is listed in projects.ts").toBeDefined();
-    expect(project!.tech[0], "tech[0] is the language GitHub reports").toBe(
-      recorded!.primaryLanguage,
-    );
-  });
+  for (const dir of [
+    "oc-collections",
+    "bytefry",
+    "spotify-playlist-to-youtube",
+  ]) {
+    test(`${dir} leads with the language GitHub reports`, () => {
+      const recorded = committed.repos.find((repo) => repo.name === dir);
+      const project = projects.find((row) => row.dir === dir);
+      expect(recorded, "the repo is in the committed record").toBeDefined();
+      expect(project, "the repo is listed in projects.ts").toBeDefined();
+      expect(project!.tech[0], "tech[0] is the language GitHub reports").toBe(
+        recorded!.primaryLanguage,
+      );
+    });
+  }
 
   test("a primaryLanguage drift is written when the record is refreshed", () => {
     const out = tempSnapshot();

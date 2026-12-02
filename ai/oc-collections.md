@@ -4,7 +4,7 @@ repo: oc-collections
 url: https://github.com/nathwn12/oc-collections
 one_line: Install OpenCode plugins, MCP servers and CLIs one package at a time
 stack: [Rust]
-topics: [Rust, TypeScript, npm workspaces, OpenCode plugin API, MCP]
+topics: [JavaScript, TypeScript, npm workspaces, OpenCode plugin API, MCP]
 language: JavaScript
 status: draft
 since: 2026-10
