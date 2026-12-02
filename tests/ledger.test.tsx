@@ -1262,7 +1262,10 @@ describe("the lead's pixel-pass residuals", () => {
     expect(coordinates.oss.margin).toContain(`measured ${probe.measuredAt.replace(/-/g, "\u2011")}`);
     expect(coordinates.oss.margin).not.toContain(probe.measuredAt);
     expect(coordinates.oss.margin).toContain(
-      `${probe.publishedRepos} public, ${featuredRows.length + indexRows.length} shown`,
+      `${probe.publishedRepos} published, ${featuredRows.length + indexRows.length} shown`,
+    );
+    expect(coordinates.oss.margin).not.toContain(
+      `${probe.publishedRepos} public`,
     );
     // The coordinate line and the bake-date stamp still print the raw values.
     expect(html).toContain(probe.measuredAt);
