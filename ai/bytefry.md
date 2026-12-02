@@ -4,7 +4,7 @@ repo: bytefry
 url: https://github.com/nathwn12/bytefry
 one_line: Deep-fry images locally on Windows with repeat JPEG crush, a bulge and five filters.
 stack: [C#]
-topics: [C#, WinForms, WebView2, WebGL]
+topics: [JavaScript, C#, WinForms, WebView2, WebGL]
 language: JavaScript
 status: draft
 since: 2026-11

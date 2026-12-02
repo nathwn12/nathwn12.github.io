@@ -8,6 +8,7 @@
   "isFork": false,
   "parent": null,
   "topics": [
+    "JavaScript",
     "C#",
     "WinForms",
     "WebView2",
