@@ -25,4 +25,4 @@ GitHub description: AI Forward Engineer portfolio: agentic systems, MCP servers,
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-01 · summaries 2026-11-30 · stats 2026-11-28. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-01 · summaries 2026-12-01 · stats 2026-11-30. Schema nathwn12/ai-card/1.

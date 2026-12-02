@@ -14,7 +14,7 @@ updated: 2026-11-30
 draft: true
 measured: 2026-12-01
 stale: false
-vanished: false
+vanished: true
 ---
 
 # nstack-fleet
@@ -25,4 +25,4 @@ GitHub description: Check every repository against one detector-matched policy w
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-01 · summaries 2026-11-30 · stats 2026-11-28. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-01 · summaries 2026-12-01 · stats 2026-11-30. Schema nathwn12/ai-card/1.
