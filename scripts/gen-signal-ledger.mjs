@@ -26,13 +26,76 @@ try {
   scriptDir = undefined;
 }
 scriptDir ??= resolve(process.cwd(), "scripts");
-export const root = resolve(scriptDir, "..");
+export const root = process.env.LEDGER_ROOT ? resolve(process.env.LEDGER_ROOT) : resolve(scriptDir, "..");
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SCHEMA = 1;
 const DAY_MS = 86_400_000;
 
 const isCount = (value) => Number.isSafeInteger(value) && value >= 0;
 const fmt = (value) => Number(value).toLocaleString("en-US");
+
+/** The anchors the npm counting seam declares; nothing here invents one. */
+const ANCHOR_ENDPOINT = "https://api.npmjs.org/downloads/point/last-day";
+const REQUIRED_ENDPOINTS = ["anchor", "registry", "point", "range", "month"];
+const canonicalDate = (value) =>
+  typeof value === "string" &&
+  DATE.test(value) &&
+  Number.isFinite(Date.parse(`${value}T00:00:00Z`)) &&
+  new Date(Date.parse(`${value}T00:00:00Z`)).toISOString().slice(0, 10) === value;
+const isoUtc = (value) =>
+  typeof value === "string" &&
+  Number.isFinite(Date.parse(value)) &&
+  new Date(Date.parse(value)).toISOString() === value;
+
+/**
+ * A declared coverage or endpoint block must agree with the UTC source date.
+ * A snapshot from before those fields were written declares nothing, so it
+ * keeps the older contract; a snapshot that declares them is rejected when
+ * any anchor, date or endpoint is missing, malformed or divergent.
+ */
+export function coverageProblem(snapshot) {
+  if (!snapshot || typeof snapshot !== "object") return "npm snapshot is missing";
+  const declaresCoverage = snapshot.coverage !== undefined;
+  const declaresEndpoints = snapshot.endpoints !== undefined;
+  if (!declaresCoverage && !declaresEndpoints) return null;
+  if (!declaresCoverage || !declaresEndpoints) {
+    return "npm snapshot declares coverage or endpoints but not both";
+  }
+  const coverage = snapshot.coverage;
+  if (!coverage || typeof coverage !== "object") return "npm coverage is malformed";
+  if (!isoUtc(coverage.asOf)) return "npm coverage.asOf is not an ISO UTC timestamp";
+  if (!canonicalDate(coverage.through)) return "npm coverage.through is not a UTC date";
+  if (!canonicalDate(snapshot.snapshotDate)) return "npm snapshotDate is not a UTC date";
+  if (coverage.through !== snapshot.snapshotDate) {
+    return `npm coverage.through ${coverage.through} disagrees with snapshotDate ${snapshot.snapshotDate}`;
+  }
+  if (
+    !coverage.anchor ||
+    coverage.anchor.endpoint !== ANCHOR_ENDPOINT ||
+    !canonicalDate(coverage.anchor.day) ||
+    coverage.anchor.day !== coverage.through
+  ) {
+    return "npm coverage.anchor disagrees with coverage.through";
+  }
+  if (typeof coverage.note !== "string" || coverage.note.length === 0) {
+    return "npm coverage.note is missing";
+  }
+  for (const key of REQUIRED_ENDPOINTS) {
+    const endpoint = snapshot.endpoints[key];
+    if (typeof endpoint !== "string" || endpoint.length === 0) {
+      return `npm endpoint ${key} is missing or malformed`;
+    }
+  }
+  for (const item of Array.isArray(snapshot.packages) ? snapshot.packages : []) {
+    if (item?.firstBucket !== undefined && item.firstBucket !== item.created) {
+      return `npm package ${item.name}.firstBucket disagrees with its creation day`;
+    }
+    if (item?.lastBucket !== undefined && item.lastBucket !== item.through) {
+      return `npm package ${item.name}.lastBucket disagrees with its through day`;
+    }
+  }
+  return null;
+}
 
 export function ageDays(sourceDate, now = new Date()) {
   if (typeof sourceDate !== "string" || !DATE.test(sourceDate)) return null;
@@ -49,6 +112,7 @@ export function ageDays(sourceDate, now = new Date()) {
  * a broken total or a missing daily series is unavailable — never zero.
  */
 export function structuralStatus(snapshot) {
+  if (coverageProblem(snapshot) !== null) return "unavailable";
   if (
     !snapshot ||
     snapshot.source !== "npm" ||
@@ -90,6 +154,7 @@ export function structuralStatus(snapshot) {
 /** The one-month figure only when the whole measurement agrees. */
 export function reconcileMonth(stats, snapshot, names) {
   if (!stats || typeof stats !== "object" || !snapshot || !Array.isArray(names)) return null;
+  if (coverageProblem(snapshot) !== null) return null;
   if (
     typeof stats.snapshotDate !== "string" ||
     !DATE.test(stats.snapshotDate) ||
@@ -134,6 +199,9 @@ export function reconcileMonth(stats, snapshot, names) {
  * is a provisional backfill — both are counted exactly once.
  */
 export function newestBucket(snapshot) {
+  if (coverageProblem(snapshot) !== null) {
+    return { day: null, value: null, status: "unavailable" };
+  }
   if (!snapshot || !Array.isArray(snapshot.packages) || snapshot.packages.length === 0) {
     return { day: null, value: null, status: "unavailable" };
   }
@@ -185,6 +253,8 @@ const repoStatus = (probe) =>
     : "unavailable";
 
 export function buildLedger({ downloads, stats, packages, probe, summaries }) {
+  const problem = coverageProblem(downloads);
+  if (problem !== null) throw new Error(`gen-signal-ledger: ${problem}`);
   const npmStatus = structuralStatus(downloads);
   const month = reconcileMonth(stats, downloads, packages);
   const bucket = newestBucket(downloads);
@@ -349,18 +419,23 @@ const invokedDirectly =
   process.argv[1] && resolve(process.argv[1]) === resolve(scriptDir, "gen-signal-ledger.mjs");
 
 if (invokedDirectly) {
-  const text = ledgerText(buildLedger(loadSources()));
-  if (process.argv.includes("--check")) {
-    const committed = existsSync(artifact) ? readFileSync(artifact, "utf8") : "";
-    if (committed !== text) {
-      console.error(
-        "FAIL: src/content/signal-ledger.json is stale; regenerate with node scripts/gen-signal-ledger.mjs",
-      );
-      process.exit(1);
+  try {
+    const text = ledgerText(buildLedger(loadSources()));
+    if (process.argv.includes("--check")) {
+      const committed = existsSync(artifact) ? readFileSync(artifact, "utf8") : "";
+      if (committed !== text) {
+        console.error(
+          "FAIL: src/content/signal-ledger.json is stale; regenerate with node scripts/gen-signal-ledger.mjs",
+        );
+        process.exit(1);
+      }
+      console.log(`OK: signal ledger matches its committed sources (${JSON.parse(text).rows.length} rows)`);
+    } else {
+      writeFileSync(artifact, text, "utf8");
+      console.log(`OK: wrote src/content/signal-ledger.json (${JSON.parse(text).rows.length} rows)`);
     }
-    console.log(`OK: signal ledger matches its committed sources (${JSON.parse(text).rows.length} rows)`);
-  } else {
-    writeFileSync(artifact, text, "utf8");
-    console.log(`OK: wrote src/content/signal-ledger.json (${JSON.parse(text).rows.length} rows)`);
+  } catch (error) {
+    console.error(`FAIL: ${error.message}`);
+    process.exit(1);
   }
 }
