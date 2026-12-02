@@ -15,6 +15,7 @@ import {
   writeRecordIfChanged,
 } from "../scripts/probe-repos.mjs";
 import committed from "../src/content/repos.probe.json";
+import { projects } from "../src/content/projects";
 
 const tempDirs: string[] = [];
 afterEach(() => {
@@ -66,5 +67,41 @@ describe("the repo snapshot write", () => {
     expect(JSON.parse(written).repos[0].pushedAt).toBe("1999-01-01");
     expect(JSON.parse(written).publicRepos).toBe(committed.publicRepos + 1);
     expect(writeRecordIfChanged(out, changed)).toBe(false);
+  });
+});
+
+describe("the language claim after a refresh", () => {
+  test("the refreshed repo's first tech chip matches the committed record", () => {
+    const dir = "spotify-playlist-to-youtube";
+    const recorded = committed.repos.find((repo) => repo.name === dir);
+    const project = projects.find((row) => row.dir === dir);
+    expect(recorded, "the refreshed repo is in the committed record").toBeDefined();
+    expect(project, "the refreshed repo is listed in projects.ts").toBeDefined();
+    expect(project!.tech[0], "tech[0] is the language GitHub reports").toBe(
+      recorded!.primaryLanguage,
+    );
+  });
+
+  test("a primaryLanguage drift is written when the record is refreshed", () => {
+    const out = tempSnapshot();
+    writeFileSync(out, serializeRecord(committed), "utf8");
+
+    const drifted = {
+      ...committed,
+      repos: committed.repos.map((repo, index) =>
+        index === 0
+          ? {
+              ...repo,
+              primaryLanguage: repo.primaryLanguage === "Rust" ? "Python" : "Rust",
+            }
+          : repo,
+      ),
+    };
+    expect(writeRecordIfChanged(out, drifted)).toBe(true);
+    const written = readFileSync(out, "utf8");
+    expect(JSON.parse(written).repos[0].primaryLanguage).toBe(
+      drifted.repos[0].primaryLanguage,
+    );
+    expect(writeRecordIfChanged(out, drifted)).toBe(false);
   });
 });
