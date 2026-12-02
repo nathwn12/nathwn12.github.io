@@ -12,7 +12,7 @@ import { ProjectSchema } from "../types/models";
  * `src/content/repos.probe.json`, measured by
  * `node scripts/probe-repos.mjs` at build time, which reads the live account:
  * `gh repo list nathwn12 --limit 200` filtered to public and non-archived.
- * After the 2026-12-01 probe, seventeen repositories are public and fifteen
+ * After the 2026-12-02 probe, seventeen repositories are public and fifteen
  * are published (public and not archived): thirteen are listed as case studies
  * and the profile README and this site are metadata entries. Every published
  * repository is covered, so `OMITTED_FROM_CARDS` is empty — a future omission
@@ -270,7 +270,7 @@ export const projects: ProjectLore[] = [
     year: "2026",
     description:
       "A public Spotify playlist rebuilt in YouTube Music without an API key — one portable exe over a local backend bound to 127.0.0.1.",
-    tech: ["Python", "WebView2", "YouTube Music", "Spotify"],
+    tech: ["Rust", "Python", "WebView2", "YouTube Music", "Spotify"],
     highlights: [
       "Reads the track list from Spotify's own public endpoints, matches each track in YouTube Music, and builds the new playlist on the account.",
       "Writes a ledger row per track with its reason, then reads the landed count back from the new playlist instead of trusting its own counter.",
