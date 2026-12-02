@@ -21,7 +21,7 @@
   "updated": "2026-11-30",
   "draft": true,
   "stale": false,
-  "vanished": true,
+  "vanished": false,
   "npm": null,
   "dates": {
     "createdAt": "2026-11-28",
