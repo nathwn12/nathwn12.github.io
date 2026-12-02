@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, rename, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -15,15 +15,45 @@ export const NPM_PACKAGES = Object.freeze(
 const DAY_MS = 86_400_000;
 const MAX_WINDOW_DAYS = 365;
 const DAILY_WINDOW_DAYS = 30;
-const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const DEFAULT_OUTPUT = resolve(
   dirname(fileURLToPath(import.meta.url)),
   "../src/content/npm-downloads.json",
 );
 
+export const NPM_ENDPOINTS = Object.freeze({
+  anchor: "https://api.npmjs.org/downloads/point/last-day",
+  registry: "https://registry.npmjs.org/{package}",
+  point: "https://api.npmjs.org/downloads/point/{start}:{end}/{package}",
+  range: "https://api.npmjs.org/downloads/range/{start}:{end}/{package}",
+  month: "https://api.npmjs.org/downloads/point/last-month/{package}",
+});
+
 const isoDate = (date) => date.toISOString().slice(0, 10);
 const addDays = (date, days) =>
   isoDate(new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS));
+
+/** A date is canonical only when parsing it returns the same UTC day. JS
+    Date.parse silently rolls 2026-02-30 into March, so a regex alone is not
+    enough to keep an impossible day out of a counted window. */
+export function isCanonicalDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const ms = Date.parse(`${value}T00:00:00Z`);
+  return Number.isFinite(ms) && isoDate(new Date(ms)) === value;
+}
+
+function requireDate(value, label) {
+  if (!isCanonicalDate(value)) {
+    throw new Error(`${label}: invalid npm date ${String(value)}`);
+  }
+  return value;
+}
+
+function requireCount(value, label) {
+  if (!Number.isSafeInteger(value) || value < 0) {
+    throw new Error(`${label}: invalid npm download count ${String(value)}`);
+  }
+  return value;
+}
 
 export function validatePackageNames(names) {
   if (!Array.isArray(names) || names.length === 0) {
@@ -44,22 +74,18 @@ export function validatePackageNames(names) {
 }
 
 export function buildDateWindows(start, end) {
-  if (
-    !/^\d{4}-\d{2}-\d{2}$/.test(start) ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(end) ||
-    Number.isNaN(Date.parse(`${start}T00:00:00Z`)) ||
-    Number.isNaN(Date.parse(`${end}T00:00:00Z`)) ||
-    start > end
-  ) {
+  requireDate(start, "npm download period start");
+  requireDate(end, "npm download period end");
+  if (start > end) {
     throw new Error(`invalid npm download period: ${start} through ${end}`);
   }
   const windows = [];
   let cursor = start;
   while (cursor <= end) {
-    const windowEnd = addDays(cursor, MAX_WINDOW_DAYS - 1);
-    const window = { start: cursor, end: windowEnd < end ? windowEnd : end };
-    windows.push(window);
-    cursor = addDays(window.end, 1);
+    const capped = addDays(cursor, MAX_WINDOW_DAYS - 1);
+    const windowEnd = capped < end ? capped : end;
+    windows.push({ start: cursor, end: windowEnd });
+    cursor = addDays(windowEnd, 1);
   }
   return windows;
 }
@@ -73,11 +99,32 @@ async function readJson(fetcher, url) {
   return response.json();
 }
 
+/** npm's own newest reported UTC day. No local offset and no settlement lag:
+    the API's last-day bucket is the anchor, and a day newer than the local UTC
+    date is a source error, not a day to count. */
+export async function fetchNpmThrough(fetcher = fetch, now = new Date()) {
+  const body = await readJson(fetcher, NPM_ENDPOINTS.anchor);
+  if (
+    body?.start !== body?.end ||
+    !isCanonicalDate(body?.end) ||
+    body.end > isoDate(now)
+  ) {
+    throw new Error(`npm last-day anchor is invalid: ${JSON.stringify(body)}`);
+  }
+  requireCount(body.downloads, "npm last-day anchor");
+  return { day: body.end, downloads: body.downloads };
+}
+
+/** Every published point bucket from the registry's creation day through the
+    anchor, contiguous and non-overlapping. A genuine zero in the newest bucket
+    is a measured zero; there is no imputation and no rolling-window fallback. */
 export async function fetchPackageDownloads(name, through, fetcher = fetch) {
-  const validNames = validatePackageNames([name]);
-  const packageName = validNames[0];
-  const registryUrl = `https://registry.npmjs.org/${encodeURIComponent(packageName)}`;
-  const metadata = await readJson(fetcher, registryUrl);
+  const packageName = validatePackageNames([name])[0];
+  requireDate(through, "npm download anchor");
+  const metadata = await readJson(
+    fetcher,
+    NPM_ENDPOINTS.registry.replace("{package}", encodeURIComponent(packageName)),
+  );
   if (
     metadata?.name !== packageName ||
     typeof metadata?.time?.created !== "string" ||
@@ -85,49 +132,63 @@ export async function fetchPackageDownloads(name, through, fetcher = fetch) {
   ) {
     throw new Error(`npm registry metadata is incomplete for ${packageName}`);
   }
-  const created = metadata.time.created.slice(0, 10);
-  // A package published inside the unsettled buffer has no measured all-time
-  // window yet. Zero here means "not settled", never "no downloads": its daily
-  // window is measured separately and carries the live figure.
-  const windows = created > through ? [] : buildDateWindows(created, through);
+  const created = requireDate(
+    metadata.time.created.slice(0, 10),
+    `${packageName} creation day`,
+  );
+  if (created > through) {
+    throw new Error(
+      `${packageName} was created ${created}, after npm's newest reported day ${through}`,
+    );
+  }
+  const windows = buildDateWindows(created, through);
   let downloads = 0;
 
   for (const { start, end } of windows) {
     const range = `${start}:${end}`;
-    const statsUrl = `https://api.npmjs.org/downloads/point/${range}/${encodeURIComponent(packageName)}`;
+    const statsUrl = NPM_ENDPOINTS.point
+      .replace("{start}", start)
+      .replace("{end}", end)
+      .replace("{package}", encodeURIComponent(packageName));
     const result = await readJson(fetcher, statsUrl);
     if (
       result?.package !== packageName ||
       result.start !== start ||
-      result.end !== end ||
-      !Number.isSafeInteger(result.downloads) ||
-      result.downloads < 0
+      result.end !== end
     ) {
       throw new Error(`npm returned an incomplete download range for ${packageName}: ${range}`);
     }
-    downloads += result.downloads;
+    downloads += requireCount(result.downloads, `${packageName} ${range}`);
     if (!Number.isSafeInteger(downloads)) {
       throw new Error(`npm download total exceeds safe integer range for ${packageName}`);
     }
   }
 
-  return { name: packageName, created, through, downloads };
+  return {
+    name: packageName,
+    created,
+    through,
+    downloads,
+    firstBucket: windows[0].start,
+    lastBucket: windows.at(-1).end,
+  };
 }
 
-/**
- * The keyless rolling 30-day window for one package, used to draw its sparkline.
- * The point and range endpoints cover the same window, so a complete response
- * must sum to the point month; a partial or malformed range throws rather than
- * leaving a gap that a sparkline would silently read as zero activity.
- */
-export async function fetchPackageDaily(name, fetcher = fetch) {
+/** The anchored rolling 30-day window for one package, used to draw its
+    sparkline and to cross-check the independently fetched month figure. */
+export async function fetchPackageDaily(name, through, fetcher = fetch) {
   const packageName = validatePackageNames([name])[0];
-  const url = `https://api.npmjs.org/downloads/range/last-month/${encodeURIComponent(packageName)}`;
+  requireDate(through, "npm download anchor");
+  const start = addDays(through, -(DAILY_WINDOW_DAYS - 1));
+  const url = NPM_ENDPOINTS.range
+    .replace("{start}", start)
+    .replace("{end}", through)
+    .replace("{package}", encodeURIComponent(packageName));
   const body = await readJson(fetcher, url);
   if (
     body?.package !== packageName ||
-    !datePattern.test(body.start ?? "") ||
-    !datePattern.test(body.end ?? "") ||
+    body.start !== start ||
+    body.end !== through ||
     !Array.isArray(body.downloads) ||
     body.downloads.length !== DAILY_WINDOW_DAYS
   ) {
@@ -135,50 +196,36 @@ export async function fetchPackageDaily(name, fetcher = fetch) {
   }
   let previous = null;
   const days = body.downloads.map((item) => {
-    const day = String(item?.day ?? "");
-    if (
-      !datePattern.test(day) ||
-      !Number.isSafeInteger(item.downloads) ||
-      item.downloads < 0
-    ) {
-      throw new Error(`npm returned an invalid day for ${packageName}`);
-    }
+    const day = requireDate(item?.day, `${packageName} daily bucket`);
+    requireCount(item.downloads, `${packageName} ${day}`);
     if (previous && addDays(previous, 1) !== day) {
       throw new Error(`npm 30-day window for ${packageName} is missing a day`);
     }
     previous = day;
     return { day, downloads: item.downloads };
   });
-  if (days[0].day !== body.start || days.at(-1).day !== body.end) {
+  if (days[0].day !== start || days.at(-1).day !== through) {
     throw new Error(`npm 30-day window edges disagree for ${packageName}`);
   }
-  const sum = days.reduce((total, item) => total + item.downloads, 0);
-  if (!Number.isSafeInteger(sum)) {
+  const total = days.reduce((sum, item) => sum + item.downloads, 0);
+  if (!Number.isSafeInteger(total)) {
     throw new Error(`npm 30-day total exceeds safe integer range for ${packageName}`);
   }
-  return { name: packageName, start: body.start, end: body.end, days, total: sum };
-}
-
-export function snapshotDate(now = new Date()) {
-  return addDays(isoDate(now), -3);
+  return { name: packageName, start, end: through, days, total };
 }
 
 export async function collectDownloads(
   { names = NPM_PACKAGES, now = new Date(), fetcher = fetch } = {},
 ) {
   const packages = validatePackageNames(names);
-  const through = snapshotDate(now);
+  const anchor = await fetchNpmThrough(fetcher, now);
+  const through = anchor.day;
+  const asOf = now.toISOString();
   const results = [];
   for (const name of packages) {
     const allTime = await fetchPackageDownloads(name, through, fetcher);
-    const daily = await fetchPackageDaily(name, fetcher);
-    // Published inside the unsettled buffer: the lifetime window is empty by
-    // definition, and the package's whole life sits inside the 30-day window,
-    // so that measured total IS its lifetime. Zero would print "no installs"
-    // under a live sparkline.
-    const downloads =
-      allTime.downloads === 0 && daily.total > 0 ? daily.total : allTime.downloads;
-    results.push({ ...allTime, downloads, daily: daily.days });
+    const daily = await fetchPackageDaily(name, through, fetcher);
+    results.push({ ...allTime, downloads: allTime.downloads, daily: daily.days });
   }
   const total = results.reduce((sum, item) => sum + item.downloads, 0);
   if (!Number.isSafeInteger(total)) {
@@ -186,7 +233,15 @@ export async function collectDownloads(
   }
   return {
     source: "npm",
-    period: "all available daily package-download data since each package was registered",
+    period:
+      "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
+    endpoints: { ...NPM_ENDPOINTS },
+    coverage: {
+      asOf,
+      through,
+      anchor: { endpoint: NPM_ENDPOINTS.anchor, day: through },
+      note: `npm's newest reported UTC day is ${through} as of ${asOf}. Later days are provisional and unrepresented in npm's API, so they are not counted; a later read counts each one exactly once when npm reports it.`,
+    },
     snapshotDate: through,
     total,
     packages: results,
@@ -209,26 +264,11 @@ export async function updateSnapshot({
 }
 
 export async function updateOrKeepSnapshot(options = {}) {
-  try {
-    const result = await updateSnapshot(options);
-    console.log(
-      `npm downloads updated: ${result.total.toLocaleString("en-US")} through ${result.snapshotDate}`,
-    );
-    return { updated: true, data: result };
-  } catch (error) {
-    const outputPath = resolve(options.outputPath ?? DEFAULT_OUTPUT);
-    try {
-      await readFile(outputPath, "utf8");
-    } catch {
-      throw new Error(
-        `npm download refresh failed and no cached snapshot exists: ${error.message}`,
-      );
-    }
-    console.warn(
-      `npm download refresh unavailable; keeping the dated snapshot: ${error.message}`,
-    );
-    return { updated: false };
-  }
+  const result = await updateSnapshot(options);
+  console.log(
+    `npm downloads updated: ${result.total.toLocaleString("en-US")} through ${result.snapshotDate}`,
+  );
+  return { updated: true, data: result };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

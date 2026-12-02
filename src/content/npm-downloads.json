@@ -1,19 +1,33 @@
 {
   "source": "npm",
-  "period": "all available daily package-download data since each package was registered",
-  "snapshotDate": "2026-11-28",
-  "total": 45360,
+  "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
+  "endpoints": {
+    "anchor": "https://api.npmjs.org/downloads/point/last-day",
+    "registry": "https://registry.npmjs.org/{package}",
+    "point": "https://api.npmjs.org/downloads/point/{start}:{end}/{package}",
+    "range": "https://api.npmjs.org/downloads/range/{start}:{end}/{package}",
+    "month": "https://api.npmjs.org/downloads/point/last-month/{package}"
+  },
+  "coverage": {
+    "asOf": "2026-12-02T08:10:43.703Z",
+    "through": "2026-11-30",
+    "anchor": {
+      "endpoint": "https://api.npmjs.org/downloads/point/last-day",
+      "day": "2026-11-30"
+    },
+    "note": "npm's newest reported UTC day is 2026-11-30 as of 2026-12-02T08:10:43.703Z. Later days are provisional and unrepresented in npm's API, so they are not counted; a later read counts each one exactly once when npm reports it."
+  },
+  "snapshotDate": "2026-11-30",
+  "total": 51876,
   "packages": [
     {
       "name": "@nathwn12/janua",
       "created": "2026-10-31",
-      "through": "2026-11-28",
-      "downloads": 3398,
+      "through": "2026-11-30",
+      "downloads": 3665,
+      "firstBucket": "2026-10-31",
+      "lastBucket": "2026-11-30",
       "daily": [
-        {
-          "day": "2026-10-31",
-          "downloads": 372
-        },
         {
           "day": "2026-11-01",
           "downloads": 845
@@ -129,19 +143,21 @@
         {
           "day": "2026-11-29",
           "downloads": 58
+        },
+        {
+          "day": "2026-11-30",
+          "downloads": 209
         }
       ]
     },
     {
       "name": "@nathwn12/oc-bifrost",
       "created": "2026-09-28",
-      "through": "2026-11-28",
-      "downloads": 6653,
+      "through": "2026-11-30",
+      "downloads": 7074,
+      "firstBucket": "2026-09-28",
+      "lastBucket": "2026-11-30",
       "daily": [
-        {
-          "day": "2026-10-31",
-          "downloads": 24
-        },
         {
           "day": "2026-11-01",
           "downloads": 193
@@ -257,19 +273,21 @@
         {
           "day": "2026-11-29",
           "downloads": 24
+        },
+        {
+          "day": "2026-11-30",
+          "downloads": 397
         }
       ]
     },
     {
       "name": "gladius-mcp",
       "created": "2026-10-17",
-      "through": "2026-11-28",
-      "downloads": 3830,
+      "through": "2026-11-30",
+      "downloads": 4101,
+      "firstBucket": "2026-10-17",
+      "lastBucket": "2026-11-30",
       "daily": [
-        {
-          "day": "2026-10-31",
-          "downloads": 8
-        },
         {
           "day": "2026-11-01",
           "downloads": 419
@@ -385,19 +403,21 @@
         {
           "day": "2026-11-29",
           "downloads": 29
+        },
+        {
+          "day": "2026-11-30",
+          "downloads": 242
         }
       ]
     },
     {
       "name": "hand-mcp",
       "created": "2026-11-18",
-      "through": "2026-11-28",
-      "downloads": 2635,
+      "through": "2026-11-30",
+      "downloads": 3465,
+      "firstBucket": "2026-11-18",
+      "lastBucket": "2026-11-30",
       "daily": [
-        {
-          "day": "2026-10-31",
-          "downloads": 0
-        },
         {
           "day": "2026-11-01",
           "downloads": 0
@@ -513,19 +533,21 @@
         {
           "day": "2026-11-29",
           "downloads": 307
+        },
+        {
+          "day": "2026-11-30",
+          "downloads": 523
         }
       ]
     },
     {
       "name": "oc-discord-rpc",
       "created": "2026-11-29",
-      "through": "2026-11-28",
-      "downloads": 974,
+      "through": "2026-11-30",
+      "downloads": 1527,
+      "firstBucket": "2026-11-29",
+      "lastBucket": "2026-11-30",
       "daily": [
-        {
-          "day": "2026-10-31",
-          "downloads": 0
-        },
         {
           "day": "2026-11-01",
           "downloads": 0
@@ -641,19 +663,21 @@
         {
           "day": "2026-11-29",
           "downloads": 974
+        },
+        {
+          "day": "2026-11-30",
+          "downloads": 553
         }
       ]
     },
     {
       "name": "oc-flight-deck",
       "created": "2026-09-11",
-      "through": "2026-11-28",
-      "downloads": 10025,
+      "through": "2026-11-30",
+      "downloads": 10863,
+      "firstBucket": "2026-09-11",
+      "lastBucket": "2026-11-30",
       "daily": [
-        {
-          "day": "2026-10-31",
-          "downloads": 223
-        },
         {
           "day": "2026-11-01",
           "downloads": 222
@@ -769,19 +793,21 @@
         {
           "day": "2026-11-29",
           "downloads": 48
+        },
+        {
+          "day": "2026-11-30",
+          "downloads": 790
         }
       ]
     },
     {
       "name": "oc-harness-setup",
       "created": "2026-09-19",
-      "through": "2026-11-28",
-      "downloads": 3579,
+      "through": "2026-11-30",
+      "downloads": 3655,
+      "firstBucket": "2026-09-19",
+      "lastBucket": "2026-11-30",
       "daily": [
-        {
-          "day": "2026-10-31",
-          "downloads": 28
-        },
         {
           "day": "2026-11-01",
           "downloads": 188
@@ -897,19 +923,21 @@
         {
           "day": "2026-11-29",
           "downloads": 67
+        },
+        {
+          "day": "2026-11-30",
+          "downloads": 9
         }
       ]
     },
     {
       "name": "oc-phone-link",
       "created": "2026-11-27",
-      "through": "2026-11-28",
-      "downloads": 326,
+      "through": "2026-11-30",
+      "downloads": 1447,
+      "firstBucket": "2026-11-27",
+      "lastBucket": "2026-11-30",
       "daily": [
-        {
-          "day": "2026-10-31",
-          "downloads": 0
-        },
         {
           "day": "2026-11-01",
           "downloads": 0
@@ -1025,19 +1053,21 @@
         {
           "day": "2026-11-29",
           "downloads": 555
+        },
+        {
+          "day": "2026-11-30",
+          "downloads": 566
         }
       ]
     },
     {
       "name": "oc-plugin-view",
       "created": "2026-11-03",
-      "through": "2026-11-28",
-      "downloads": 967,
+      "through": "2026-11-30",
+      "downloads": 1289,
+      "firstBucket": "2026-11-03",
+      "lastBucket": "2026-11-30",
       "daily": [
-        {
-          "day": "2026-10-31",
-          "downloads": 0
-        },
         {
           "day": "2026-11-01",
           "downloads": 0
@@ -1153,19 +1183,21 @@
         {
           "day": "2026-11-29",
           "downloads": 11
+        },
+        {
+          "day": "2026-11-30",
+          "downloads": 311
         }
       ]
     },
     {
       "name": "oc-talk",
       "created": "2026-10-31",
-      "through": "2026-11-28",
-      "downloads": 4659,
+      "through": "2026-11-30",
+      "downloads": 5353,
+      "firstBucket": "2026-10-31",
+      "lastBucket": "2026-11-30",
       "daily": [
-        {
-          "day": "2026-10-31",
-          "downloads": 457
-        },
         {
           "day": "2026-11-01",
           "downloads": 1093
@@ -1281,19 +1313,21 @@
         {
           "day": "2026-11-29",
           "downloads": 239
+        },
+        {
+          "day": "2026-11-30",
+          "downloads": 455
         }
       ]
     },
     {
       "name": "oc-title",
       "created": "2026-11-26",
-      "through": "2026-11-28",
-      "downloads": 481,
+      "through": "2026-11-30",
+      "downloads": 865,
+      "firstBucket": "2026-11-26",
+      "lastBucket": "2026-11-30",
       "daily": [
-        {
-          "day": "2026-10-31",
-          "downloads": 0
-        },
         {
           "day": "2026-11-01",
           "downloads": 0
@@ -1409,19 +1443,21 @@
         {
           "day": "2026-11-29",
           "downloads": 33
+        },
+        {
+          "day": "2026-11-30",
+          "downloads": 351
         }
       ]
     },
     {
       "name": "puppet-mcp",
       "created": "2026-10-17",
-      "through": "2026-11-28",
-      "downloads": 5253,
+      "through": "2026-11-30",
+      "downloads": 5572,
+      "firstBucket": "2026-10-17",
+      "lastBucket": "2026-11-30",
       "daily": [
-        {
-          "day": "2026-10-31",
-          "downloads": 26
-        },
         {
           "day": "2026-11-01",
           "downloads": 399
@@ -1537,19 +1573,21 @@
         {
           "day": "2026-11-29",
           "downloads": 23
+        },
+        {
+          "day": "2026-11-30",
+          "downloads": 296
         }
       ]
     },
     {
       "name": "rea-shim",
       "created": "2026-10-17",
-      "through": "2026-11-28",
-      "downloads": 2580,
+      "through": "2026-11-30",
+      "downloads": 3000,
+      "firstBucket": "2026-10-17",
+      "lastBucket": "2026-11-30",
       "daily": [
-        {
-          "day": "2026-10-31",
-          "downloads": 30
-        },
         {
           "day": "2026-11-01",
           "downloads": 178
@@ -1665,6 +1703,10 @@
         {
           "day": "2026-11-29",
           "downloads": 64
+        },
+        {
+          "day": "2026-11-30",
+          "downloads": 356
         }
       ]
     }
