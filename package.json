@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/refresh-repos.mjs",
-    "build": "vite build && node scripts/prerender-home.mjs && node scripts/prerender-routes.mjs && node scripts/prerender-llms.mjs && node scripts/prerender-ai.mjs",
+    "build": "node scripts/gen-signal-ledger.mjs && vite build && node scripts/prerender-home.mjs && node scripts/prerender-routes.mjs && node scripts/prerender-llms.mjs && node scripts/prerender-ai.mjs",
     "typecheck": "tsc -b",
     "test": "bun run build && vitest run",
     "check": "bun run typecheck && bun run test",
@@ -23,6 +23,8 @@
     "refresh:stats": "node scripts/refresh-repos.mjs",
     "refresh:ai": "node scripts/gen-ai-cards.mjs",
     "check:ai": "node scripts/gen-ai-cards.mjs --check",
+    "gen:ledger": "node scripts/gen-signal-ledger.mjs",
+    "check:ledger": "node scripts/gen-signal-ledger.mjs --check",
     "probe:repos": "node scripts/probe-repos.mjs --check"
   },
   "dependencies": {

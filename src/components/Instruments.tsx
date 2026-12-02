@@ -1,14 +1,15 @@
 import { fmt, signal } from "../content/signal";
+import { UNAVAILABLE } from "../lib/signal-ledger";
 
-/** The final value lives in the markup. */
+/** The final value lives in the markup; an untrusted row shows no figure. */
 export function CountUp({
   value,
   className = "",
 }: {
-  value: number;
+  value: number | null;
   className?: string;
 }) {
-  const text = fmt(value);
+  const text = value === null ? UNAVAILABLE : fmt(value);
   return (
     <span className={`count-up ${className}`.trim()}>{text}</span>
   );
@@ -49,4 +50,3 @@ export function Heatmap() {
     </div>
   );
 }
-
