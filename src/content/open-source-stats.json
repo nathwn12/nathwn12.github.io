@@ -1,141 +1,97 @@
 {
   "source": "npm download-count API and GitHub GraphQL, measured by scripts/open-source-stats.mjs",
-  "generatedAt": "2026-12-02T08:11:43.654Z",
-  "snapshotDate": "2026-11-30",
-  "npmMonth": 29913,
-  "npmAllTime": 51876,
+  "generatedAt": "2026-12-09T20:20:15.234Z",
+  "snapshotDate": "2026-12-08",
+  "npmMonth": 30271,
+  "npmAllTime": 63298,
   "packages": [
     {
       "name": "@nathwn12/janua",
-      "month": 3293,
-      "allTime": 3665
+      "month": 1920,
+      "allTime": 4272
     },
     {
       "name": "@nathwn12/oc-bifrost",
-      "month": 1669,
-      "allTime": 7074
+      "month": 1858,
+      "allTime": 8319
     },
     {
       "name": "gladius-mcp",
-      "month": 2012,
-      "allTime": 4101
+      "month": 1562,
+      "allTime": 4797
     },
     {
       "name": "hand-mcp",
-      "month": 3465,
-      "allTime": 3465
+      "month": 4769,
+      "allTime": 4769
     },
     {
       "name": "oc-discord-rpc",
-      "month": 1527,
-      "allTime": 1527
+      "month": 2186,
+      "allTime": 2186
     },
     {
       "name": "oc-flight-deck",
-      "month": 3794,
-      "allTime": 10863
+      "month": 4229,
+      "allTime": 12464
     },
     {
       "name": "oc-harness-setup",
-      "month": 1287,
-      "allTime": 3655
+      "month": 1304,
+      "allTime": 4880
     },
     {
       "name": "oc-phone-link",
-      "month": 1447,
-      "allTime": 1447
+      "month": 1860,
+      "allTime": 1860
     },
     {
       "name": "oc-plugin-view",
-      "month": 1289,
-      "allTime": 1289
+      "month": 765,
+      "allTime": 1426
     },
     {
       "name": "oc-talk",
-      "month": 4896,
-      "allTime": 5353
+      "month": 3670,
+      "allTime": 6164
     },
     {
       "name": "oc-title",
-      "month": 865,
-      "allTime": 865
+      "month": 1905,
+      "allTime": 1905
     },
     {
       "name": "puppet-mcp",
-      "month": 2841,
-      "allTime": 5572
+      "month": 2480,
+      "allTime": 6507
     },
     {
       "name": "rea-shim",
-      "month": 1528,
-      "allTime": 3000
+      "month": 1763,
+      "allTime": 3749
     }
   ],
   "github": {
-    "contributions": 8241,
-    "commits": 3611,
-    "pullRequests": 631,
+    "contributions": 9089,
+    "commits": 3953,
+    "pullRequests": 924,
     "calendarRange": [
-      "2025-11-23",
-      "2026-11-28"
+      "2025-12-07",
+      "2026-12-09"
     ]
   },
   "activity": [
     {
-      "date": "2026-10-30",
-      "value": 30
-    },
-    {
-      "date": "2026-10-31",
-      "value": 173
-    },
-    {
-      "date": "2026-11-01",
-      "value": 175
-    },
-    {
-      "date": "2026-11-02",
-      "value": 200
-    },
-    {
-      "date": "2026-11-03",
-      "value": 153
-    },
-    {
-      "date": "2026-11-04",
-      "value": 139
-    },
-    {
-      "date": "2026-11-05",
-      "value": 74
-    },
-    {
-      "date": "2026-11-06",
-      "value": 55
-    },
-    {
-      "date": "2026-11-07",
-      "value": 34
-    },
-    {
-      "date": "2026-11-08",
-      "value": 67
-    },
-    {
-      "date": "2026-11-09",
-      "value": 20
-    },
-    {
       "date": "2026-11-10",
-      "value": 156
+      "value": 150
     },
     {
       "date": "2026-11-11",
-      "value": 172
+      "value": 170
     },
     {
       "date": "2026-11-12",
-      "value": 60
+      "value": 32
     },
     {
       "date": "2026-11-13",
@@ -151,23 +107,23 @@
     },
     {
       "date": "2026-11-16",
-      "value": 49
+      "value": 26
     },
     {
       "date": "2026-11-17",
-      "value": 278
+      "value": 264
     },
     {
       "date": "2026-11-18",
-      "value": 492
+      "value": 460
     },
     {
       "date": "2026-11-19",
-      "value": 225
+      "value": 211
     },
     {
       "date": "2026-11-20",
-      "value": 274
+      "value": 273
     },
     {
       "date": "2026-11-21",
@@ -179,7 +135,7 @@
     },
     {
       "date": "2026-11-23",
-      "value": 79
+      "value": 59
     },
     {
       "date": "2026-11-24",
@@ -187,19 +143,63 @@
     },
     {
       "date": "2026-11-25",
-      "value": 95
+      "value": 89
     },
     {
       "date": "2026-11-26",
-      "value": 388
+      "value": 369
     },
     {
       "date": "2026-11-27",
-      "value": 103
+      "value": 96
     },
     {
       "date": "2026-11-28",
       "value": 192
+    },
+    {
+      "date": "2026-11-29",
+      "value": 279
+    },
+    {
+      "date": "2026-11-30",
+      "value": 67
+    },
+    {
+      "date": "2026-12-01",
+      "value": 279
+    },
+    {
+      "date": "2026-12-02",
+      "value": 115
+    },
+    {
+      "date": "2026-12-03",
+      "value": 113
+    },
+    {
+      "date": "2026-12-04",
+      "value": 93
+    },
+    {
+      "date": "2026-12-05",
+      "value": 36
+    },
+    {
+      "date": "2026-12-06",
+      "value": 86
+    },
+    {
+      "date": "2026-12-07",
+      "value": 27
+    },
+    {
+      "date": "2026-12-08",
+      "value": 19
+    },
+    {
+      "date": "2026-12-09",
+      "value": 54
     }
   ]
 }
