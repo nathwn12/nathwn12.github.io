@@ -5,7 +5,7 @@
   "publicRepos": 15,
   "cards": 15,
   "measuredAt": {
-    "repos": "2026-12-02",
+    "repos": "2026-12-08",
     "summaries": "2026-12-01",
     "stats": "2026-11-30"
   },
@@ -41,6 +41,11 @@
       "md": "ai/my-chromium-extensions.md"
     },
     {
+      "name": "my-monkey-scripts",
+      "json": "ai/my-monkey-scripts.json",
+      "md": "ai/my-monkey-scripts.md"
+    },
+    {
       "name": "nathwn12",
       "json": "ai/nathwn12.json",
       "md": "ai/nathwn12.md"
@@ -49,11 +54,6 @@
       "name": "nathwn12.github.io",
       "json": "ai/nathwn12.github.io.json",
       "md": "ai/nathwn12.github.io.md"
-    },
-    {
-      "name": "nstack-fleet",
-      "json": "ai/nstack-fleet.json",
-      "md": "ai/nstack-fleet.md"
     },
     {
       "name": "oc-collections",

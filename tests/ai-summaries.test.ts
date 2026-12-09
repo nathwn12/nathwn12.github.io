@@ -17,6 +17,7 @@ import {
   writeRecordIfChanged,
 } from "../scripts/probe-repos.mjs";
 import committed from "../src/content/ai-summaries.json";
+import { OMITTED_FROM_CARDS } from "../src/content/projects";
 import probe from "../src/content/repos.probe.json";
 
 /** The probe snapshot owns eligibility; no count is pinned in the test. */
@@ -117,7 +118,7 @@ describe("the committed snapshot write", () => {
       "utf8",
     );
     expect(serializeRecord(committed)).toBe(onDisk);
-    expect(committed.summaries).toHaveLength(eligibleCount);
+    expect(committed.summaries).toHaveLength(eligibleCount - OMITTED_FROM_CARDS.length);
   });
 
   test("a byte-identical measurement does not touch the file", () => {

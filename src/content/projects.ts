@@ -12,15 +12,15 @@ import { ProjectSchema } from "../types/models";
  * `src/content/repos.probe.json`, measured by
  * `node scripts/probe-repos.mjs` at build time, which reads the live account:
  * `gh repo list nathwn12 --limit 200` filtered to public and non-archived.
- * After the 2026-12-02 probe, seventeen repositories are public and fifteen
- * are published (public and not archived): thirteen are listed as case studies
- * and the profile README and this site are metadata entries. Every published
- * repository is covered, so `OMITTED_FROM_CARDS` is empty — a future omission
- * must name the repository and its reason there; the probe reads the same list
- * and the inventory test fails when this selection and the probe disagree, so
- * a repository that appears, leaves, or changes primary language cannot go
- * unnoticed. Slowburn and Pear are archived and stay in the historical stats
- * record only, never in an active listing.
+ * The latest probe measures seventeen public repositories, fifteen published
+ * (public and not archived): twelve are listed as case studies, the profile
+ * README and this site are metadata entries, and my-monkey-scripts is a
+ * declared omission. That one omission names its reason in
+ * `OMITTED_FROM_CARDS` below; the probe reads the list and the inventory test
+ * fails when this selection and the probe disagree, so a repository that
+ * appears, leaves, or changes primary language cannot go unnoticed. Slowburn
+ * and Pear are archived and stay in the historical stats record only, never
+ * in an active listing.
  *
  * Language order is a fact: `tech[0]` is the repository's primary language as
  * GitHub reports it. Any further language named belongs to the source.
@@ -37,13 +37,13 @@ import { ProjectSchema } from "../types/models";
 
 /**
  * Public, non-archived repositories deliberately omitted from the case-study
- * cards, each with its reason. None are omitted today: Slowburn and Pear are
- * archived, and an archived repository must never be listed here because the
- * account no longer publishes it. This is the only list of an omission, read
- * by `scripts/probe-repos.mjs` when it compares the account with the cards.
- * No archive band and no second list that can drift.
+ * cards, each with its reason. my-monkey-scripts holds daily-driver
+ * Tampermonkey userscripts; no shipped agent, MCP server or OpenCode artifact
+ * sits there to case-study. This is the only list of an omission, read by
+ * `scripts/probe-repos.mjs` when it compares the account with the cards. No
+ * archive band and no second list that can drift.
  */
-export const OMITTED_FROM_CARDS = [] as const;
+export const OMITTED_FROM_CARDS = ["my-monkey-scripts"] as const;
 
 export type Token = "accent" | "accent-2" | "accent-3" | "accent-4";
 
@@ -144,7 +144,7 @@ export const projects: ProjectLore[] = [
       "Windows desktop control for any MCP client — screenshot, windows, input, and cursor — for automation that needs the real screen.",
     tech: ["Rust", "MCP", "JSON-RPC 2.0", "Win32", "UIA"],
     highlights: [
-      "Six tools only: screenshot, list_windows, window, do, cursor, and elements.",
+      "Seven tools only: screenshot, diff, list_windows, window, do, cursor, and elements.",
       "Every call is target-locked: the window is revalidated before each action, with no focus stealing and no foreground fallback.",
       "Clipboard writes are deny-by-default and need `allow_clipboard:true`; a refused write touches nothing.",
     ],
@@ -152,7 +152,7 @@ export const projects: ProjectLore[] = [
     stats: [
       { label: "last shipped", value: "2026", accent: "accent-2" },
       { label: "runtime", value: "one native Rust binary", accent: "accent-2" },
-      { label: "tools", value: "six", accent: "accent-2" },
+      { label: "tools", value: "seven", accent: "accent-2" },
     ],
   },
   {
@@ -187,17 +187,17 @@ export const projects: ProjectLore[] = [
     role: "Own brand",
     year: "2026",
     description:
-      "The nathwn12 OpenCode family in one place — plugins, harness setup, and MCP launchers, each installable on its own.",
+      "The nathwn12 OpenCode family in one place — ten packages: seven plugins, one MCP server and two CLIs, each installable on its own.",
     tech: ["JavaScript", "TypeScript", "npm workspaces", "OpenCode plugin API", "MCP"],
     highlights: [
-      "Six installable packages plus the index: oc-bifrost, oc-flight-deck, oc-harness-setup, rea-shim, gladius-mcp, and puppet-mcp.",
-      "Plugins install from npm; the two MCP servers keep their own engine release lanes.",
-      "One npm-workspaces monorepo develops the TypeScript packages and the Rust crates together.",
+      "Ten installable packages plus the index: oc-bifrost, oc-discord-rpc, oc-flight-deck, oc-phone-link, oc-plugin-view, oc-talk, oc-title, janua, oc-harness-setup, and rea-shim.",
+      "The catalog's own kinds are seven plugins, one MCP server (janua) and two CLIs; gladius-mcp and puppet-mcp are separate projects, not members.",
+      "One npm-workspaces monorepo develops the ten TypeScript packages; the root manifest is private and the index is not installed.",
     ],
     accent: "accent-2",
     stats: [
       { label: "last shipped", value: "2026", accent: "accent-2" },
-      { label: "packages", value: "six plus the index", accent: "accent-2" },
+      { label: "packages", value: "ten plus the index", accent: "accent-2" },
       { label: "install", value: "npm and npx", accent: "accent-2" },
     ],
   },
@@ -397,29 +397,6 @@ export const projects: ProjectLore[] = [
       { label: "last shipped", value: "2026", accent: "accent-3" },
       { label: "filters", value: "five", accent: "accent-3" },
       { label: "network", value: "connect-src 'none'", accent: "accent-3" },
-    ],
-  },
-  {
-    id: "16",
-    name: "nstack-fleet",
-    dir: "nstack-fleet",
-    url: "https://github.com/nathwn12/nstack-fleet",
-    kind: "Tool",
-    role: "Own brand",
-    year: "2026",
-    description:
-      "One policy, every repository: detector-matched checks behind one checkup command, so a human does not re-read machine output by hand.",
-    tech: ["JavaScript", "Node.js"],
-    highlights: [
-      "One bin/checkup.mjs entry loads every bin/checks/*.mjs module and runs the checks whose detector matches the repository.",
-      "Default runs are fast-only; --slow adds go vet and cargo clippy as advisory text and never fails a run.",
-      "release-audit stays a separate command, not a checkup check.",
-    ],
-    accent: "accent-2",
-    stats: [
-      { label: "last shipped", value: "2026", accent: "accent-2" },
-      { label: "surface", value: "one checkup command", accent: "accent-2" },
-      { label: "policy", value: "detector-matched", accent: "accent-2" },
     ],
   },
 ];

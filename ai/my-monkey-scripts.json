@@ -1,0 +1,30 @@
+{
+  "schema": "nathwn12/ai-card/1",
+  "project": "my-monkey-scripts",
+  "url": "https://github.com/nathwn12/my-monkey-scripts",
+  "one_line": "Collects my daily-driver userscripts for Tampermonkey users — vanilla JavaScript.",
+  "description": "Collects my daily-driver userscripts for Tampermonkey users — vanilla JavaScript.",
+  "language": "JavaScript",
+  "isFork": false,
+  "parent": null,
+  "topics": [],
+  "stack": [],
+  "capabilities": [],
+  "limits": [],
+  "status": "draft",
+  "since": "2026-10",
+  "updated": "2026-12-08",
+  "draft": true,
+  "stale": false,
+  "vanished": false,
+  "npm": null,
+  "dates": {
+    "createdAt": "2026-10-19",
+    "pushedAt": "2026-12-08"
+  },
+  "measuredAt": {
+    "repos": "2026-12-08",
+    "summaries": "2026-12-01",
+    "stats": "2026-11-30"
+  }
+}

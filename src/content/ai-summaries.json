@@ -146,24 +146,6 @@
       "lastSeen": null
     },
     {
-      "repo": "nstack-fleet",
-      "project": "nstack-fleet",
-      "one_line": "One policy, every repository: the checkers that stop a human re-reading machine output.",
-      "stack": [
-        "JavaScript"
-      ],
-      "status": "draft",
-      "since": "2026-11",
-      "capabilities": [],
-      "limits": [],
-      "updated": "2026-11-30",
-      "draft": true,
-      "pushedAt": "2026-11-29",
-      "stale": false,
-      "vanished": true,
-      "lastSeen": "2026-12-01"
-    },
-    {
       "repo": "oc-collections",
       "project": "oc-collections",
       "one_line": "Install OpenCode plugins, MCP servers and CLIs one package at a time",
