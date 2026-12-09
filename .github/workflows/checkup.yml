@@ -33,5 +33,4 @@ jobs:
       - name: AI cards drift
         run: bun run check:ai
       - name: Dependency audit
-        # GHSA-fc5q-39xc-vjpf has no patched picomatch release yet; scoped ignore mirrors supply-chain.yml.
-        run: bun audit --audit-level=high --ignore=GHSA-fc5q-39xc-vjpf
+        run: bun audit --audit-level=high
