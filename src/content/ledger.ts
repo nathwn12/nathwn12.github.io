@@ -352,11 +352,11 @@ const WORK_LINES: Readonly<Record<string, string>> = {
   hand:
     "Two engines in one Rust binary: a browser driven over CDP and a desktop driver that never moves the pointer or steals focus.",
   puppet:
-    "An agent that needs the real Windows screen gets six tools and a target lock re-checked before every call.",
+    "An agent that needs the real Windows screen gets seven tools, including diff, and a target lock re-checked before every call.",
   gladius:
     "Browser automation served from one native binary: 25 tools over CDP, with no Node.js or Playwright in the path.",
   "oc-collections":
-    "Six installable OpenCode packages plus the index, developed as one workspaces monorepo across Rust and TypeScript.",
+    "Ten installable packages plus the index — seven plugins, one MCP server and two CLIs — developed as one npm-workspaces monorepo.",
 };
 
 /** A small count in words, capitalised — so a numeral never heads a sentence. */

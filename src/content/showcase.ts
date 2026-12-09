@@ -24,7 +24,6 @@ const CLAIMS: Readonly<Record<string, string>> = {
   "aimp-discord-presence": "Local playback, published as presence.",
   "vencord-bootstrap": "One line to install, repair, or dry-run.",
   bytefry: "Offline image crush, entirely on the machine.",
-  "nstack-fleet": "One policy, every repository, behind one checkup command.",
 };
 
 /** One owner for the tool count: the hand case note in projects.ts. */
@@ -40,11 +39,11 @@ const DETAILS: Readonly<Record<string, string>> = {
   hand:
     `Shipped through 2026. The browser engine drives Chromium over CDP and the desktop engine works in the background without moving the pointer or stealing focus — ${handTools} my own harness calls every day.`,
   puppet:
-    "Six narrow tools, each target-locked to a window revalidated before every call. Clipboard writes are refused unless explicitly allowed.",
+    "Seven narrow tools, including diff, each target-locked to a window revalidated before every call. Clipboard writes are refused unless explicitly allowed.",
   gladius:
     "One native binary drives the active page over CDP; clicks and keys ride the protocol, so no cursor moves and no window is raised.",
   "oc-collections":
-    "Six packages plus the index, developed together as one workspaces monorepo across Rust and TypeScript — installed one at a time.",
+    "Ten packages plus the index — seven plugins, one MCP server (janua) and two CLIs — developed together as one npm-workspaces monorepo and installed one at a time.",
   "oc-templates":
     "A v2 plugin and a stdio entry in one package, completing the protocol handshake with no SDK in the dependency tree.",
   "my-chromium-extensions":
@@ -61,8 +60,6 @@ const DETAILS: Readonly<Record<string, string>> = {
     "Detects stable, PTB, Canary and Development installs, then pulls the official engine at run time so the driver never pins a stale copy.",
   bytefry:
     "A WinForms window around WebView2 with the page's network policy closed; save and copy refuse while a render is still in flight.",
-  "nstack-fleet":
-    "One checkup entry loads detector-matched checks; --slow adds Go vet and Clippy as advisory text, and release-audit stays a separate command.",
 };
 
 /** The only technology tokens a tier-B meta cell may add. Chosen from the
@@ -109,6 +106,7 @@ export const PACKAGE_NAMES: Readonly<Record<string, readonly string[]>> = {
   gladius: ["gladius-mcp"],
   "oc-collections": [
     "@nathwn12/oc-bifrost",
+    "oc-discord-rpc",
     "oc-harness-setup",
     "oc-flight-deck",
     "oc-plugin-view",
