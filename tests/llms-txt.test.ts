@@ -14,6 +14,7 @@ import { describe, expect, test } from "vitest";
 import LedgerPage from "../src/components/LedgerPage";
 import { featuredRows, indexRows } from "../src/content/showcase";
 import summaries from "../src/content/ai-summaries.json";
+import { OMITTED_FROM_CARDS } from "../src/content/projects";
 import probe from "../src/content/repos.probe.json";
 
 const root = resolve(import.meta.dirname, "..");
@@ -34,7 +35,12 @@ const allRows = [...featuredRows, ...indexRows];
 
 /** The probe defines "published": public and not archived. */
 const eligible = probe.repos
-  .filter((repo) => repo.visibility === "PUBLIC" && repo.isArchived === false)
+  .filter(
+    (repo) =>
+      repo.visibility === "PUBLIC" &&
+      repo.isArchived === false &&
+      !OMITTED_FROM_CARDS.some((name) => name === repo.name),
+  )
   .map((repo) => repo.name)
   .sort((a, b) => a.localeCompare(b));
 
@@ -119,8 +125,8 @@ describe("the ledger in each repo's own words", () => {
   test("every repo row with a summary uses its one_line as the claim", () => {
     const byRepo = new Map(summaries.summaries.map((summary) => [summary.repo, summary]));
     const seeded = allRows.filter((row) => byRepo.has(row.dir));
-    expect(seeded).toHaveLength(13);
-    expect(allRows.filter((row) => row.seeded)).toHaveLength(13);
+    expect(seeded).toHaveLength(12);
+    expect(allRows.filter((row) => row.seeded)).toHaveLength(12);
     for (const row of seeded) {
       const oneLine = byRepo.get(row.dir)!.one_line;
       expect(row.claim).toContain(oneLine);
