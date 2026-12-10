@@ -16,7 +16,6 @@ const CLAIMS: Readonly<Record<string, string>> = {
   puppet: "The real Windows screen, under agent control.",
   gladius: "Headless Chrome without the Node runtime.",
   "oc-collections": "The OpenCode family, installable one at a time.",
-  "oc-templates": "A plugin and an MCP server in one package.",
   "my-chromium-extensions": "Extensions that live unpacked, close to the browser.",
   "spotify-playlist-to-youtube": "A public playlist, moved without an API key.",
   potflix: "What plays locally, shown on the card.",
@@ -44,8 +43,6 @@ const DETAILS: Readonly<Record<string, string>> = {
     "One native binary drives the active page over CDP; clicks and keys ride the protocol, so no cursor moves and no window is raised.",
   "oc-collections":
     "Ten packages plus the index — seven plugins, one MCP server (janua) and two CLIs — developed together as one npm-workspaces monorepo and installed one at a time.",
-  "oc-templates":
-    "A v2 plugin and a stdio entry in one package, completing the protocol handshake with no SDK in the dependency tree.",
   "my-chromium-extensions":
     "Four manifests in one workspace; the presence reporters hand watch state to a native host because a browser cannot open the Discord pipe itself.",
   "spotify-playlist-to-youtube":

@@ -25,7 +25,6 @@ The portfolio and record of Nathaniel Nikolai Ladero, a C# and .NET backend deve
 - [nathwn12](ai/nathwn12.json) · [markdown](ai/nathwn12.md)
 - [nathwn12.github.io](ai/nathwn12.github.io.json) · [markdown](ai/nathwn12.github.io.md)
 - [oc-collections](ai/oc-collections.json) · [markdown](ai/oc-collections.md)
-- [oc-templates](ai/oc-templates.json) · [markdown](ai/oc-templates.md)
 - [potflix](ai/potflix.json) · [markdown](ai/potflix.md)
 - [puppet](ai/puppet.json) · [markdown](ai/puppet.md)
 - [spotify-playlist-to-youtube](ai/spotify-playlist-to-youtube.json) · [markdown](ai/spotify-playlist-to-youtube.md)

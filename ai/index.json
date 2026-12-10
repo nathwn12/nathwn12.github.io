@@ -2,12 +2,12 @@
   "schema": "nathwn12/ai-index/1",
   "owner": "nathwn12",
   "site": "https://nathwn12.github.io",
-  "publicRepos": 15,
-  "cards": 15,
+  "publicRepos": 14,
+  "cards": 14,
   "measuredAt": {
-    "repos": "2026-12-08",
-    "summaries": "2026-12-01",
-    "stats": "2026-12-08"
+    "repos": "2026-12-10",
+    "summaries": "2026-12-10",
+    "stats": "2026-12-09"
   },
   "repos": [
     {
@@ -59,11 +59,6 @@
       "name": "oc-collections",
       "json": "ai/oc-collections.json",
       "md": "ai/oc-collections.md"
-    },
-    {
-      "name": "oc-templates",
-      "json": "ai/oc-templates.json",
-      "md": "ai/oc-templates.md"
     },
     {
       "name": "potflix",

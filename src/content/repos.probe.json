@@ -1,9 +1,9 @@
 {
-  "measuredAt": "2026-12-08",
+  "measuredAt": "2026-12-10",
   "command": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
   "accountCommand": "gh api users/nathwn12 --jq .public_repos",
-  "publicRepos": 17,
-  "publishedRepos": 15,
+  "publicRepos": 16,
+  "publishedRepos": 14,
   "repos": [
     {
       "name": "aimp-discord-presence",
@@ -13,7 +13,7 @@
       "parent": "Exle/aimp-discord-presence",
       "primaryLanguage": "C++",
       "createdAt": "2026-10-01",
-      "pushedAt": "2026-12-06",
+      "pushedAt": "2026-12-09",
       "description": "Show what AIMP is playing as a Discord Rich Presence with artist, track and album art."
     },
     {
@@ -24,7 +24,7 @@
       "parent": null,
       "primaryLanguage": "PowerShell",
       "createdAt": "2026-10-14",
-      "pushedAt": "2026-12-03",
+      "pushedAt": "2026-12-09",
       "description": "Install, remove, and repair the ARC icon theme on Windows 10 and 11."
     },
     {
@@ -35,7 +35,7 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-11-16",
-      "pushedAt": "2026-12-06",
+      "pushedAt": "2026-12-09",
       "description": "Deep-fry images locally on Windows with repeat JPEG crush, a bulge and five filters."
     },
     {
@@ -46,7 +46,7 @@
       "parent": null,
       "primaryLanguage": "Rust",
       "createdAt": "2026-10-11",
-      "pushedAt": "2026-12-08",
+      "pushedAt": "2026-12-09",
       "description": "Give agents a headless browser over MCP/CDP to test, screenshot, and check layout — no Node or Playwright in the runtime."
     },
     {
@@ -57,7 +57,7 @@
       "parent": null,
       "primaryLanguage": "Rust",
       "createdAt": "2026-11-17",
-      "pushedAt": "2026-12-08",
+      "pushedAt": "2026-12-09",
       "description": "Give an AI agent one MCP server for headless Chrome and the Windows desktop: 45 tools, one Rust binary, no pointer steal."
     },
     {
@@ -68,7 +68,7 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-11-02",
-      "pushedAt": "2026-12-08",
+      "pushedAt": "2026-12-09",
       "description": "Normalize per-site loudness, slow playback with reverb, and report Crunchyroll and YouTube Music presence."
     },
     {
@@ -79,7 +79,7 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-10-19",
-      "pushedAt": "2026-12-08",
+      "pushedAt": "2026-12-10",
       "description": "Collects my daily-driver userscripts for Tampermonkey users — vanilla JavaScript."
     },
     {
@@ -90,7 +90,7 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-10-02",
-      "pushedAt": "2026-12-08",
+      "pushedAt": "2026-12-10",
       "description": "Profile README. The work lives in the repos linked below."
     },
     {
@@ -101,7 +101,7 @@
       "parent": null,
       "primaryLanguage": "TypeScript",
       "createdAt": "2026-04-05",
-      "pushedAt": "2026-12-07",
+      "pushedAt": "2026-12-10",
       "description": "AI Forward Engineer portfolio: agentic systems, MCP servers, resume and measured work — one page."
     },
     {
@@ -112,19 +112,8 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-10-08",
-      "pushedAt": "2026-12-08",
+      "pushedAt": "2026-12-10",
       "description": "Install OpenCode plugins, MCP servers, and CLIs one package at a time from a single npm workspace."
-    },
-    {
-      "name": "oc-templates",
-      "isArchived": false,
-      "visibility": "PUBLIC",
-      "isFork": false,
-      "parent": null,
-      "primaryLanguage": "JavaScript",
-      "createdAt": "2026-10-30",
-      "pushedAt": "2026-12-06",
-      "description": "Scaffold an OpenCode v2 plugin that is also a dependency-free stdio MCP server in one package."
     },
     {
       "name": "potflix",
@@ -145,7 +134,7 @@
       "parent": null,
       "primaryLanguage": "Rust",
       "createdAt": "2026-10-11",
-      "pushedAt": "2026-12-06",
+      "pushedAt": "2026-12-09",
       "description": "Drive Windows apps over MCP without stealing focus or moving the pointer: screenshot, windows, input, and cursor."
     },
     {
@@ -156,7 +145,7 @@
       "parent": null,
       "primaryLanguage": "Rust",
       "createdAt": "2026-11-11",
-      "pushedAt": "2026-12-04",
+      "pushedAt": "2026-12-09",
       "description": "Copy a public Spotify playlist into YouTube Music without an API key."
     },
     {
@@ -167,7 +156,7 @@
       "parent": "Vencord/Installer",
       "primaryLanguage": "PowerShell",
       "createdAt": "2026-09-26",
-      "pushedAt": "2026-12-06",
+      "pushedAt": "2026-12-09",
       "description": "Install and repair Vencord from the official upstream release with one PowerShell line."
     }
   ]

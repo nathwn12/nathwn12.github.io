@@ -12,8 +12,8 @@ import { ProjectSchema } from "../types/models";
  * `src/content/repos.probe.json`, measured by
  * `node scripts/probe-repos.mjs` at build time, which reads the live account:
  * `gh repo list nathwn12 --limit 200` filtered to public and non-archived.
- * The latest probe measures seventeen public repositories, fifteen published
- * (public and not archived): twelve are listed as case studies, the profile
+ * The latest probe measures sixteen public repositories, fourteen published
+ * (public and not archived): eleven are listed as case studies, the profile
  * README and this site are metadata entries, and my-monkey-scripts is a
  * declared omission. That one omission names its reason in
  * `OMITTED_FROM_CARDS` below; the probe reads the list and the inventory test
@@ -26,9 +26,7 @@ import { ProjectSchema } from "../types/models";
  * GitHub reports it. Any further language named belongs to the source.
  * oc-collections leads JavaScript because GitHub reports it as primary; the
  * imported Rust crates were removed, and TypeScript stays named because the
- * packages are TypeScript. oc-templates leads JavaScript
- * after GitHub re-measured its primary, with TypeScript still named because
- * the scaffold is written in it.
+ * packages are TypeScript.
  *
  * Forks state their upstream in `role` as `Fork of <owner>/<name>`, and the
  * route renders that upstream beside the kind. No star count is stored or
@@ -199,36 +197,6 @@ export const projects: ProjectLore[] = [
       { label: "last shipped", value: "2026", accent: "accent-2" },
       { label: "packages", value: "ten plus the index", accent: "accent-2" },
       { label: "install", value: "npm and npx", accent: "accent-2" },
-    ],
-  },
-  {
-    id: "05",
-    name: "OC Templates",
-    dir: "oc-templates",
-    url: "https://github.com/nathwn12/oc-templates",
-    kind: "Tool",
-    role: "Own brand",
-    year: "2026",
-    description:
-      "A scaffold for an OpenCode v2 plugin that is also a stdio MCP server — one package, no SDK in the dependency tree.",
-    tech: [
-      "JavaScript",
-      "TypeScript",
-      "MCP",
-      "stdio",
-      "OpenCode plugin API",
-      "Node.js",
-    ],
-    highlights: [
-      "Both halves in one package: a plugin registering a command and an `execute.before` hook, plus a stdio entry to wire into `mcp.servers`.",
-      "Implements the MCP handshake through revision `2025-11-25` with no SDK dependency.",
-      "Its own README calls it experimental: interfaces move, and a release can break the one before it.",
-    ],
-    accent: "accent-2",
-    stats: [
-      { label: "last shipped", value: "2026", accent: "accent-2" },
-      { label: "runtime", value: "Node.js 22 or later", accent: "accent-2" },
-      { label: "packages", value: "one", accent: "accent-2" },
     ],
   },
   {

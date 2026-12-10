@@ -10,9 +10,9 @@ status: draft
 since: 2026-10
 capabilities: []
 limits: []
-updated: 2026-12-08
+updated: 2026-12-10
 draft: true
-measured: 2026-12-08
+measured: 2026-12-10
 stale: false
 vanished: false
 ---
@@ -25,4 +25,4 @@ GitHub description: Collects my daily-driver userscripts for Tampermonkey users 
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-08 · summaries 2026-12-01 · stats 2026-12-08. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-10 · summaries 2026-12-10 · stats 2026-12-09. Schema nathwn12/ai-card/1.

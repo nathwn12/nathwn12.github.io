@@ -635,7 +635,7 @@ describe("the Open Source coordinate freshness gate", () => {
   // coordinates.oss.value. Fixture row states test the validator only;
   // the live path is asserted against the rendered page above.
   const measuredAt = new Date("2026-12-02T00:00:00Z");
-  const agedAt = new Date("2026-12-20T00:00:00Z");
+  const agedAt = new Date(Date.parse(`${probe.measuredAt}T00:00:00Z`) + 18 * 86_400_000);
 
   test("a fresh ledger row keeps the exact REPOS token on the live path", () => {
     expect(ossCoordinate(measuredAt)).toBe(`${probe.publishedRepos} REPOS`);
