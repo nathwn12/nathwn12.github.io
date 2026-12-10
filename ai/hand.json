@@ -27,9 +27,9 @@
   "vanished": false,
   "npm": {
     "name": "hand-mcp",
-    "month": 3465,
-    "allTime": 3465,
-    "snapshotDate": "2026-11-30"
+    "month": 4769,
+    "allTime": 4769,
+    "snapshotDate": "2026-12-08"
   },
   "dates": {
     "createdAt": "2026-11-17",
@@ -38,6 +38,6 @@
   "measuredAt": {
     "repos": "2026-12-08",
     "summaries": "2026-12-01",
-    "stats": "2026-11-30"
+    "stats": "2026-12-08"
   }
 }
