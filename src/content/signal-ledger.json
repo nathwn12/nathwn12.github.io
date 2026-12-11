@@ -16,7 +16,7 @@
       "sourceUrl": "https://docs.github.com/en/graphql",
       "sourceCommand": "node scripts/open-source-stats.mjs",
       "sourceDate": "2026-12-09",
-      "period": "through 2026-12-10",
+      "period": "through 2026-12-11",
       "status": "fresh",
       "value": 30,
       "rendered": "30"
@@ -28,11 +28,11 @@
       "sourceField": "github.commits",
       "sourceUrl": "https://docs.github.com/en/graphql",
       "sourceCommand": "node scripts/open-source-stats.mjs",
-      "sourceDate": "2026-12-10",
-      "period": "annual through 2026-12-10",
+      "sourceDate": "2026-12-11",
+      "period": "annual through 2026-12-11",
       "status": "fresh",
-      "value": 3963,
-      "rendered": "3,963"
+      "value": 3914,
+      "rendered": "3,914"
     },
     {
       "id": "github.contributions",
@@ -41,11 +41,11 @@
       "sourceField": "github.contributions",
       "sourceUrl": "https://docs.github.com/en/graphql",
       "sourceCommand": "node scripts/open-source-stats.mjs",
-      "sourceDate": "2026-12-10",
-      "period": "annual through 2026-12-10",
+      "sourceDate": "2026-12-11",
+      "period": "annual through 2026-12-11",
       "status": "fresh",
-      "value": 9109,
-      "rendered": "9,109"
+      "value": 6250,
+      "rendered": "6,250"
     },
     {
       "id": "github.pullRequests",
@@ -54,11 +54,11 @@
       "sourceField": "github.pullRequests",
       "sourceUrl": "https://docs.github.com/en/graphql",
       "sourceCommand": "node scripts/open-source-stats.mjs",
-      "sourceDate": "2026-12-10",
-      "period": "annual through 2026-12-10",
+      "sourceDate": "2026-12-11",
+      "period": "annual through 2026-12-11",
       "status": "fresh",
-      "value": 929,
-      "rendered": "929"
+      "value": 908,
+      "rendered": "908"
     },
     {
       "id": "npm.lifetime",
