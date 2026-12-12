@@ -306,7 +306,6 @@ void main() {
   fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;
 
-/** The optical constants from the reference viewer, kept verbatim. */
 export const OPTICS = {
   center: [0.5152, 0.4529] as const,
   tilt: 0.2157,

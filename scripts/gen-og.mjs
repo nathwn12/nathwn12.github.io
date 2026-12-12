@@ -1,5 +1,3 @@
-/** Render the OG card from the committed design law and the singularity still.
- *  Usage: node scripts/gen-og.mjs   (run from the worktree root) */
 import sharp from "sharp";
 import { readFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -9,7 +7,6 @@ const root = process.cwd();
 const read = (rel) => readFileSync(join(root, rel), "utf8");
 const { chromium } = createRequire(join(root, "package.json"))("playwright");
 
-/** Colors come from tokens.css, the only place a color is written. */
 const tokens = read("src/styles/tokens.css");
 function token(name) {
   const match = tokens.match(
@@ -19,11 +16,9 @@ function token(name) {
   return match[1];
 }
 
-/** The card's title comes from the design law's frontmatter. */
 const lawName = read("DESIGN.md").match(/^name:\s*(.+)$/m)?.[1]?.trim();
 if (!lawName) throw new Error("gen-og: DESIGN.md has no name");
 
-/** Copy is read from src/content, never retyped here. */
 function stringConst(rel, key) {
   const match = read(rel).match(
     new RegExp(`export const ${key}\\s*=\\s*"([^"]+)"`),
@@ -41,9 +36,6 @@ const ink = token("ink");
 const inkMuted = token("ink-muted");
 const signal = token("signal");
 
-/** The still is the committed graded singularity poster — the hero's identity.
- *  Reading it from public/ keeps the generator self-contained: no temp path,
- *  no dev server, no re-encode. */
 const SKY = "/horizon-poster-desktop.webp";
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>

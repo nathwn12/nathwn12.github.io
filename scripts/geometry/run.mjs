@@ -1,16 +1,4 @@
 #!/usr/bin/env node
-/**
- * Geometry gate. Self-contained: builds a stale dist, serves it on an ephemeral
- * loopback port, runs the contract probe over every width/mode config, and always
- * closes the listener (also when the probe fails).
- *
- *   bun run check:geometry
- *   bun run check:geometry --inject=overlap   # red proof
- *
- * Flags after the script name are passed to the probe. No fixed ports, no status
- * files, no repository temp files: the JSON report lives in a temp dir removed
- * in the same finally block that closes the server.
- */
 import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import fs from 'node:fs';
@@ -96,8 +84,6 @@ process.on('SIGTERM', () => { stop(); process.exit(143); });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'geometry-gate-'));
 let code = 1;
 try {
-  // Async spawn: the server lives in this process, so a blocking spawnSync here
-  // would leave every probe request unanswered.
   code = await new Promise((resolve) => {
     const child = spawn('node', [
       path.join(HERE, 'probe.mjs'), url, `--out=${path.join(tmp, 'violations.json')}`,

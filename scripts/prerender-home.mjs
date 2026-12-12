@@ -1,6 +1,3 @@
-/** Bake the real first paint into dist/index.html: hydrate once at build
- *  time and write the resulting DOM back, so CLS reaches literal 0. Content
- *  still comes from src/content through the shipped JS bundle. */
 import { chromium } from "playwright";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -39,8 +36,6 @@ try {
     const root = clone.querySelector("#root");
     const rendered = document.querySelector("#root");
     if (root && rendered) root.innerHTML = rendered.innerHTML;
-    // Keep the module script: React must re-evaluate matchMedia on mount so a
-    // reduced-motion visitor gets the settled still, not the baked-in videos.
     return `<!DOCTYPE html>\n${clone.outerHTML}`;
   });
   await writeFile(file, `${dom}\n`);

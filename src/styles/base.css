@@ -1,5 +1,3 @@
-/* Base — the void is the only ground. No panel, plate or card behind text.
-   Everything here reads a token from tokens.css; no color literal is written. */
 
 *,
 *::before,
@@ -43,7 +41,6 @@ a:hover {
   text-decoration-color: var(--color-ink);
 }
 
-/* A hairline is a rule, not a box. Derived from the ink-muted token. */
 .hairline,
 hr {
   border: 0;
@@ -58,7 +55,6 @@ hr {
   border-radius: 0;
 }
 
-/* The skip link uses the page ground, never a raised plate. */
 .skip-link {
   position: fixed;
   inset-block-start: calc(-1 * var(--space-96));
@@ -82,7 +78,6 @@ hr {
   color: var(--color-ink);
 }
 
-/* State motion only; reduced motion stays a complete, static document. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

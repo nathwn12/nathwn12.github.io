@@ -1,16 +1,4 @@
 #!/usr/bin/env node
-/**
- * Generate one machine card per published public repository into ai/.
- *
- * The committed snapshots are the only input: repos.probe.json (identity,
- * language, dates), ai-summaries.json (each repo's own words), the case-study
- * tokens and npm mapping in projects.ts, and open-source-stats.json (npm
- * counts). No network, no DOM, no application rewrite. ai/llms.txt keeps this
- * site's own summary and gains one generated, marked card index block.
- *
- *   node scripts/gen-ai-cards.mjs           write only changed files
- *   node scripts/gen-ai-cards.mjs --check   fail on drift or stray cards
- */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -42,11 +30,6 @@ function readJson(file, label) {
   }
 }
 
-/**
- * Read the declared topics and npm package name from the committed content
- * module as text. This script stays dependency-free and never imports TS: a
- * project object is a two-space-indented block in the projects array.
- */
 export function readProjects(text) {
   const marker = "export const projects: ProjectLore[] = [";
   const open = text.indexOf(marker);
@@ -70,7 +53,6 @@ export function readProjects(text) {
   return parsed;
 }
 
-/** Every figure in a card is copied from a snapshot; nothing is inferred. */
 export function buildCards({ repos, summaries, stats, projects }) {
   if (!Array.isArray(repos?.repos)) throw new Error("repos.probe.json: repos is not an array");
   if (!Array.isArray(summaries?.summaries)) throw new Error("ai-summaries.json: summaries is not an array");
@@ -149,7 +131,6 @@ export function buildCards({ repos, summaries, stats, projects }) {
   return { cards, index };
 }
 
-/** Front matter mirrors the shape probe-summaries.mjs already validates. */
 export function renderMarkdown(card) {
   const list = (values) => "[" + values.join(", ") + "]";
   const lines = [
@@ -211,7 +192,6 @@ export function renderMarkdown(card) {
   return lines.join("\n");
 }
 
-/** Deterministic bytes: two-space JSON, one trailing newline, sorted names. */
 export function renderFiles(record, llms = null) {
   const files = new Map();
   for (const card of record.cards) {
@@ -223,8 +203,6 @@ export function renderFiles(record, llms = null) {
   return files;
 }
 
-/** One marked card-index block in this site's own llms.txt. Every card is
- *  named once, with root-relative paths that resolve under /ai/ after deploy. */
 export function renderLlms(record, existing) {
   const rows = record.cards.map(
     (card) =>

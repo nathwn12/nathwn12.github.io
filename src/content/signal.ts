@@ -19,12 +19,6 @@ import {
   type LedgerStatus,
 } from "../lib/signal-ledger";
 
-/**
- * The signal cluster reads only committed snapshots through the generated
- * trace ledger. Nothing here is fetched, guessed or retyped: a figure that
- * its ledger row does not authorise is absent. Structural corruption still
- * throws; a stale, divergent or unavailable row degrades to "unavailable".
- */
 export const fmt = (value: number): string => value.toLocaleString("en-US");
 
 export const statusOf = (id: string): LedgerStatus => statusOfId(id);
@@ -58,7 +52,6 @@ const githubThrough = formatThrough(githubDate);
 
 export interface SignalPackage {
   name: string;
-  /** Null when the committed month measurement is divergent. */
   month: number | null;
   allTime: number;
   daily: number[];
@@ -85,7 +78,6 @@ const packages: SignalPackage[] = downloads.packages.map((item) => {
   };
 });
 
-/** The method as a spec sheet: short imperatives, no lede over one line. */
 export const specLines = [
   { key: "INVESTIGATE", value: "code before changing it" },
   { key: "SPEC", value: "written brief, then tests, then review" },
@@ -94,8 +86,6 @@ export const specLines = [
   { key: "VERIFY", value: "what the model actually did" },
 ] as const;
 
-/** Non-figure milestones only: a number here would restate signal's own
- *  daily windows, so the notes name the work, not a count. */
 const milestones = [
   "hand-mcp: browser and desktop in one binary",
   "the OpenCode harness, driven daily",
@@ -103,11 +93,9 @@ const milestones = [
 
 export const signal = {
   snapshotDate,
-  /** Published repositories: a curated count, not the account's public total. */
   publicRepos: publishedRepoCount(probe),
   publicReposTotal: publicRepoCount(probe),
   repoMeasuredAt: probe.measuredAt,
-  /** Names both the UTC source date and the newest npm-reported day. */
   stamp: `npm downloads measured ${formatThrough(npmDate)} (UTC) · newest reported day ${newestDay ? formatThrough(newestDay) : UNAVAILABLE} · GitHub annual through ${githubThrough}`,
   newest: {
     day: newestDay,
@@ -127,6 +115,5 @@ export const signal = {
   },
   repos: probe.repos.length,
   packageCount: npmPackages.length,
-  /** One line that fits the wide strip; the chapters carry the rest. */
   ticker: milestones.slice(0, 2),
 } as const;

@@ -1,10 +1,5 @@
 import { spineStamp } from "../content/ledger";
 
-/**
- * The Work chapter's one hollow figure. The zero keeps the figure scale; the
- * measured reduction is a real text node set inside its counter, so the seal
- * reads as "zero findings, −98% latency" in one object.
- */
 export default function ZeroSeal({
   figure,
   label,

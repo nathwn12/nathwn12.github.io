@@ -1,9 +1,3 @@
-// Read-only geometry contract probe for the ledger dist build.
-// Run from the repo root against a served dist (the check:geometry runner does both).
-// Usage: node scripts/geometry/probe.mjs <url> [--width=N] [--mode=reduce|no-preference]
-//                                        [--inject=overlap|edge|occlude|all]
-//                                        [--contract=file.yaml] [--out=file.json]
-// Exit 0 when clean, 1 on any violation or dead exemption, 2 on bad usage.
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -30,8 +24,6 @@ const inject = opt('inject', '');
 const contractFile = path.resolve(opt('contract', path.join(HERE, 'contract.yaml')));
 const outFile = path.resolve(opt('out', path.join(os.tmpdir(), 'geometry-probe-violations.json')));
 
-// Minimal reader for the frozen contract. No YAML dependency. A missing or
-// malformed contract fails the gate instead of silently falling back to code.
 function loadContract(file) {
   const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
   const top = (key) => new RegExp(`^${key}:\\s*(.*)$`);
@@ -99,7 +91,6 @@ const heightFor = (w) => (contract.heights.find((h) => h.max === null || w <= h.
 const exempt = contract.exempt;
 const exemptHits = exempt.map(() => 0);
 
-// In-page helpers, installed before page scripts.
 function installHelpers() {
   const canvas = document.createElement('canvas');
   const cx = canvas.getContext('2d');
@@ -120,7 +111,6 @@ function installHelpers() {
     const cs = getComputedStyle(e);
     return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0';
   };
-  // Glyph ink per line box: Range rect for width/position, canvas font metrics for vertical extent.
   const inkOf = (e) => {
     const cs = getComputedStyle(e);
     cx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
@@ -149,7 +139,6 @@ function installHelpers() {
     if (r.width < 1 || r.height < 1) return false;
     return [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 0);
   });
-  // Visible box = layout box clipped by every overflow:hidden|clip ancestor (padding box).
   const visibleBoxOf = (e) => {
     const r = e.getBoundingClientRect();
     const box = { l: r.left, t: r.top, r: r.right, b: r.bottom };
@@ -170,8 +159,6 @@ function installHelpers() {
   window.__gh = { pathOf, visible, inkOf, leavesOf, visibleBoxOf };
 }
 
-// INV1-INV4 at scroll 0. Returns hits alongside violations so the caller can
-// prove every documented exemption still matches a real INV1 candidate.
 function checkStatic({ width, mode, exemptions, tol }) {
   const { pathOf, visible, inkOf, leavesOf, visibleBoxOf } = window.__gh;
   const { INK, XTOL, BOX, DIV, STACK, CLEAR_LARGE, CLEAR_SMALL } = tol;
@@ -185,7 +172,6 @@ function checkStatic({ width, mode, exemptions, tol }) {
   const leaves = leavesOf();
   const leafInk = new Map(leaves.map((e) => [e, inkOf(e)]));
 
-  // INV1 - no overlap of glyph ink.
   for (let i = 0; i < leaves.length; i++) {
     const a = leaves[i];
     for (let j = i + 1; j < leaves.length; j++) {
@@ -211,14 +197,12 @@ function checkStatic({ width, mode, exemptions, tol }) {
     }
   }
 
-  // INV2 - no visible overshoot.
   for (const e of document.querySelectorAll('body *')) {
     if (e === document.documentElement || e === document.body || !visible(e)) continue;
     const r = e.getBoundingClientRect();
     if (r.width < 1 && r.height < 1) continue;
     const box = visibleBoxOf(e);
     const host = { l: 0, t: 0, r: document.documentElement.scrollWidth, b: document.documentElement.scrollHeight };
-    // A box fully outside the document (e.g. a focus-only skip link) is not visible at all.
     const intersects = box.l < host.r && box.r > host.l && box.t < host.b && box.b > host.t;
     const issues = [];
     if (intersects) {
@@ -251,7 +235,6 @@ function checkStatic({ width, mode, exemptions, tol }) {
     if (issues.length) push('INV2', [pathOf(f)], `field content ${issues.join(', ')}`, 'inside parent (tol 1px)');
   }
 
-  // INV3 - no divergence.
   const leftEls = ['.lab-nav .mark', '#horizon h1', '.ch-coordinate', '.ch-name']
     .flatMap((s) => [...document.querySelectorAll(s)]);
   const lefts = leftEls.map((e) => ({ e, x: e.getBoundingClientRect().left }));
@@ -282,7 +265,6 @@ function checkStatic({ width, mode, exemptions, tol }) {
     }
   }
 
-  // INV4 - no mixing, restricted to true vertical stacking of glyph ink.
   const threshold = width >= 701 ? CLEAR_LARGE : CLEAR_SMALL;
   const nearest = new Map();
   for (const a of leaves) {
@@ -309,7 +291,6 @@ function checkStatic({ width, mode, exemptions, tol }) {
   return { violations: V, hits };
 }
 
-// INV5 after a landed anchor click.
 function checkAnchor({ href, group, index, width, mode }) {
   const { pathOf, inkOf } = window.__gh;
   const V = [];
@@ -339,7 +320,6 @@ function checkAnchor({ href, group, index, width, mode }) {
   return V;
 }
 
-// Deliberate faults for the red proof.
 const CSS_INJECTS = { edge: '.band{transform:translateX(20px)!important}' };
 function injectOverlap() {
   const p = [...document.querySelectorAll('.hud-role p')].find((e) => !e.className);

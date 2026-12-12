@@ -1,14 +1,4 @@
 #!/usr/bin/env node
-/** Measure the open-source figures on /projects and commit them as JSON.
-
-    node scripts/open-source-stats.mjs --dry-run   print every fetched number, write nothing
-    node scripts/open-source-stats.mjs            write both committed snapshots
-
-npm figures come from the extension point in scripts/npm-downloads.mjs: its
-package inventory, maintainer guard, anchor day and exactly-once daily buckets
-carry through. The site only reads committed JSON; nothing fetches at build or
-runtime. Every cross-check runs before either file is written, so a partial
-measurement keeps the last complete snapshots on disk. */
 
 import { execFile } from "node:child_process";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
@@ -36,7 +26,6 @@ const addDays = (date, days) =>
   isoDate(new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS));
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
-/** Honour 429-retry-after (capped), then a fixed backoff; fail loudly. */
 export async function fetchResponse(url, init) {
   for (let attempt = 0; ; attempt++) {
     const response = await fetch(url, init);
@@ -70,9 +59,6 @@ const npmInit = () => ({
   signal: AbortSignal.timeout(15_000),
 });
 
-/** The last whole month for one package. With an anchor, its edges must match
-    the anchored daily window exactly, so a point/range disagreement fails the
-    measurement instead of printing a plausible-looking month. */
 export async function fetchPackageMonth(name, fetcher = npmFetch, through = null) {
   const packageName = validatePackageNames([name])[0];
   const metadata = await (
@@ -176,8 +162,6 @@ export async function githubActivity() {
   return unwrapActivity(payload);
 }
 
-/** The newest days in the calendar, oldest first. A date inside the window
-    that the calendar does not carry throws: a missing day is missing data. */
 export function recentDays(days, count = ACTIVITY_DAYS) {
   if (!Array.isArray(days) || days.length === 0) {
     throw new Error("the contribution calendar is empty");
@@ -203,8 +187,6 @@ function requireCount(value, label) {
   return value;
 }
 
-/** Independently fetched month and all-time figures must agree bucket for
-    bucket with the anchored snapshot before anything can be written. */
 export function reconcileNpm(npm, months, names = NPM_PACKAGES) {
   if (
     !npm ||
@@ -248,9 +230,6 @@ export function reconcileNpm(npm, months, names = NPM_PACKAGES) {
   return { through: npm.snapshotDate, npmMonth, packages };
 }
 
-/** Both committed snapshots must land with the same date, total, package
-    order and per-package all-time figures. This is the last gate before a
-    write; months are checked too for a freshly measured pair. */
 export function assertSnapshotsAgree(npm, report, { requireMonths = true } = {}) {
   if (
     !npm ||
@@ -287,7 +266,6 @@ export function assertSnapshotsAgree(npm, report, { requireMonths = true } = {})
   }
 }
 
-/** The npm half of the measurement. Keyless, so it runs without a token. */
 export async function measureNpm({ now = new Date(), fetcher = npmFetch } = {}) {
   const npm = await collectDownloads({ names: NPM_PACKAGES, now, fetcher });
   const months = [];
@@ -296,7 +274,6 @@ export async function measureNpm({ now = new Date(), fetcher = npmFetch } = {}) 
   return { through, npmMonth, npm, packages };
 }
 
-/** Tokenless local bake: npm is refreshed, the GitHub half is carried over. */
 export async function refreshNpmOnly({ dryRun = false } = {}) {
   const { through, npmMonth, npm, packages } = await measureNpm();
   const committed = JSON.parse(await readFile(STATS_OUTPUT, "utf8"));
@@ -318,7 +295,6 @@ export async function refreshNpmOnly({ dryRun = false } = {}) {
   return { through, npmMonth, npmAllTime: npm.total, report };
 }
 
-/** Measure everything first; write nothing until every number is validated. */
 export async function measure({ now = new Date(), fetcher = npmFetch } = {}) {
   const { through, npmMonth, npm, packages } = await measureNpm({ now, fetcher });
 

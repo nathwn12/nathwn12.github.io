@@ -4,13 +4,6 @@ import aiSummaries from "./ai-summaries.json";
 import downloads from "./npm-downloads.json";
 import { rowById, isRenderable, UNAVAILABLE, statusOfId } from "../lib/signal-ledger";
 
-/**
- * The work is the open-source record: what each tool does, why it exists, and
- * what the build says about the builder. Claims and details are new copy in
- * the owner's register; every concrete move below is grounded in the case
- * notes in projects.ts. No download figure is repeated here — those live in
- * the signal chapter, and the commit/repo totals live in proof.
- */
 const CLAIMS: Readonly<Record<string, string>> = {
   hand: "A browser and a Windows desktop in one Rust binary.",
   puppet: "The real Windows screen, under agent control.",
@@ -25,15 +18,12 @@ const CLAIMS: Readonly<Record<string, string>> = {
   bytefry: "Offline image crush, entirely on the machine.",
 };
 
-/** One owner for the tool count: the hand case note in projects.ts. */
 const handTools =
   projects
     .find((project) => project.dir === "hand")
     ?.stats.find((stat) => stat.label === "tools")?.value ?? "";
 if (!handTools) throw new Error("showcase.ts: hand tool count is missing");
 
-/** A second line per row: the technical texture behind the claim. Specific,
- *  warm on the work itself, and free of any figure another chapter owns. */
 const DETAILS: Readonly<Record<string, string>> = {
   hand:
     `Shipped through 2026. The browser engine drives Chromium over CDP and the desktop engine works in the background without moving the pointer or stealing focus — ${handTools} my own harness calls every day.`,
@@ -59,8 +49,6 @@ const DETAILS: Readonly<Record<string, string>> = {
     "A WinForms window around WebView2 with the page's network policy closed; save and copy refuse while a render is still in flight.",
 };
 
-/** The only technology tokens a tier-B meta cell may add. Chosen from the
- *  repo's own words, never from its name; order fixes which two survive. */
 export const STACK_ALLOWLIST = [
   "CDP", "MCP", "UIA", "OpenCode", "PowerShell", "Rust", "C#",
   "AWS", "Redis", "Docker", "Discord", "Spotify", "Windows", "stdio", "CLI",
@@ -74,29 +62,18 @@ export interface ShowcaseRow {
   claim: string;
   detail: string;
   tech: string[];
-  /** The repo's own words, read by stackTokensOf; never the repo name. */
   metaSource: string;
-  /** Null when neither the probe nor the machine summary names one. */
   language: string | null;
   lifetime: number | null;
-  /** True when the mapped package exists but its ledger row cannot be shown. */
   lifetimeUnavailable: boolean;
-  /** The probe's last-push date, when the repo is in the probe. */
   pushedAt: string | null;
-  /** The row speaks from the repo's own machine summary when one exists. */
   seeded: boolean;
-  /** The summary's own `draft` flag, carried as a quiet `seed` token. */
   seed: boolean;
-  /** The summary's `updated` date precedes the repo's last push. */
   stale: boolean;
-  /** The repo 404'd or left the account; its last summary is kept. */
   vanished: boolean;
-  /** First date the repo was missed, kept until it returns. */
   lastSeen: string | null;
 }
 
-/** One npm name per published package; collections sum their members. Used
- *  only for lifetime downloads, never for the daily windows signal owns. */
 export const PACKAGE_NAMES: Readonly<Record<string, readonly string[]>> = {
   hand: ["hand-mcp"],
   puppet: ["puppet-mcp"],
@@ -119,7 +96,6 @@ const byRepo = new Map(probe.repos.map((repo) => [repo.name, repo]));
 const bySummary = new Map(
   aiSummaries.summaries.map((summary) => [summary.repo, summary]),
 );
-/** A missing or renamed package is a defect, never a zero-install claim. */
 export function lifetimeOf(
   names: readonly string[],
   byPackage: ReadonlyMap<string, number>,
@@ -153,9 +129,6 @@ const rows: ShowcaseRow[] = projects.map((project, index) => {
   const lifetime = lifetimeOf(names, byPackage);
   const lifetimeUnavailable =
     names.length > 0 && names.some((name) => ledgerPackageValue(name) === null);
-  // Status tokens ride the claim, in the row's voice, never as decoration.
-  // A repo that calls itself a draft is marked `seed`; a summary older than
-  // the repo's last push is marked `stale`. Neither is hidden.
   const tokens = [
     summary?.draft ? "seed" : null,
     summary?.stale ? "stale" : null,
@@ -179,9 +152,6 @@ const rows: ShowcaseRow[] = projects.map((project, index) => {
     seeded: Boolean(summary),
     seed: summary?.draft ?? false,
     stale: summary?.stale ?? false,
-    // A missing ai/llms.txt is not a vanished repository: the probe is the
-    // authority on whether the repo still exists, so a live repo never wears
-    // an "unavailable" token because its summary file 404'd.
     vanished: Boolean(summary?.vanished) && !repo,
     lastSeen: summary?.vanished && !repo ? (summary.lastSeen ?? null) : null,
   };
@@ -189,7 +159,6 @@ const rows: ShowcaseRow[] = projects.map((project, index) => {
 
 const allRows: ShowcaseRow[] = rows;
 
-/** The shelf intro for the approved Open Source variant. */
 export const workShelfIntro =
   "The public repositories are the argument. Three are worth opening first; " +
   "the rest sit below, each in its own words.";
@@ -197,9 +166,6 @@ export const workShelfIntro =
 export const featuredRows = allRows.slice(0, 3);
 export const indexRows = allRows.slice(3);
 
-/** Up to two allowlisted tokens that appear verbatim in the repo's own words.
- *  The language itself is never repeated as a token; allowlist order breaks
- *  ties so the derived tags are stable. */
 export function stackTokensOf(row: ShowcaseRow): string[] {
   if (row.lifetime !== null) return [];
   return STACK_ALLOWLIST.filter(
@@ -207,9 +173,6 @@ export function stackTokensOf(row: ShowcaseRow): string[] {
   ).slice(0, 2);
 }
 
-/** The single meta cell every tier-B row carries: exact all-time installs for
- *  a repo with an npm release, otherwise the probe language plus at most two
- *  allowlisted tokens from its own prose. Never blank by construction. */
 export function metaOf(row: ShowcaseRow): string {
   if (row.lifetimeUnavailable) return UNAVAILABLE;
   if (row.lifetime !== null) {

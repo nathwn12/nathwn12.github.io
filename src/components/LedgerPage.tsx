@@ -35,9 +35,6 @@ import {
 } from "../content/showcase";
 import { CONTACT_EMAIL, CV_PATH, RESUME_PATH } from "../lib/contact";
 
-/** Four chapters, weighted by consequence: the employment record, the public
- *  record, the method, the ask. The npm figures are evidence inside Open Source,
- *  not a chapter of their own. */
 const SECTIONS = [
   { id: "work", index: "01", label: "Work" },
   { id: "oss", index: "02", label: "Open Source" },
@@ -47,7 +44,6 @@ const SECTIONS = [
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 
-/** The numbers cell: a real download count, else the probe's last push. */
 export const figureOf = (row: {
   lifetime: number | null;
   lifetimeUnavailable: boolean;
@@ -61,7 +57,6 @@ export const figureOf = (row: {
   return label && day ? `pushed ${Number(day)} ${label}` : `pushed ${row.pushedAt}`;
 };
 
-/** The tail carries the value always, and the date only when one is known. */
 export function CoordTail({ coord }: { coord: Coordinate }) {
   return (
     <span className="coord-tail">
@@ -167,8 +162,6 @@ export default function LedgerPage() {
       document.getElementById(section.id),
     ).filter((node): node is HTMLElement => node !== null);
     const lastId = sections[sections.length - 1]?.id;
-    // The narrow 40–45% band cannot reach the final chapter when the page
-    // bottoms out above it, so the end of the page belongs to the last section.
     const atEnd = () =>
       window.scrollY + window.innerHeight >=
       document.documentElement.scrollHeight - 2;
@@ -349,9 +342,6 @@ export default function LedgerPage() {
           <div className="strip">
             {signal.packages.map((item) => (
               <div className="cell" key={item.name}>
-                {/* A slash is a legal wrap point, but Chrome does not break
-                    there by default. Mark it explicitly so the scoped name
-                    wraps at the slash instead of overflowing its cell. */}
                 <div className="pname">
                   {item.name.split("/").map((part, i, parts) => (
                     <Fragment key={i}>

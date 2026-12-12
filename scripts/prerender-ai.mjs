@@ -1,9 +1,4 @@
 #!/usr/bin/env node
-/**
- * Publish the committed ai/ cards into dist/ai/ for the site. No network and
- * no rewriting of the committed source: vite build runs first, then this copy.
- * Stale dist files from a removed card are deleted in the same pass.
- */
 import { copyFileSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 

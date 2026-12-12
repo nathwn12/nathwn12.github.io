@@ -1,22 +1,7 @@
-/**
- * The trace ledger: one generated row per displayed figure and per listed
- * project, naming the committed field, the upstream source, its date and the
- * status that decides whether the row may render as a number.
- *
- *   node scripts/gen-signal-ledger.mjs          regenerate the JSON artifact
- *   node scripts/gen-signal-ledger.mjs --check  fail on drift
- *
- * Nothing here fetches. Figures come only from the committed snapshots, and
- * the output is deterministic so --check compares bytes, not timestamps. The
- * UTC source date and the newest npm-reported day are read from the snapshot;
- * no fixed lag is assumed. A newest day beyond the UTC source date is a
- * provisional backfill, not missing data and never a zero.
- */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** Vite rewrites import.meta.url for tests; only a file URL names a real path. */
 let scriptDir;
 try {
   if (import.meta.url.startsWith("file:")) {
@@ -34,7 +19,6 @@ const DAY_MS = 86_400_000;
 const isCount = (value) => Number.isSafeInteger(value) && value >= 0;
 const fmt = (value) => Number(value).toLocaleString("en-US");
 
-/** The anchors the npm counting seam declares; nothing here invents one. */
 const ANCHOR_ENDPOINT = "https://api.npmjs.org/downloads/point/last-day";
 const REQUIRED_ENDPOINTS = ["anchor", "registry", "point", "range", "month"];
 const canonicalDate = (value) =>
@@ -47,12 +31,6 @@ const isoUtc = (value) =>
   Number.isFinite(Date.parse(value)) &&
   new Date(Date.parse(value)).toISOString() === value;
 
-/**
- * A declared coverage or endpoint block must agree with the UTC source date.
- * A snapshot from before those fields were written declares nothing, so it
- * keeps the older contract; a snapshot that declares them is rejected when
- * any anchor, date or endpoint is missing, malformed or divergent.
- */
 export function coverageProblem(snapshot) {
   if (!snapshot || typeof snapshot !== "object") return "npm snapshot is missing";
   const declaresCoverage = snapshot.coverage !== undefined;
@@ -105,12 +83,6 @@ export function ageDays(sourceDate, now = new Date()) {
   return Math.max(0, Math.round((today - then) / DAY_MS));
 }
 
-/**
- * The structural status of the committed npm snapshot. A newest daily day
- * later than the UTC source date is a backfill: the lifetime figure is sound,
- * but the newest bucket is provisional. An earlier or inconsistent last day,
- * a broken total or a missing daily series is unavailable — never zero.
- */
 export function structuralStatus(snapshot) {
   if (coverageProblem(snapshot) !== null) return "unavailable";
   if (
@@ -151,7 +123,6 @@ export function structuralStatus(snapshot) {
   return newest === snapshot.snapshotDate ? "fresh" : "provisional";
 }
 
-/** The one-month figure only when the whole measurement agrees. */
 export function reconcileMonth(stats, snapshot, names) {
   if (!stats || typeof stats !== "object" || !snapshot || !Array.isArray(names)) return null;
   if (coverageProblem(snapshot) !== null) return null;
@@ -192,12 +163,6 @@ export function reconcileMonth(stats, snapshot, names) {
   return stats.npmMonth;
 }
 
-/**
- * The newest npm-reported day, counted once across all packages. A duplicate
- * entry for that day, a non-count or inconsistent last days make the bucket
- * unavailable. A zero is a real bucket, and a day after the UTC source date
- * is a provisional backfill — both are counted exactly once.
- */
 export function newestBucket(snapshot) {
   if (coverageProblem(snapshot) !== null) {
     return { day: null, value: null, status: "unavailable" };

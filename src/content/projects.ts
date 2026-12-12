@@ -1,52 +1,10 @@
 import { ProjectSchema } from "../types/models";
 
-/**
- * Content module: Projects section data.
- *
- * Fields are the presentation contract: `name` and `dir` head the band,
- * `description` is the outcome sentence, `tech` renders as inline chips, and
- * `stats` are labelled facts kept for the expanded notes. `token` feeds only
- * the schema projection below — no route paints a per-project hue.
- *
- * The list is a measurement, not a memory. It was written from
- * `src/content/repos.probe.json`, measured by
- * `node scripts/probe-repos.mjs` at build time, which reads the live account:
- * `gh repo list nathwn12 --limit 200` filtered to public and non-archived.
- * The latest probe measures sixteen public repositories, fourteen published
- * (public and not archived): eleven are listed as case studies, the profile
- * README and this site are metadata entries, and my-monkey-scripts is a
- * declared omission. That one omission names its reason in
- * `OMITTED_FROM_CARDS` below; the probe reads the list and the inventory test
- * fails when this selection and the probe disagree, so a repository that
- * appears, leaves, or changes primary language cannot go unnoticed. Slowburn
- * and Pear are archived and stay in the historical stats record only, never
- * in an active listing.
- *
- * Language order is a fact: `tech[0]` is the repository's primary language as
- * GitHub reports it. Any further language named belongs to the source.
- * oc-collections leads JavaScript because GitHub reports it as primary; the
- * imported Rust crates were removed, and TypeScript stays named because the
- * packages are TypeScript.
- *
- * Forks state their upstream in `role` as `Fork of <owner>/<name>`, and the
- * route renders that upstream beside the kind. No star count is stored or
- * rendered: the signal is what each one does.
- */
 
-/**
- * Public, non-archived repositories deliberately omitted from the case-study
- * cards, each with its reason. my-monkey-scripts holds daily-driver
- * Tampermonkey userscripts; no shipped agent, MCP server or OpenCode artifact
- * sits there to case-study. This is the only list of an omission, read by
- * `scripts/probe-repos.mjs` when it compares the account with the cards. No
- * archive band and no second list that can drift.
- */
 export const OMITTED_FROM_CARDS = ["my-monkey-scripts"] as const;
 
 export type Token = "accent" | "accent-2" | "accent-3" | "accent-4";
 
-/** Small-count words, so a numeral never sits beside a folio or rank numeral.
-    Falls back to the digits for counts outside the table. */
 const COUNT_WORDS: Record<number, string> = {
   0: "zero",
   1: "one",
@@ -81,23 +39,15 @@ function cap(word: string): string {
 
 export interface ProjectLore {
   id: string;
-  /** Entry title of the project band */
   name: string;
-  /** Repository name, shown beside the title and used in the link text */
   dir: string;
-  /** Canonical public repository */
   url: string;
-  /** Published npm package name, when the work also ships on npm */
   npm?: string;
-  /** Artifact kind: plugin, tool, app, harness, or site */
   kind: string;
-  /** Authorship line: "Own brand", or "Fork of <owner>/<name>" */
   role: string;
-  /** Year of the most recent shipped work — the recency flex */
   year: string;
   description: string;
   tech: string[];
-  /** Concrete moves behind the outcome, in the case-study notes */
   highlights: string[];
   accent: Token;
   stats: { label: string; value: string; accent: Token }[];
@@ -369,13 +319,6 @@ export const projects: ProjectLore[] = [
   },
 ];
 
-/**
- * The two public repositories that are the record itself rather than a tool:
- * the account's profile README and this site. They are not case notes, so they
- * are not project rows, and they are not counted in the tool total. They stay
- * declared here because the account is public in exactly this shape — the probe
- * check compares this list and `projects` together against the live account.
- */
 export interface MetaRepo {
   name: string;
   dir: string;
@@ -399,24 +342,16 @@ export const metaRepos: MetaRepo[] = [
 ];
 
 
-/** Route lede: selection criteria (public repos under the owner) and reading
-    order (featured first). Never restates the title, and counts the projects
-    the page actually renders. */
 export const projectsLede = `${cap(countWords(projects.length))} projects published under github.com/nathwn12 — featured work first, then the supporting tools, forks last.`;
 
-/** Route support line: what each band carries, and the rules that keep it
-    honest (no star counts, and only what the account publishes today). */
 export const projectsSupport =
   "I like building, using, and maintaining open-source software. This list stays with repositories I own and forks I maintain solo; each fork names its upstream. Contributions elsewhere are separate from the projects listed here.";
 
-/** Landing teaser lede: what the three rows are and where a title leads. */
 export const workTeaserLede =
   "A first look at the current work — each title opens its full case notes.";
 
-/** Landing marginalia: authorship, stated once. */
 export const projectsMarginalia = "Built and maintained solo";
 
-/** Landing link to the route page: the count in words. */
 export const allProjectsLabel = `All ${countWords(projects.length)} projects`;
 
 const projectsProjection = projects.map((project) => ({

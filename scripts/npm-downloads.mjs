@@ -32,9 +32,6 @@ const isoDate = (date) => date.toISOString().slice(0, 10);
 const addDays = (date, days) =>
   isoDate(new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS));
 
-/** A date is canonical only when parsing it returns the same UTC day. JS
-    Date.parse silently rolls 2026-02-30 into March, so a regex alone is not
-    enough to keep an impossible day out of a counted window. */
 export function isCanonicalDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const ms = Date.parse(`${value}T00:00:00Z`);
@@ -99,9 +96,6 @@ async function readJson(fetcher, url) {
   return response.json();
 }
 
-/** npm's own newest reported UTC day. No local offset and no settlement lag:
-    the API's last-day bucket is the anchor, and a day newer than the local UTC
-    date is a source error, not a day to count. */
 export async function fetchNpmThrough(fetcher = fetch, now = new Date()) {
   const body = await readJson(fetcher, NPM_ENDPOINTS.anchor);
   if (
@@ -115,9 +109,6 @@ export async function fetchNpmThrough(fetcher = fetch, now = new Date()) {
   return { day: body.end, downloads: body.downloads };
 }
 
-/** Every published point bucket from the registry's creation day through the
-    anchor, contiguous and non-overlapping. A genuine zero in the newest bucket
-    is a measured zero; there is no imputation and no rolling-window fallback. */
 export async function fetchPackageDownloads(name, through, fetcher = fetch) {
   const packageName = validatePackageNames([name])[0];
   requireDate(through, "npm download anchor");
@@ -174,8 +165,6 @@ export async function fetchPackageDownloads(name, through, fetcher = fetch) {
   };
 }
 
-/** The anchored rolling 30-day window for one package, used to draw its
-    sparkline and to cross-check the independently fetched month figure. */
 export async function fetchPackageDaily(name, through, fetcher = fetch) {
   const packageName = validatePackageNames([name])[0];
   requireDate(through, "npm download anchor");

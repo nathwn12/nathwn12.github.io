@@ -1,17 +1,4 @@
 #!/usr/bin/env node
-/**
- * Refresh the committed snapshots only on the weekly floor or on --force.
- *
- * A normal build never needs the network: the committed snapshot is the render
- * source, so builds are offline and reproducible. A snapshot at least seven
- * days old, or an explicit `--force`, reaches the probes. External failure
- * (network, 404, account drift) keeps the last snapshot, flags it, prints its
- * date and exits 0. Local failure (missing file, malformed JSON, missing
- * required key) is a hard build error with a named message.
- *
- *   node scripts/refresh-repos.mjs              build path, floor decides
- *   node scripts/refresh-repos.mjs --force      weekly action / repo push
- */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -35,7 +22,6 @@ export function isoDate(today = new Date()) {
   return today.toISOString().slice(0, 10);
 }
 
-/** Whole days between two ISO dates. A future date is clamped to zero. */
 export function ageDays(measuredAt, today) {
   const then = Date.parse(`${measuredAt}T00:00:00Z`);
   const now = Date.parse(`${today}T00:00:00Z`);
@@ -49,7 +35,6 @@ export function shouldRefresh(record, { today = isoDate(), force = false } = {})
   return force || ageDays(record.measuredAt, today) >= FLOOR_DAYS;
 }
 
-/** Local corruption is the only hard failure. The message names the fault. */
 export function assertSnapshot(record, label, keys, rows) {
   if (record === null || typeof record !== "object" || Array.isArray(record)) {
     throw new Error(`${label}: malformed snapshot, expected an object`);
@@ -89,15 +74,12 @@ function runProbe(script) {
   );
 }
 
-/** External failure keeps the committed record and prints its date. */
 function keep(record, label, reason) {
   console.warn(
     `WARN [external] ${label} failed (${reason}); keeping committed snapshot measured ${record.measuredAt}`,
   );
 }
 
-/** Deletion is a human decision: name every row first, act only on --yes.
- *  A normal refresh and the weekly action never reach this path. */
 export function pruneVanished(record) {
   const removed = record.summaries.filter((row) => row.vanished);
   return {

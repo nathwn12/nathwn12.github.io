@@ -1,17 +1,4 @@
 #!/usr/bin/env node
-/**
- * Live preview. One long-lived Vite dev server on a fixed port, with the HMR
- * overlay off so a half-written save shows the last good render instead of a
- * red screen, and a status file any session can read to prove it is alive.
- *
- *   bun run preview:live            # http://127.0.0.1:5277
- *   bun run preview:live --port 5300
- *
- * Why this exists: a preview that is killed and restarted between edits is not
- * a preview, it is a screenshot with extra steps. This process stays up for the
- * session, prints every module it pushes to the browser, and never masks a save
- * behind an error overlay.
- */
 import { createServer } from "vite";
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";

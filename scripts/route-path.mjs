@@ -1,19 +1,5 @@
 import path from "node:path";
 
-/**
- * Resolve the file a route path is emitted to, and refuse anything that could
- * land outside the build output.
- *
- * Route paths come from src/lib/routes.ts — code, not user input — but the
- * first implementation built a `URL` from the path, and the URL parser
- * percent-DECODES: `/%2e%2e/outside` became `../outside` and resolved outside
- * dist/. `path.resolve()` never decodes, and the explicit rejections below
- * keep encoded, backslashed and parent segments out before anything is
- * resolved at all.
- *
- * Pure and side-effect free so `tests/crawl-surface.test.ts` can exercise the
- * guard directly instead of mutating the real route table.
- */
 export function routeFileFor(distDir, routePath) {
   if (typeof routePath !== "string" || !routePath.startsWith("/")) {
     throw new Error(
