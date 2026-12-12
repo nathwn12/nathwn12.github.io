@@ -1,90 +1,86 @@
 {
   "source": "npm download-count API and GitHub GraphQL, measured by scripts/open-source-stats.mjs",
-  "generatedAt": "2026-12-11T09:00:15.409Z",
-  "snapshotDate": "2026-12-09",
-  "npmMonth": 30620,
-  "npmAllTime": 64153,
+  "generatedAt": "2026-12-12T05:28:15.513Z",
+  "snapshotDate": "2026-12-10",
+  "npmMonth": 30933,
+  "npmAllTime": 65172,
   "packages": [
     {
       "name": "@nathwn12/janua",
-      "month": 1908,
-      "allTime": 4279
+      "month": 1889,
+      "allTime": 4287
     },
     {
       "name": "@nathwn12/oc-bifrost",
-      "month": 1699,
-      "allTime": 8335
+      "month": 1858,
+      "allTime": 8527
     },
     {
       "name": "gladius-mcp",
-      "month": 1544,
-      "allTime": 4807
+      "month": 1549,
+      "allTime": 4828
     },
     {
       "name": "hand-mcp",
-      "month": 5340,
-      "allTime": 5340
+      "month": 5402,
+      "allTime": 5402
     },
     {
       "name": "oc-discord-rpc",
-      "month": 2216,
-      "allTime": 2216
+      "month": 2232,
+      "allTime": 2232
     },
     {
       "name": "oc-flight-deck",
-      "month": 4237,
-      "allTime": 12488
+      "month": 4014,
+      "allTime": 12623
     },
     {
       "name": "oc-harness-setup",
-      "month": 1301,
-      "allTime": 4898
+      "month": 1309,
+      "allTime": 4914
     },
     {
       "name": "oc-phone-link",
-      "month": 1868,
-      "allTime": 1868
+      "month": 1882,
+      "allTime": 1882
     },
     {
       "name": "oc-plugin-view",
-      "month": 766,
-      "allTime": 1431
+      "month": 764,
+      "allTime": 1444
     },
     {
       "name": "oc-talk",
-      "month": 3664,
-      "allTime": 6174
+      "month": 3658,
+      "allTime": 6193
     },
     {
       "name": "oc-title",
-      "month": 1935,
-      "allTime": 1935
+      "month": 2242,
+      "allTime": 2242
     },
     {
       "name": "puppet-mcp",
-      "month": 2377,
-      "allTime": 6622
+      "month": 2363,
+      "allTime": 6667
     },
     {
       "name": "rea-shim",
-      "month": 1765,
-      "allTime": 3760
+      "month": 1771,
+      "allTime": 3931
     }
   ],
   "github": {
-    "contributions": 6250,
-    "commits": 3914,
-    "pullRequests": 908,
+    "contributions": 6332,
+    "commits": 3925,
+    "pullRequests": 911,
     "calendarRange": [
       "2025-12-07",
-      "2026-12-11"
+      "2026-12-12"
     ]
   },
   "activity": [
-    {
-      "date": "2026-11-12",
-      "value": 31
-    },
     {
       "date": "2026-11-13",
       "value": 250
@@ -175,11 +171,11 @@
     },
     {
       "date": "2026-12-05",
-      "value": 36
+      "value": 37
     },
     {
       "date": "2026-12-06",
-      "value": 86
+      "value": 87
     },
     {
       "date": "2026-12-07",
@@ -191,15 +187,19 @@
     },
     {
       "date": "2026-12-09",
-      "value": 54
+      "value": 97
     },
     {
       "date": "2026-12-10",
-      "value": 17
+      "value": 18
     },
     {
       "date": "2026-12-11",
-      "value": 12
+      "value": 22
+    },
+    {
+      "date": "2026-12-12",
+      "value": 26
     }
   ]
 }
