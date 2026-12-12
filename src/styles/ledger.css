@@ -1,8 +1,4 @@
-/* Deep Field Ledger — component rules. The void shows through everywhere:
-   no card, panel or plate sits behind text; hairlines are rules only. */
 
-/* One fluid field: every full-bleed strip keeps the same side gutter. Chapter,
-   nav, colophon and cold-beat fields inherit this box; no max, no auto margin. */
 .field {
   width: 100%;
   padding-inline: var(--gutter);
@@ -15,8 +11,6 @@
   letter-spacing: var(--tracking-data);
 }
 
-/* Nav B — one token-scaled strip on the field: mark, four links, ticker.
-   The strip stays full-bleed with its hairline; the field owns both edges. */
 .lab-nav {
   position: sticky;
   top: 0;
@@ -31,7 +25,6 @@
   align-items: center;
   gap: 20px;
   height: 100%;
-  /* The masthead starts on the same axis as the name and every chapter. */
   padding-inline-start: calc(var(--gutter) + var(--index-rail));
 }
 
@@ -68,8 +61,6 @@
   color: var(--color-signal);
 }
 
-/* Above the phone dock the numeral and its label are both visible and need a
-   word of space between them. */
 @media (min-width: 701px) {
   .lab-nav .links a {
     gap: 0.4em;
@@ -87,10 +78,6 @@
   text-overflow: ellipsis;
 }
 
-/* The phone's only chrome: a fixed 01-04 spine. Hidden wherever the top nav
-   still has room for the numerals. On the phone it is a full-width bar on the
-   bottom edge: its hairline and ground match the field, so copy closes at the
-   bar instead of showing through an island at either side. */
 nav.spine {
   display: none;
 }
@@ -128,8 +115,6 @@ nav.spine {
     color: var(--color-signal);
   }
 
-  /* The active numeral carries a signal rule as well as the tint, so the
-     destination is never distinguished by colour alone. */
   nav.spine a[aria-current="true"] span {
     text-decoration: underline;
     text-decoration-color: var(--color-signal);
@@ -138,7 +123,6 @@ nav.spine {
   }
 }
 
-/* One full-viewport field. Points crop at narrow widths: points-on-void. */
 .hero {
   position: relative;
   isolation: isolate;
@@ -151,22 +135,17 @@ nav.spine {
   min-height: 100vh;
 }
 
-/* The sticky masthead owns the first 44px; the fold still measures 100vh. */
 .beat-one {
   min-height: calc(100vh - var(--nav-height));
   padding-block-start: var(--nav-height);
 }
 
-/* The beat pays for the nav once: padding and plate each reserve a masthead,
-   so the HUD fills the fold minus two of them. */
 .beat-one .hero-hud {
   min-height: calc(100vh - var(--nav-height) - var(--nav-height));
 }
 
 .beat-cold {
   display: grid;
-  /* The second beat earns the whole screen: the block is centred on both
-     axes, not parked on the measure like a footnote. */
   place-items: center;
 }
 
@@ -180,7 +159,6 @@ nav.spine {
     [band-start] repeat(4, minmax(0, 1fr))
     [field-end];
   padding-block: var(--space-96);
-  /* Lift the centred copy above the witness rings behind it. */
   position: relative;
   z-index: 1;
 }
@@ -190,9 +168,6 @@ nav.spine {
   display: grid;
   gap: var(--space-24);
   justify-self: center;
-  /* The measure is set on the block so 42ch resolves at the cold-read's own
-     size, not the 17px body size — otherwise the bigger type gets a footnote
-     column. Paragraphs inherit it. */
   font-size: clamp(1.5rem, 0.8rem + 1.2vw, 2.25rem);
   width: min(100%, 42ch);
   text-align: center;
@@ -206,8 +181,6 @@ nav.spine {
   text-wrap: pretty;
 }
 
-/* No-JS and prerender show the lines in place. Only a mounted, motion-allowed
-   page arms the one-time group reveal. */
 @media (prefers-reduced-motion: no-preference) {
   .cold-read.is-armed p {
     opacity: 0;
@@ -239,8 +212,6 @@ nav.spine {
   }
 }
 
-/* The witness is the only perpetual motion: five hairline rings, two groups
-   turning against each other. Reduced motion keeps the still composition. */
 .witness {
   position: absolute;
   inset: 0;
@@ -292,8 +263,6 @@ nav.spine {
   }
 }
 
-/* The recorded singularity: full-bleed, behind the plate, never a wallpaper
-   behind text — the plate copy sits in the open void above and below it. */
 .horizon-media {
   position: absolute;
   inset: 0;
@@ -305,13 +274,10 @@ nav.spine {
   pointer-events: none;
 }
 
-/* The still is the base paint and the LCP — always in the markup, no flash. */
 .horizon-still {
   display: block;
 }
 
-/* Must follow the still rule: the phone <img> carries both classes and would
-   otherwise win at equal specificity on a wide viewport. */
 .horizon-phone {
   display: none;
 }
@@ -387,15 +353,11 @@ video.horizon-media.is-playing {
   overflow-wrap: break-word;
 }
 
-/* One name block: given name over surname, both at the same left edge in
-   normal flow. No absolute offset at any width; the disc stays behind. */
 #hero-name .name-line {
   display: block;
   white-space: nowrap;
 }
 
-/* Lift the plate where the recorded disc is live: the stacked surname must
-   clear the ring's brightest arc without a scrim, plate or text shadow. */
 @media (min-width: 1100px) {
   .hero-hud {
     padding-block-start: var(--space-16);
@@ -411,7 +373,6 @@ video.horizon-media.is-playing {
   color: var(--color-ink-muted);
 }
 
-/* Keep the Role copy from stranding a word on its own last line. */
 .hud-role > p {
   margin-inline-start: auto;
 }
@@ -420,8 +381,6 @@ video.horizon-media.is-playing {
   text-wrap: pretty;
 }
 
-/* The role/status lines and their data footers stack; give the pair enough
-   glyph-ink clearance at both the phone and the desktop bar. */
 .hud p + p.data {
   margin-block-start: var(--space-4);
 }
@@ -440,8 +399,6 @@ video.horizon-media.is-playing {
   background-color: var(--color-signal);
 }
 
-/* Native-first: 2560x1440 is the primary canvas. Geometry is fluid at every
-   width; these steps tune only the prose measures and the display/date scale. */
 @media (min-width: 1600px) {
   :root {
     --measure-contact: 28ch;
@@ -465,8 +422,6 @@ video.horizon-media.is-playing {
     display: none;
   }
 
-  /* Media band geometry: drop and stretch the phone master so the disc's
-     upper glow sits below the corner copy, never across it. */
   .horizon-phone {
     display: block;
     top: 7%;
@@ -480,8 +435,6 @@ video.horizon-media.is-playing {
   .hero-hud {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
-    /* Plate offset: pack the corner copy to the top so the disc owns the
-       lower band; stretched rows used to put Status on the glow. */
     align-content: start;
     padding-block-start: var(--space-16);
     row-gap: var(--space-16);
@@ -498,8 +451,6 @@ video.horizon-media.is-playing {
     text-align: left;
   }
 
-  /* The role copy stays left-aligned and stacked, but its block runs to the
-     field right like every other band instead of stopping at its last word. */
   .hud-role {
     justify-self: stretch;
   }
@@ -513,7 +464,6 @@ video.horizon-media.is-playing {
     line-height: 1.2;
   }
 
-  /* Phone nav: the strip keeps one hairline; the ticker yields entirely. */
   .lab-nav .field {
     gap: 12px;
   }
@@ -528,7 +478,6 @@ video.horizon-media.is-playing {
     font-size: 0.6875rem;
   }
 
-  /* The final labels are longer; the numerals yield so all four fit. */
   .lab-nav .links a span {
     display: none;
   }
@@ -541,10 +490,6 @@ video.horizon-media.is-playing {
 }
 
 
-/* Chapters alternate a dense catalog with an open register.
-   These are the live islands of the old catalog layer: sparklines and the
-   heatmap are rendered by Instruments.tsx; stamp and claim are read by
-   the chapters. Every other rule in that layer was orphaned. */
 .spark {
   display: block;
   width: 100%;
@@ -592,8 +537,6 @@ video.horizon-media.is-playing {
   color: var(--color-ink-muted);
 }
 
-/* 04 Contact — the ask and the one mailto sit at measure; the next step is
-   the chapter's single margin note at aside. The band stays intentionally void. */
 .ca .line {
   grid-column: measure-start / aside-start;
   font-family: var(--font-display);
@@ -653,19 +596,12 @@ video.horizon-media.is-playing {
   gap: var(--space-24);
 }
 
-/* ---------- One chapter system ----------
-   All four variants keep their content arrangement. The field, index rail,
-   header, type roles, hairlines and rhythm are shared tokens, so the page
-   scrolls as one document instead of four separate blocks. */
 .chapter {
   position: relative;
   border-block-start: 1px solid var(--color-rule-strong);
-  /* Anchor jumps land the heading below the sticky masthead, never under it. */
   scroll-margin-block-start: calc(var(--nav-height) + var(--space-4));
 }
 
-/* One chapter field: twelve tracks, four named lines, one right edge. The
-   fixed rail track minus its gap lands content exactly on the old rail offset. */
 .chapter > .field {
   display: grid;
   column-gap: var(--gutter);
@@ -689,8 +625,6 @@ video.horizon-media.is-playing {
 .ch-head {
   grid-row: 1;
   padding-block: var(--space-64) var(--space-16);
-  /* Ink clears ink, not box clears box. The display faces' negative leading
-     makes a 0 row gap overlap glyphs, so the head rows breathe in vw. */
   row-gap: var(--head-ink-gap);
 }
 
@@ -698,7 +632,6 @@ video.horizon-media.is-playing {
   grid-column: measure-start / aside-start;
 }
 
-/* The coordinate stamp: one derived line, mono data, above the title. */
 .ch-coordinate {
   font-family: var(--font-data);
   font-size: var(--text-data);
@@ -717,20 +650,15 @@ video.horizon-media.is-playing {
   color: var(--color-signal);
 }
 
-/* Every coordinate part is an indivisible token: the date must never break at
-   a hyphen, and the value must not strand part of a figure on the next line. */
 .coord-value,
 .coord-date {
   white-space: nowrap;
 }
 
-/* The one qualifying note, beside the head on wide screens. */
 .chapter-margin {
   grid-row: 1;
   grid-column: aside-start / band-start;
   align-self: start;
-  /* A block note reads across tracks; as a subgrid item it broke into single
-     words beside the nowrap cron token. */
   display: block;
   max-width: 22ch;
   margin: 0;
@@ -744,20 +672,16 @@ video.horizon-media.is-playing {
 @media (min-width: 1101px) {
   #oss .chapter-margin,
   #contact .chapter-margin {
-    /* 46ch of the 12px mono token lands on the old 330px measure. */
     width: 46ch;
     max-width: none;
   }
 }
 
-/* Work's short derived note uses its full aside column as a block; the shared
-   subgrid layout put the text in one narrow track. */
 #work .chapter-margin {
   display: block;
   max-width: 34ch;
 }
 
-/* The short range is the default; the fuller one appears only where it fits. */
 .margin-long {
   display: none;
 }
@@ -772,12 +696,10 @@ video.horizon-media.is-playing {
   }
 }
 
-/* The measured cron is one indivisible token inside the chapter's note. */
 .cron-value {
   white-space: nowrap;
 }
 
-/* The head carries 48px of top padding; the note must start on that same line. */
 @media (min-width: 1101px) {
   .chapter-margin {
     padding-block-start: var(--space-64);
@@ -813,11 +735,7 @@ video.horizon-media.is-playing {
   grid-column: measure-start / field-end;
 }
 
-/* The npm evidence now lives inside Open Source: the monthly figure is the
-   right band; the per-package strip and the activity row fill the measure. */
 .sa .top {
-  /* Same field as the intro and the strip below it: the band is not a
-     right-hand sidebar, and at 768 that column is only 228px wide. */
   grid-column: measure-start / field-end;
   display: flex;
   flex-direction: column;
@@ -826,8 +744,6 @@ video.horizon-media.is-playing {
   margin-block-start: var(--space-48);
 }
 
-/* The note is prose, not a caption: full measure on the field, never
-   squeezed into the figure's narrow band. */
 .sa .top .counts-for {
   display: flex;
   flex-direction: column;
@@ -860,7 +776,6 @@ video.horizon-media.is-playing {
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-32);
-    /* Here the note sits beside the intro — no x-overlap, no stack to fix. */
     margin-block-start: 0;
   }
 
@@ -876,7 +791,6 @@ video.horizon-media.is-playing {
   }
 
   .sa .top .figure {
-    /* The figure must fit aside-start / field-end, not just the right band. */
     font-size: clamp(3rem, 7.6vw, 8rem);
   }
 
@@ -908,7 +822,6 @@ video.horizon-media.is-playing {
   margin-block-start: var(--space-16);
   text-transform: uppercase;
   text-align: right;
-  /* The label is its own width; it never stretches to the figure's box. */
   width: max-content;
 }
 
@@ -916,10 +829,6 @@ video.horizon-media.is-playing {
   grid-column: measure-start / field-end;
   display: flex;
   flex-wrap: wrap;
-  /* A prime number of packages divides into no column count, so a fixed grid
-     always strands one cell beside a hole. Flex rows fill flush at every width:
-     the remainder row's cells share the width between them, and the 1px gap is
-     the rule itself, painted on the bed beneath the cells. */
   gap: 1px;
   background: var(--color-rule);
   border-block: 1px solid var(--color-rule-strong);
@@ -950,8 +859,6 @@ video.horizon-media.is-playing {
   min-width: 0;
 }
 
-/* A name may take two lines or three; the sparkline and its figure hang off
-   the cell floor either way, so the ruler reads level whatever the wrapping. */
 .sa .cell .spark {
   margin-block-start: auto;
 }
@@ -1017,8 +924,6 @@ video.horizon-media.is-playing {
   text-transform: uppercase;
 }
 
-/* At narrow widths the activity strip wraps instead of widening the page;
-   at the measure and above there is room for the single data band. */
 .sa .lower > div:not(.micros) {
   min-width: 0;
 }
@@ -1055,7 +960,6 @@ video.horizon-media.is-playing {
   margin-block-start: var(--space-24);
 }
 
-/* 03 Approach — prose at measure, spec flush right, facts and data full. */
 .ma .prose {
   grid-column: measure-start / aside-start;
 }
@@ -1150,8 +1054,6 @@ video.horizon-media.is-playing {
   letter-spacing: var(--tracking-data);
 }
 
-/* 01 Work — the outcome opens the chapter on the measure; the commit band
-   stays the field's right track, below the lede, with the seal at its end. */
 .pc .consequence {
   grid-column: measure-start / field-end;
   font-family: var(--font-display);
@@ -1160,8 +1062,6 @@ video.horizon-media.is-playing {
   letter-spacing: -0.01em;
   font-weight: 400;
   margin: 0;
-  /* The head's row gap already buys the lede its clearance; keep the total
-     step on the 8px rung so the chapter does not grow past its height bar. */
   margin-block-start: clamp(9px, 0.75vw, 12px);
   text-wrap: balance;
 }
@@ -1176,16 +1076,12 @@ video.horizon-media.is-playing {
   text-wrap: pretty;
 }
 
-/* At phone the headline steps down to hold two lines, still above the 34px
-   chapter title; above 430 it keeps the full clamp and one line. */
 @media (max-width: 430px) {
   .pc .consequence {
     font-size: 2.5rem;
   }
 }
 
-/* Work's outcome and its figure pair share the head row on wide measure; the
-   figure's cap height sits with the headline's, not a row below it. */
 @media (min-width: 1101px) {
   .pc .ch-head > .consequence,
   .pc .ch-head > .consequence-lede {
@@ -1230,8 +1126,6 @@ video.horizon-media.is-playing {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* Scope the figure label to the commit figure. A bare descendant selector
-   would shrink the seal's zero and stamp to mono size. */
 .pc .band > div > span {
   display: block;
   margin-block-start: var(--space-12);
@@ -1239,13 +1133,10 @@ video.horizon-media.is-playing {
   font-size: var(--text-mono);
   letter-spacing: var(--tracking-data);
   color: var(--color-ink-muted);
-  /* One derived caption. It follows the figure and wraps in the narrow band. */
   width: max-content;
   white-space: nowrap;
 }
 
-/* The caption keeps its shortest form; the recovered form appears only where
-   the band can hold it on one line. */
 .pc .band-caption-long {
   display: none;
 }
@@ -1260,9 +1151,6 @@ video.horizon-media.is-playing {
   }
 }
 
-/* Between 1100 and 1600 the four-track band is too narrow for the figure and
-   the seal. Use the full measure, a tighter gap, and a seal wide enough for a
-   two-line label so nothing crosses the field edge. */
 @media (min-width: 1100px) and (max-width: 1600px) {
   .pc .band {
     grid-column: band-start / field-end;
@@ -1274,10 +1162,6 @@ video.horizon-media.is-playing {
     row-gap: 5px;
   }
 
-  /* The caption must keep the band's measure, not the figure's column. Lifting
-     the pair into the band grid lets the caption span every track on row 2.
-     The seal shares row 1 with the figure, right- and top-aligned, so the band
-     is two tight rows instead of a diagonal stack. */
   .pc .band > div {
     display: contents;
   }
@@ -1308,17 +1192,12 @@ video.horizon-media.is-playing {
   }
 }
 
-/* At native the figure widths this div a hair under the label's own text, so
-   the last word drops to a second line. Below native the four-track band is
-   too narrow to hold a nowrap label and the seal, so wrapping stays allowed. */
 @media (min-width: 2200px) {
   .pc .band > div > span {
     white-space: nowrap;
   }
 }
 
-/* The only hollow figure. A solid ink-muted fill is the fallback; where the
-   stroke is supported the fill clears and the outline carries the figure. */
 .zero-seal {
   display: inline-flex;
   flex-direction: column;
@@ -1332,8 +1211,6 @@ video.horizon-media.is-playing {
   place-items: center;
 }
 
-/* Zero and stamp share one grid cell: the track sizes to the wider stamp, so
-   the counter's layout box contains its own ink instead of overhanging it. */
 .zero-seal .seal-zero,
 .zero-seal .seal-stamp {
   grid-area: 1 / 1;
@@ -1415,8 +1292,6 @@ video.horizon-media.is-playing {
   border-radius: 50%;
 }
 
-/* The internship is a closing line, not a third engagement. Its text and date
-   stay; the timeline marker, the split columns and the weight do not. */
 .pc .node[data-closing] {
   display: block;
   max-width: var(--measure-wide);
@@ -1445,8 +1320,6 @@ video.horizon-media.is-playing {
   content: " · ";
 }
 
-/* Work's facts row closes the chapter in the same mono data line as Approach,
-   one group step below the engagements. */
 .pc .facts {
   grid-column: measure-start / field-end;
   font-family: var(--font-data);
@@ -1456,12 +1329,10 @@ video.horizon-media.is-playing {
   margin-block-start: var(--space-24);
 }
 
-/* The body adds no box: its three lines become node subgrid items. */
 .node-body {
   display: contents;
 }
 
-/* Below the desktop margin the date and stamp stack above the node. */
 .pc .date,
 .pc .stampfig {
   grid-column: measure-start / aside-start;
@@ -1482,7 +1353,6 @@ video.horizon-media.is-playing {
   margin-block-end: var(--space-8);
 }
 
-/* At the margin threshold they leave the measure and sit in the aside. */
 @media (min-width: 1100px) {
   .pc .date,
   .pc .stampfig {
@@ -1536,9 +1406,6 @@ video.horizon-media.is-playing {
   margin: 0;
 }
 
-/* Below the margin threshold the whole node stacks, date first. Every stacked
-   line spans the full field; the prose measure cap belongs only to the split
-   column at native, where the texture sits beside the head. */
 @media (max-width: 1099px) {
   .pc .date,
   .pc .stampfig,
@@ -1551,13 +1418,9 @@ video.horizon-media.is-playing {
 
   .pc .tex {
     max-width: none;
-    /* Stacked under the outcome: the node's 0 row gap is not ink clearance. */
     margin-block-start: var(--space-12);
   }
 
-  /* Four tracks cannot hold the figure and the seal at tablet widths. Give
-     the pair the full measure span, let both shrink, and drop the figure a
-     step so the seal stays inside the field. */
   .pc .band {
     grid-column: measure-start / field-end;
     display: grid;
@@ -1591,10 +1454,6 @@ video.horizon-media.is-playing {
   }
 }
 
-/* 02 Open Source — the npm evidence above one continuous ledger. Tier is a
-   height, not a section:
-   the whole tier-A row is the link; tier B links only the name. Hairlines
-   are the only surface; a cell is omitted when it has no real figure. */
 .wc .intro {
   max-width: var(--measure);
   font-size: var(--text-lede);
@@ -1670,10 +1529,6 @@ video.horizon-media.is-playing {
   display: block;
   min-height: 48px;
   padding-block: var(--space-12);
-  /* Below the grid margin the name and its one meta cell wrap as inline runs;
-     a taller line box keeps the wrapped ink clear of the next line's ink.
-     Seeded one-liners are longer than the old claims, so the line box clears
-     12px of ink. */
   line-height: 2;
   font-family: var(--font-data);
   font-size: var(--text-mono);
@@ -1687,9 +1542,6 @@ video.horizon-media.is-playing {
   text-decoration: none;
 }
 
-/* On wide screens the row owns two columns: the name and claim at measure,
-   one meta cell (installs or stack) flush to band-end. Below the margin the
-   spans simply flow. */
 @media (min-width: 1100px) {
   .wc .tier-b {
     display: grid;
@@ -1703,24 +1555,18 @@ video.horizon-media.is-playing {
   }
 }
 
-/* Stacked rows have no column gap to separate the spans, so reinstate the
-   inline separator; above this width the grid gap does the separating. */
 @media (max-width: 1099px) {
   .wc .b-meta::before {
     content: " · ";
   }
 }
 
-/* At the tablet measure the coordinate is one line: give it the full field
-   instead of the head's narrow measure-to-aside span. */
 @media (min-width: 701px) and (max-width: 1100px) {
   .ch-coordinate {
     grid-column: measure-start / field-end;
   }
 }
 
-/* Below the desktop measure the spec column is too narrow to hold its rows.
-   Stack the same three blocks on the measure line, never in the rail. */
 @media (min-width: 701px) and (max-width: 1100px) {
   .v-body.ma {
     row-gap: var(--space-32);
@@ -1740,23 +1586,17 @@ video.horizon-media.is-playing {
     --index-rail: 12vw;
   }
 
-  /* The fixed dock needs a reserve at the end of the document so the last
-     row of links clears its top edge and the safe-area inset. */
   .colophon {
     padding-block-end: calc(44px + env(safe-area-inset-bottom) + 5vh + var(--space-16));
   }
 
-  /* The machine-summary link keeps a 44px tap target on touch, without a box. */
   .colophon-links .machine-summary {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
   }
 
-  /* The spine sits at 6vw; the plate keeps the same gutter + rail origin as
-     the chapter field and ends on the field gutter. */
 
-  /* DESIGN v2: the phone coordinate is NN / LABEL only. */
   .coord-tail {
     display: none;
   }
@@ -1769,8 +1609,6 @@ video.horizon-media.is-playing {
     padding-block: var(--space-24) var(--space-40);
   }
 
-  /* The four-track band is too narrow for a 64px figure at phone width; the
-     pair still ends flush at the field right, on the full measure span. */
   .sa .top {
     grid-column: measure-start / field-end;
     flex-direction: column;
@@ -1782,7 +1620,6 @@ video.horizon-media.is-playing {
     grid-column: measure-start / field-end;
   }
 
-  /* Three rows: figure + caption, then the seal with its own label. */
   .pc .band {
     display: flex;
     flex-direction: column;
@@ -1802,8 +1639,6 @@ video.horizon-media.is-playing {
     text-align: left;
   }
 
-  /* At phone the field is one column: measure spans to the field edge, so
-     the coordinate line, the ask and the prose never wrap word by word. */
   .ch-head > *,
   .ca .line,
   .ca .mail,
@@ -1811,7 +1646,6 @@ video.horizon-media.is-playing {
     grid-column: measure-start / field-end;
   }
 
-  /* Break out of the subgrid: as a grid item the paragraph wrapped per column. */
   .chapter-margin {
     display: block;
     grid-column: measure-start / field-end;
@@ -1866,7 +1700,6 @@ video.horizon-media.is-playing {
     grid-row: auto;
   }
 
-  /* The wrap stays phone-tight; only the one-line row spreads. */
   .dl {
     justify-content: flex-start;
     flex-wrap: wrap;
@@ -1874,7 +1707,6 @@ video.horizon-media.is-playing {
   }
 }
 
-/* At 320 the four labels need less room than the generic phone spacing. */
 @media (max-width: 359px) {
   .lab-nav .field {
     gap: 8px;

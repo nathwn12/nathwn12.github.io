@@ -1,8 +1,3 @@
-/**
- * Emit the site's machine description: the candidate profile in public/llms.txt,
- * then one line per eligible published repo from the committed snapshots.
- * No network, no DOM; the profile and the snapshot stay the only sources.
- */
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,7 +21,6 @@ const ledger = JSON.parse(
   await readFile(path.join(root, "src", "content", "signal-ledger.json"), "utf8"),
 );
 
-/** A figure reaches the machine description only when its row is renderable. */
 const visible = (row) => {
   if (!row || row.status === "unavailable") return false;
   if (row.status !== "fresh" && row.status !== "provisional") return false;

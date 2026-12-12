@@ -1,8 +1,4 @@
-/* Deep Field Ledger — the only place a color is written.
-   Every value below is transcribed from DESIGN.md's normative frontmatter.
-   Components read these tokens; no component writes a hex, rgb() or hsl(). */
 @theme static {
-  /* Color — the void is the only ground; dark only, no color-scheme branch. */
   --color-ground: #000000;
   --color-ink: #E9E6E1;
   --color-ink-muted: #9A968E;
@@ -10,33 +6,24 @@
   --color-on-signal: #1A1512;
   --color-measure: #627AC2;
   --color-selection: #C68E7428;
-  /* The witness tint: reserved for the phase-2 witness mark. */
   --color-witness: #C68E7414;
-  /* Lab-parity hairlines: the approved lab's two rule weights. */
   --color-rule: #1b1b1d;
   --color-rule-strong: #2a2a2d;
 
-  /* Type roles — three OFL faces; no sans-serif in the catalog. */
   --font-display: "Libre Bodoni", Georgia, "Times New Roman", serif;
   --font-text: "Newsreader", Georgia, serif;
   --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 
-  /* Display role: clamp(3.25rem, 12vw, 14rem) / 0.92 / -0.01em */
   --text-display: clamp(3.25rem, 12vw, 14rem);
   --leading-display: 0.92;
   --tracking-display: -0.01em;
-  /* Text role: 1.0625rem / 1.6 */
   --text-body: 1.0625rem;
   --leading-body: 1.6;
-  /* Data role: 0.75rem / 1.45 / 0.06em */
   --text-data: 0.75rem;
   --leading-data: 1.45;
   --tracking-data: 0.06em;
-  /* The prose measure. */
   --measure: 56ch;
 
-  /* ONE chapter scale — every variant reads these roles, never a lab px.
-     Fluid clamps map down to the 1440/768/390 values and up to native. */
   --text-chapter: clamp(2.875rem, 3.1vw, 4.5rem);
   --text-figure: clamp(2.875rem, 8.4vw, 8rem);
   --text-figure-sm: clamp(1.625rem, 2vw, 2.25rem);
@@ -50,16 +37,12 @@
   --nav-mark: clamp(0.75rem, 0.58vw, 0.9375rem);
   --nav-pad: var(--gutter);
 
-  /* ONE fluid field and index rail for all five chapters. Both are viewport
-     derived: no fixed layout width survives. The rail clears the phone spine. */
   --index-rail: 5vw;
   --measure-contact: 22ch;
   --measure-wide: 68ch;
-  /* The Work margin stamps hang left of the body, never inside its measure. */
   --date-offset: clamp(112px, 6.9vw, 176px);
   --date-gap: var(--space-8);
 
-  /* Spacing — unit 4px; scale [0,4,8,12,16,24,32,48,64,96,128]. */
   --spacing: 4px;
   --space-0: 0px;
   --space-4: 4px;
@@ -72,17 +55,11 @@
   --space-64: 64px;
   --space-96: 96px;
   --space-128: 128px;
-  /* Head rhythm: a vw-scaled row gap so display ink clears by the ink bar at
-     every width, not just the width where the clamp was tuned. */
   --head-ink-gap: clamp(18px, 1.3vw, 26px);
-  /* The gutter is the side pad of every field and the gap between its tracks.
-     It is viewport-derived at every width; no breakpoint step survives. */
   --gutter: 3vw;
 
-  /* Radius — none, everywhere. */
   --radius-none: 0px;
 
-  /* Motion — one kinetic moment plus state motion. */
   --motion-quick: 140ms;
   --motion-base: 280ms;
   --motion-easing: cubic-bezier(0.25, 0.8, 0.35, 1);

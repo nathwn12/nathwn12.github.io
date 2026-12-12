@@ -1,54 +1,30 @@
 import { SkillCategorySchema } from "../types/models";
 import { countWords } from "./projects";
 
-/**
- * Content module: Skills section data, moved verbatim out of
- * src/components/Skills.tsx. Validated against the (formerly dormant) zod
- * models at module load. Rendered output must stay byte-identical.
- *
- * Premium pass (docs/premium-direction.md § Skills): groups stay in this order
- * and every package keeps its name, version, and one-line note. What changed is
- * presentation-only — notes are sentence case, the tier is stated in words
- * (`TIER_WORDS`) instead of a colour key, and `GROUP_NOTES` carries the
- * one-line group summary that used to be the inspector's unit role.
- */
 
 export type Tier = "DAILY" | "PROD" | "WORKING";
 
 export interface PackageInfo {
-  /** Human-readable name, e.g. "ASP.NET Core" */
   name: string;
-  /** Lowercase-hyphenated package slug, e.g. "aspnet-core" */
   slug: string;
-  /** Real technology version from the resume-era ecosystem, or "-" when unversioned */
   version: string;
-  /** Short one-line note, sentence case */
   description: string;
   tier: Tier;
 }
 
 export interface RepoGroup {
-  /** Group partition, kept for the content model; not rendered */
   fork: string;
-  /** Group path, kept for the content model; not rendered */
   repo: string;
-  /** Group heading, sentence case */
   label: string;
   packages: PackageInfo[];
 }
 
-/**
- * Tier in words — the direction's vocabulary (daily driver, production shipped,
- * working knowledge). No colour key, no bars, no proficiency numerals, so this
- * is the only tier presentation the page has.
- */
 export const TIER_WORDS: Record<Tier, string> = {
   DAILY: "Daily driver",
   PROD: "Production shipped",
   WORKING: "Working knowledge",
 };
 
-/** One-line summary per group, keyed by the group heading. */
 export const GROUP_NOTES: Record<string, string> = {
   "Backend & Languages":
     "Service contracts, transports, and the backend runtime they run on.",
@@ -200,12 +176,8 @@ const groupCountWord =
   countWords(repos.length).charAt(0).toUpperCase() +
   countWords(repos.length).slice(1);
 
-/** Route lede: reading order and what each package carries - never a
-    restatement of the title. */
 export const skillsLede = `${groupCountWord} groups, ordered by how often I reach for them — every package with its version and its tier in words.`;
 
-/** Group size note: the count in words. The reading order already lives in
-    the route lede and the group's rank, so it is not repeated here. */
 export function groupSizeNote(count: number): string {
   return `${countWords(count)} packages`;
 }

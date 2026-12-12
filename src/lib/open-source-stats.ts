@@ -40,13 +40,6 @@ const nextDate = (date: string, days: number) =>
     .toISOString()
     .slice(0, 10);
 
-/**
- * The this-month npm figure is shown only when the whole measurement agrees:
- * the same anchored settlement date as the committed all-time snapshot, the
- * exact package inventory in order, per-package months summing to the total,
- * and the all-time figures matching the other committed snapshot. Anything
- * else is `null` — never a guess and never a partial sum.
- */
 export function monthFigure(
   value: unknown,
   expectedNames: readonly string[],
@@ -88,7 +81,6 @@ export function monthFigure(
   return stats.npmMonth;
 }
 
-/** One 12-month GitHub figure, or null when the committed value is not a count. */
 export function githubFigure(
   value: unknown,
   key: "contributions" | "commits" | "pullRequests",
@@ -99,12 +91,6 @@ export function githubFigure(
   return isCount(github[key]) ? github[key] : null;
 }
 
-/**
- * The daily strip, oldest first. A date inside the window that the committed
- * calendar does not carry throws: a missing day is missing data, never a
- * zero-activity day. Levels are thirds of the active days, so a busy month
- * still shows contrast and a zero stays the empty tone.
- */
 export function activityCells(value: unknown): ActivityCell[] {
   if (!value || typeof value !== "object") throw new Error("no committed activity calendar");
   const stats = value as Partial<OpenSourceStatsSnapshot>;
@@ -144,12 +130,6 @@ export function activityCells(value: unknown): ActivityCell[] {
   return days.map((day) => ({ ...day, level: level(day.value) }));
 }
 
-/**
- * The GitHub figures and the npm figures are written by the same job into one
- * committed measurement, so they share one honesty contract. Ten days holds a
- * week of missed scheduled runs and the newest reported npm day; past that the
- * readout degrades rather than presenting an ageing number as current.
- */
 export const MAX_GITHUB_FRESH_DAYS = 10;
 
 export function githubSnapshotAgeDays(value: unknown, now = new Date()): number | null {
@@ -168,7 +148,6 @@ export function githubSnapshotAgeDays(value: unknown, now = new Date()): number 
   return (todayMs - snapshotMs) / DAY_MS;
 }
 
-/** The measurement date, formatted without retyping a figure in a component. */
 export function formatThrough(snapshotDate: string): string {
   return new Date(`${snapshotDate}T00:00:00Z`).toLocaleDateString("en-US", {
     year: "numeric",
@@ -178,7 +157,6 @@ export function formatThrough(snapshotDate: string): string {
   });
 }
 
-/** The accessible text alternative for the strip, stated once beside it. */
 export function activitySummary(cells: readonly ActivityCell[]): string {
   const active = cells.filter((cell) => cell.value > 0).length;
   return `${active} active days from ${cells[0]!.date} through ${cells[cells.length - 1]!.date}`;

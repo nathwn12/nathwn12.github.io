@@ -1,7 +1,6 @@
 import { fmt, signal } from "../content/signal";
 import { UNAVAILABLE } from "../lib/signal-ledger";
 
-/** The final value lives in the markup; an untrusted row shows no figure. */
 export function CountUp({
   value,
   className = "",

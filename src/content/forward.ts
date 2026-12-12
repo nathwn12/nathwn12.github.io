@@ -1,34 +1,11 @@
 import { z } from "zod";
 
-/**
- * Content module: Forward — the back of the document. AI, forward feats,
- * development, and learning, in that order.
- *
- * This is where the removed `experience` entry "06" (AI-assisted development
- * workflow) now lives, with the same substance: LM Studio, OpenCode, Codex,
- * local open-weight models, prompt libraries, investigative coding. The
- * "feats" and "learning" items follow strictly from the repo's own record —
- * the public repositories in src/content/projects.ts and the package notes in
- * src/content/skills.ts — with no new metrics and no hype.
- *
- * Validation choice: a local zod schema defined and checked here at module
- * load, the same fail-fast shape as the other content modules. No new model
- * was added to src/types/models.ts because no shared domain primitive is
- * involved — this module's items are page copy with a section tag, not a
- * cross-route entity — so a file-local schema keeps the projection valid
- * without forcing model work.
- */
 
 export const ForwardItemSchema = z.object({
-  /** Stable id, never rendered. */
   id: z.string(),
-  /** Which back-of-document section the item belongs to. */
   section: z.enum(["workflow", "feat", "learning"]),
-  /** Item heading, sentence case. */
   title: z.string(),
-  /** One or two honest sentences, grounded in the repo's own record. */
   body: z.string(),
-  /** Code-adjacent identifiers, real casing, rendered as Line-bordered chips. */
   tech: z.array(z.string()),
 });
 

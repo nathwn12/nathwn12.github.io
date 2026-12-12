@@ -1,5 +1,3 @@
-/** Measure settled-frame pacing and CLS from the built dist.
- *  Usage: node scripts/frame-probe.mjs <distDir>  (run from the worktree root) */
 import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
 import path from "node:path";

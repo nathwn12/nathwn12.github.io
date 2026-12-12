@@ -1,18 +1,3 @@
-/**
- * Probe the published `ai/llms.txt` machine summaries and record them.
- *
- * `src/content/ai-summaries.json` is the committed render source: this script
- * is the only writer, it fetches no network at render time, and it writes only
- * when the serialized bytes changed (the same contract as probe-repos.mjs).
- *
- *   node scripts/probe-summaries.mjs            measure and write the snapshot
- *
- * Each repo states its own case in YAML front matter. The zod schema below is
- * the boundary: a file that cannot supply the required keys is not a summary
- * and is named in the log, never rendered as one. A fetch that fails for a
- * reason other than 404 keeps the last committed snapshot and prints its date:
- * no freshness is invented for a file that could not be read.
- */
 
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -28,8 +13,6 @@ const REPOS = resolve(root, "src", "content", "repos.probe.json");
 const RAW = (repo) =>
   `https://raw.githubusercontent.com/nathwn12/${repo}/HEAD/ai/llms.txt`;
 
-/** Every key in the planted front matter is required. `updated` and `draft`
- *  carry the staleness and seed facts, so a missing one is not a summary. */
 export const frontMatterSchema = z.object({
   project: z.string().min(1),
   one_line: z.string().min(1),
@@ -50,7 +33,6 @@ const unquote = (value) => {
   return value;
 };
 
-/** The front matter is flat: scalar values and inline `[]` lists only. */
 function parseScalar(raw) {
   if (raw.startsWith("[") && raw.endsWith("]")) {
     const inner = raw.slice(1, -1).trim();
@@ -61,7 +43,6 @@ function parseScalar(raw) {
   return unquote(raw);
 }
 
-/** Parse and validate one file. Throws a named error on malformed front matter. */
 export function parseFrontMatter(text) {
   const lines = String(text).replace(/\r\n?/g, "\n").split("\n");
   if (lines[0]?.trim() !== "---") {
@@ -86,15 +67,12 @@ export function parseFrontMatter(text) {
   return parsed.data;
 }
 
-/** A summary is stale when its own `updated` date precedes the repo's push.
- *  ISO date strings compare lexicographically, which is also chronological. */
 export function computeStale(updated, pushedAt) {
   const date = /^\d{4}-\d{2}-\d{2}$/;
   if (!date.test(updated) || !date.test(pushedAt || "")) return false;
   return updated < pushedAt;
 }
 
-/** Network is the only external dependency. Injected by tests with a seed. */
 export async function defaultFetchText(repo) {
   if (process.env.LEDGER_PROBE_OFFLINE === "1") {
     throw new Error("offline: fetch is disabled for this refresh");
@@ -111,8 +89,6 @@ export function isoDate(today = new Date()) {
   return today.toISOString().slice(0, 10);
 }
 
-/** Normalize a committed row so an older snapshot without the vanish fields
- *  still compares, marks and restores cleanly. */
 export function normalizeRow(row) {
   return {
     ...row,
@@ -122,8 +98,6 @@ export function normalizeRow(row) {
   };
 }
 
-/** A vanished row keeps its last summary and the first date it was missed.
- *  A row that comes back is restored in place: no silent deletion, ever. */
 function keepLast(row, today) {
   return {
     ...row,
@@ -132,10 +106,6 @@ function keepLast(row, today) {
   };
 }
 
-/** Measure every known repo: the current account plus every prior summary.
- *  A 404 or a repo that left the account marks and keeps the last row; a
- *  successful fetch clears the mark. A non-404 fetch failure rejects the whole
- *  measurement so the caller keeps the last committed snapshot. */
 export async function measure({
   fetchText = defaultFetchText,
   today = isoDate(),

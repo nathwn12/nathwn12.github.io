@@ -1,5 +1,3 @@
-/** The site's one ornament: five hairline rings in two counter-rotating
- *  groups. Pure SVG and CSS; no JS, no fill, no second source of motion. */
 export default function WitnessMark({
   className = "",
 }: {

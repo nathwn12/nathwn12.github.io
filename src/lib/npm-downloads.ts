@@ -5,7 +5,6 @@ export interface NpmPackageDownload {
   firstBucket: string;
   lastBucket: string;
   downloads: number;
-  /** The anchored 30-day series; its last day must be the snapshot day. */
   daily?: { day: string; downloads: number }[];
 }
 
@@ -81,9 +80,6 @@ const endpointsDeclared = (value: unknown): boolean =>
       ),
   );
 
-/** A committed npm snapshot counts only when its anchor, coverage, package
-    windows and sum all agree. A broken snapshot is unavailable, never a stale
-    or fresh figure that a readout could present as current. */
 export function downloadSnapshotFreshness(
   value: unknown,
   now = new Date(),

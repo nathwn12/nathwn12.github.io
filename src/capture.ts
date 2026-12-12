@@ -1,8 +1,3 @@
-/**
- * Dev-only capture harness. The recorded loop is rendered by the same ported
- * multi-pass pipeline the hero used, never by the reference demo. Vite serves
- * this page in dev; the production build has index.html as its only entry.
- */
 import { BlackHoleRenderer, type Quality } from "./lib/blackhole/renderer";
 
 const canvas = document.getElementById("scene") as HTMLCanvasElement;

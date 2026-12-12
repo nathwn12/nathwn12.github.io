@@ -15,8 +15,6 @@ await mkdir(fileURLToPath(new URL("../public/", import.meta.url)), {
   recursive: true,
 });
 
-/** Desktop keeps the reference camera. Phone zooms out so the disc's wings
-    fit a 9:16 frame with a safe margin, leaving the ends of the frame clear. */
 const MASTERS = [
   { name: "desktop", width: 2560, height: 1440, fov: 1 },
   { name: "phone", width: 1080, height: 1920, fov: 0.42 },
@@ -43,7 +41,6 @@ function png(dataUrl) {
   return Buffer.from(dataUrl.slice(dataUrl.indexOf(",") + 1), "base64");
 }
 
-/** Render a time and read the frame in one round trip. */
 const frameAt = (page, t) =>
   page.evaluate((time) => {
     window.__horizon.renderAt(time);
@@ -82,7 +79,6 @@ function encoders(master) {
       ],
     },
     {
-      // AV1 first: SVT-AV1 preset 6 at CRF 34, the measured prior-wave choice.
       name: "webm",
       args: [
         "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS),
@@ -107,7 +103,6 @@ for (const master of MASTERS) {
   const jobs = encoders(master);
   const started = performance.now();
   for (let i = 0; i < FRAMES; i++) {
-    // Both masters sample the same clock, so the loop phase is identical.
     const t = (i / FRAMES) * SECONDS;
     const buffer = png(await frameAt(page, t));
     for (const job of jobs) {

@@ -3,11 +3,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { routeFileFor } from "./route-path.mjs";
 
-/**
- * The ledger is one page. Retired paths get a redirect stub, not a second
- * copy of the record. GitHub Pages returns HTTP 404 for a path with no file,
- * so a stub is what makes an old deep link answer with a redirect.
- */
 
 const distDir = fileURLToPath(new URL("../dist/", import.meta.url));
 

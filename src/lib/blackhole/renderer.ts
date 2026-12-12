@@ -1,9 +1,3 @@
-/**
- * WebGL2 renderer for the event-horizon shader. Ported from the MIT viewer;
- * see THIRD-PARTY-NOTICES.md. The passes are the viewer's: geodesic map (three
- * MRT float targets), plasma emission (half-float HDR), four separable bloom
- * levels, and the tone-mapping composite to the canvas.
- */
 
 import {
   BLUR_SOURCE,
@@ -16,7 +10,6 @@ import {
 
 export type Quality = "low" | "medium" | "high" | "ultra";
 
-/** The viewer's render-size ladder, read as the render height in CSS px. */
 export const QUALITY_HEIGHT: Record<Quality, number> = {
   low: 720,
   medium: 960,
@@ -79,7 +72,6 @@ export class BlackHoleRenderer {
   private renderW = 0;
   private renderH = 0;
   private quality: Quality;
-  /** Per-aspect framing. 1 is the desktop camera; smaller values zoom out. */
   private fov = 1;
 
   private maps: WebGLTexture[] = [];
@@ -126,7 +118,6 @@ export class BlackHoleRenderer {
     return { w: this.renderW, h: this.renderH };
   }
 
-  /** The viewer's quality ladder, capped by the device pixel ratio. */
   resize(cssW: number, cssH: number, dpr: number): void {
     if (this.disposed || cssW <= 0 || cssH <= 0) return;
     const cap = QUALITY_HEIGHT[this.quality];
@@ -253,7 +244,6 @@ export class BlackHoleRenderer {
     this.f(program, "uTime", ((time % OPTICS.loopSeconds) + OPTICS.loopSeconds) % OPTICS.loopSeconds);
   }
 
-  /** The geometry pass is static; it only runs when the render targets change. */
   private drawGeometry(): void {
     const gl = this.gl;
     const program = this.programs.geometry;
@@ -306,7 +296,6 @@ export class BlackHoleRenderer {
     this.triangle();
   }
 
-  /** After a context restore the caller constructs a fresh renderer. */
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;

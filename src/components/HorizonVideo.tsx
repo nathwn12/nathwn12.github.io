@@ -2,9 +2,6 @@ import { useEffect, useRef, useState } from "react";
 
 type SaveDataNavigator = Navigator & { connection?: { saveData?: boolean } };
 
-/** The still is the base paint and the LCP. The recorded loop is an opt-in
- *  premium: it attaches only on a fine pointer at desktop width with motion
- *  allowed and saveData off, and fades in only while it is actually playing. */
 export default function HorizonVideo() {
   const desktopRef = useRef<HTMLVideoElement>(null);
   const phoneRef = useRef<HTMLVideoElement>(null);

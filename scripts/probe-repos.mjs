@@ -1,32 +1,3 @@
-/**
- * Probe the live public surface of github.com/nathwn12 and record it.
- *
- * `src/content/projects.ts` is written from this file, so the record has to be
- * a measurement rather than a memory: run the probe, read `repos.probe.json`,
- * then write the content. It is also the next session's diff target.
- *
- *   node scripts/probe-repos.mjs            measure, write src/content/repos.probe.json
- *   node scripts/probe-repos.mjs --check    assert the record and the content still agree
- *
- * The record also carries `publicRepos`: the account's own count from
- * `gh api users/nathwn12 --jq .public_repos`. That is the figure the ledger's
- * Open Source coordinate prints. `repos.length` is the measured list used for
- * coverage and must never stand in for the account count.
- *
- * `--check` fails when the live account has moved since the record (a repo
- * appeared, left public, or changed language or description), when a recorded
- * repository is missing from the content file, or when the content file still
- * lists a repository the account no longer publishes. A public repository may
- * be omitted from the cards only by name, with its reason, in
- * `OMITTED_FROM_CARDS` in `projects.ts`; that one list is read from the same
- * file and counted as coverage when the account is compared to the cards. The
- * inventory test imports the same constant, so the script and the test cannot
- * drift apart. There is no archived band on this page and no exemption for
- * history.
- *
- * Dependency-free on purpose - node: builtins only, so it runs in CI without an
- * install step.
- */
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -60,18 +31,10 @@ function gh(args) {
   });
 }
 
-/**
- * The one definition of "published": public and not archived. Works on a raw
- * `gh repo list` row and on a stored record row alike, so the measurement and
- * any guard reading the record cannot drift apart.
- *
- * @param {{ visibility: string, isArchived: boolean }} repo
- */
 export function isPublishedRepo(repo) {
   return repo.visibility === "PUBLIC" && repo.isArchived === false;
 }
 
-/** Every public, non-archived repository the account publishes, by name. */
 function measure() {
   const listed = JSON.parse(
     gh(["repo", "list", "nathwn12", "--limit", "200", "--json", FIELDS.join(",")]),
@@ -117,13 +80,10 @@ function measure() {
   };
 }
 
-/** The `dir` values the content file lists as cards and metadata entries. */
 function contentDirs(text) {
   return [...text.matchAll(/^\s*dir:\s*"([^"]+)"/gm)].map((match) => match[1]);
 }
 
-/** The deliberate omissions declared once in projects.ts, with their reason.
-    Read as text: this script stays dependency-free and never imports TS. */
 function omittedDirs(text) {
   const match = text.match(
     /export const OMITTED_FROM_CARDS\s*=\s*\[([\s\S]*?)\]/,
@@ -192,16 +152,10 @@ function check() {
   );
 }
 
-/**
- * The on-disk form of the snapshot: two-space indent, the record's insertion
- * key order, and one trailing newline. The serialized bytes are the contract,
- * so a fresh measurement that matches the committed file is not a change.
- */
 export function serializeRecord(record) {
   return JSON.stringify(record, null, 2) + "\n";
 }
 
-/** Write only when the bytes differ; true if a write happened, false if no-op. */
 export function writeRecordIfChanged(out, record) {
   const bytes = serializeRecord(record);
   if (existsSync(out) && readFileSync(out, "utf8") === bytes) return false;
