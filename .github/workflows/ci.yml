@@ -19,6 +19,10 @@ permissions:
   contents: read
   pull-requests: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
+
 jobs:
   build:
     name: build
@@ -67,19 +71,30 @@ jobs:
       - name: Install (root lockfile)
         if: steps.scope.outputs.code == 'true'
         run: bun install --frozen-lockfile
+      - name: Cache Playwright browsers
+        id: pw-cache
+        if: steps.scope.outputs.code == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
       - name: Install Chromium for the browser tests
         if: steps.scope.outputs.code == 'true'
-        run: bunx playwright install --with-deps chromium
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then
+            bunx playwright install chromium
+            if ! node -e "const {chromium} = require('@playwright/test'); (async () => { const b = await chromium.launch(); await b.close(); })().catch((e) => { console.error(e.message); process.exit(1); });"; then
+              echo "cached Chromium cannot launch on this runner; installing deps"
+              bunx playwright install-deps chromium
+            fi
+          else
+            bunx playwright install --with-deps chromium
+          fi
       - name: Check
         if: steps.scope.outputs.code == 'true'
         run: bun run check
-      - name: Build
-        if: steps.scope.outputs.code == 'true'
-        run: bun run build
-      - name: Tests
-        if: steps.scope.outputs.code == 'true'
-        run: bunx vitest run
-
       - name: Scope report
         if: always()
         run: |

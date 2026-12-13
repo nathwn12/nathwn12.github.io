@@ -23,6 +23,6 @@ Browser automation and Windows computer use in one MCP server: headless Chrome o
 
 GitHub description: Give an AI agent one MCP server for headless Chrome and the Windows desktop: 45 tools, one Rust binary, no pointer steal.
 
-npm: hand-mcp — 30-day 5402, all-time 5402 (snapshot 2026-12-10).
+npm: hand-mcp — 30-day 5438, all-time 5438 (snapshot 2026-12-11).
 
-Measured: repos 2026-12-10 · summaries 2026-12-10 · stats 2026-12-10. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-10 · summaries 2026-12-10 · stats 2026-12-11. Schema nathwn12/ai-card/1.
