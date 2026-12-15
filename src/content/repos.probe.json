@@ -68,7 +68,7 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-11-02",
-      "pushedAt": "2026-12-13",
+      "pushedAt": "2026-12-15",
       "description": "Normalize per-site loudness, slow playback with reverb, and report Crunchyroll and YouTube Music presence."
     },
     {
@@ -79,7 +79,7 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-10-19",
-      "pushedAt": "2026-12-13",
+      "pushedAt": "2026-12-15",
       "description": "Collects my daily-driver userscripts for Tampermonkey users — vanilla JavaScript."
     },
     {
@@ -90,7 +90,7 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-10-02",
-      "pushedAt": "2026-12-14",
+      "pushedAt": "2026-12-15",
       "description": "Profile README. The work lives in the repos linked below."
     },
     {
@@ -101,7 +101,7 @@
       "parent": null,
       "primaryLanguage": "TypeScript",
       "createdAt": "2026-04-05",
-      "pushedAt": "2026-12-13",
+      "pushedAt": "2026-12-15",
       "description": "AI Forward Engineer portfolio: agentic systems, MCP servers, resume and measured work — one page."
     },
     {
