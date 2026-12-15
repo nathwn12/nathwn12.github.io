@@ -8,9 +8,9 @@
 # API file list is read, so a fork cannot run code with this write token.
 name: automerge-docs
 
+# zizmor: ignore[dangerous-triggers] - no checkout or PR code execution; the job only
+# reads the PR file list through the API and guards to same-repo, non-draft PRs.
 on:
-  # zizmor: ignore[dangerous-triggers] - no checkout or PR code execution; the job only
-  # reads the PR file list through the API and guards to same-repo, non-draft PRs.
   pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review]
 
