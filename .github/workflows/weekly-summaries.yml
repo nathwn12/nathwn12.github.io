@@ -51,6 +51,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bun run refresh:stats --force
 
+      - name: Regenerate derived content
+        run: |
+          node scripts/gen-signal-ledger.mjs
+          node scripts/gen-ai-cards.mjs
+
       - name: Report snapshot markers to the owner
         id: markers
         run: |
@@ -69,7 +74,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if git diff --quiet -- src/content/ai-summaries.json src/content/repos.probe.json; then
+          if git diff --quiet -- src/content/ai-summaries.json src/content/repos.probe.json src/content/signal-ledger.json ai; then
             echo "snapshots unchanged; no PR"
             exit 0
           fi
@@ -77,7 +82,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           branch="weekly-summaries-${{ github.run_id }}"
           git checkout -b "$branch"
-          git add src/content/ai-summaries.json src/content/repos.probe.json
+          git add src/content/ai-summaries.json src/content/repos.probe.json src/content/signal-ledger.json ai
           git commit -m "chore(content): refresh machine summaries"
           git push -u origin "$branch"
           {
