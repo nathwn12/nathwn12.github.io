@@ -1,6 +1,8 @@
 # Docs-only pull requests merge themselves once their checks are green.
-# A change that touches anything outside *.md, docs/ or LICEN[CS]E is code:
-# the check stays neutral (success), the PR is left for a human, and nothing merges.
+# A change that touches anything outside *.md, docs/, LICEN[CS]E, or the two
+# generated content snapshots (src/content/ai-summaries.json and
+# src/content/repos.probe.json) is code: the check stays neutral (success),
+# the PR is left for a human, and nothing merges.
 #
 # No checkout: the PR's code is never fetched or executed here. Only the GitHub
 # API file list is read, so a fork cannot run code with this write token.
@@ -34,7 +36,7 @@ jobs:
         shell: bash
         run: |
           files=$(gh pr view "$PR_URL" --json files --jq '.files[].path')
-          docs='^(.*\.md|docs/.*|LICEN[CS]E(\.md)?)$'
+          docs='^(.*\.md|docs/.*|LICEN[CS]E(\.md)?|src/content/(ai-summaries|repos\.probe)\.json)$'
           if [ -n "$files" ] && ! printf '%s\n' "$files" | grep -qvE "$docs"; then
             echo "docs_only=true" >> "$GITHUB_OUTPUT"
           else
