@@ -4,7 +4,7 @@
   "url": "https://github.com/nathwn12/arc-installer",
   "one_line": "Install, remove, and repair the ARC icon theme on Windows 10 and 11.",
   "description": "Install, remove, and repair the ARC icon theme on Windows 10 and 11.",
-  "language": "PowerShell",
+  "language": "Rust",
   "isFork": false,
   "parent": null,
   "topics": [
@@ -26,11 +26,11 @@
   "npm": null,
   "dates": {
     "createdAt": "2026-10-14",
-    "pushedAt": "2026-12-09"
+    "pushedAt": "2026-12-15"
   },
   "measuredAt": {
-    "repos": "2026-12-10",
-    "summaries": "2026-12-10",
+    "repos": "2026-12-15",
+    "summaries": "2026-12-15",
     "stats": "2026-12-11"
   }
 }

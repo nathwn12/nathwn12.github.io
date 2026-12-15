@@ -3,7 +3,7 @@
   "project": "hand",
   "url": "https://github.com/nathwn12/hand",
   "one_line": "Browser automation and Windows computer use in one MCP server: headless Chrome over CDP, native UI via UIA. Click, type, screenshot, test extensions - one Rust binary, no pointer steal.",
-  "description": "Give an AI agent one MCP server for headless Chrome and the Windows desktop: 45 tools, one Rust binary, no pointer steal.",
+  "description": "Give an AI agent one MCP server for headless Chrome and the Windows desktop: 11 tools, one Rust binary, background-first delivery, no pointer steal.",
   "language": "Rust",
   "isFork": false,
   "parent": null,
@@ -33,11 +33,11 @@
   },
   "dates": {
     "createdAt": "2026-11-17",
-    "pushedAt": "2026-12-09"
+    "pushedAt": "2026-12-15"
   },
   "measuredAt": {
-    "repos": "2026-12-10",
-    "summaries": "2026-12-10",
+    "repos": "2026-12-15",
+    "summaries": "2026-12-15",
     "stats": "2026-12-11"
   }
 }
