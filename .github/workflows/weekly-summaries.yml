@@ -20,6 +20,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: weekly-summaries
@@ -87,6 +88,17 @@ jobs:
             echo ""
             echo "CI runs the full gate on this PR. Merge only when the markers are understood."
           } > pr-body.txt
-          gh pr create --base main --head "$branch" \
+          pr_url=$(gh pr create --base main --head "$branch" \
             --title "chore(content): refresh machine summaries" \
-            --body-file pr-body.txt
+            --body-file pr-body.txt)
+          # A PR opened with GITHUB_TOKEN does not trigger pull_request
+          # workflows, so the required checks would never report. Dispatch
+          # them on the branch explicitly; dispatch events do run.
+          gh workflow run ci.yml --ref "$branch"
+          gh workflow run docs-report.yml --ref "$branch"
+          gh workflow run checkup.yml --ref "$branch"
+          # Arm native auto-merge (waits for every required check) only when
+          # no snapshot row vanished; vanished rows still wait for a human.
+          if ! grep -q "unavailable since" marker-body.txt; then
+            gh pr merge --auto --squash "$pr_url"
+          fi
