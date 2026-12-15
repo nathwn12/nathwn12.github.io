@@ -281,6 +281,7 @@ describe("the content survives the strip", () => {
       expect(anchor).toContain(row.detail);
       expect(anchor).toContain(row.tech[0]!);
       expect(anchor).toContain(row.language);
+      expect(anchor).toContain(`aria-label="${row.name}"`);
       expect(anchor.match(/<a /g) ?? []).toHaveLength(1);
     }
     for (const row of indexRows) {
@@ -1177,6 +1178,15 @@ describe("the stripped floor", () => {
     expect(html).toContain("/horizon-desktop.mp4");
     expect(html).toContain("/horizon-phone.webm");
     expect(html.match(/preload="none"/g) ?? []).toHaveLength(2);
+    expect(html.match(/<video[^>]*tabindex="-1"/g) ?? []).toHaveLength(2);
+    expect(html).toContain('width="2560" height="1440"');
+    expect(html).toContain('width="1080" height="1920"');
+    const posterAlts = [...html.matchAll(/horizon-still[^>]*alt="([^"]*)"/g)].map(
+      (match) => match[1],
+    );
+    expect(posterAlts).toHaveLength(2);
+    expect(posterAlts[0]).not.toBe("");
+    expect(posterAlts[1]).toBe(posterAlts[0]);
     expect(html).not.toMatch(/<video[^>]*\bposter=/);
     const media = read("src/components/HorizonVideo.tsx");
     expect(html).not.toMatch(/<video[^>]*\bautoPlay\b/);
@@ -1204,6 +1214,20 @@ describe("the stripped floor", () => {
     ]) {
       expect(existsSync(resolve(root, `public/${asset}`))).toBe(true);
     }
+  });
+
+  test("unknown paths get a real not-found page, not a homepage copy", () => {
+    const notFound = read("dist/404.html");
+    expect(notFound).toContain("<title>Not found");
+    expect(notFound).toContain("Page not found");
+    expect(notFound).toContain('<a href="/">Return to the record</a>');
+    expect(notFound).not.toContain('class="lab-nav"');
+    expect(notFound).not.toContain('rel="canonical"');
+    const ico = readFileSync(resolve(root, "public/favicon.ico"));
+    expect([ico[0], ico[1], ico[2], ico[3]]).toEqual([0, 0, 1, 0]);
+    expect(ico.readUInt16LE(4)).toBeGreaterThan(0);
+    expect(existsSync(resolve(root, "dist/favicon.ico"))).toBe(true);
+    expect(indexHtml).toContain('href="/favicon.ico"');
   });
 
   test("the hero has two beats and one stacked name block", () => {

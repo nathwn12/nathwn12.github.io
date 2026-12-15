@@ -35,6 +35,7 @@ function stub(target, reason) {
     <link rel="canonical" href="https://nathwn12.github.io/" />
     <meta http-equiv="refresh" content="0; url=${escape(target)}" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
   </head>
   <body>
     <p>${escape(reason)}</p>

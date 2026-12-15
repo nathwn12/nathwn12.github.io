@@ -370,6 +370,7 @@ export default function LedgerPage() {
                 target={row.vanished ? undefined : "_blank"}
                 rel={row.vanished ? undefined : "noreferrer"}
                 aria-disabled={row.vanished ? "true" : undefined}
+                aria-label={row.name}
               >
                 <span className="a-head">
                   <span className="a-name">{row.name}</span>

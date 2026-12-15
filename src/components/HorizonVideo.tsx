@@ -55,13 +55,17 @@ export default function HorizonVideo() {
         className="horizon-media horizon-still horizon-desktop"
         src="/horizon-poster-desktop.webp"
         alt="A stellar singularity on true black, with a thin photon ring and a resolved accretion disc"
+        width={2560}
+        height={1440}
         loading="eager"
         fetchPriority="high"
       />
       <img
         className="horizon-media horizon-still horizon-phone"
         src="/horizon-poster-phone.webp"
-        alt=""
+        alt="A stellar singularity on true black, with a thin photon ring and a resolved accretion disc"
+        width={1080}
+        height={1920}
         loading="eager"
         fetchPriority="high"
       />
@@ -73,6 +77,7 @@ export default function HorizonVideo() {
         playsInline
         preload="none"
         aria-hidden="true"
+        tabIndex={-1}
       >
         <source src="/horizon-desktop.webm" type="video/webm; codecs=av1" />
         <source src="/horizon-desktop.mp4" type="video/mp4; codecs=avc1.42E01E" />
@@ -85,6 +90,7 @@ export default function HorizonVideo() {
         playsInline
         preload="none"
         aria-hidden="true"
+        tabIndex={-1}
       >
         <source src="/horizon-phone.webm" type="video/webm; codecs=av1" />
         <source src="/horizon-phone.mp4" type="video/mp4; codecs=avc1.42E01E" />
