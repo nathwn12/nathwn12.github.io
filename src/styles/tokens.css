@@ -1,14 +1,14 @@
 @theme static {
-  --color-ground: #000000;
-  --color-ink: #E9E6E1;
-  --color-ink-muted: #9A968E;
-  --color-signal: #C68E74;
-  --color-on-signal: #1A1512;
-  --color-measure: #627AC2;
-  --color-selection: #C68E7428;
-  --color-witness: #C68E7414;
-  --color-rule: #1b1b1d;
-  --color-rule-strong: #2a2a2d;
+  --color-ground: #0E100E;
+  --color-ink: #EDE8DC;
+  --color-ink-muted: #AAA294;
+  --color-signal: #D98A5B;
+  --color-on-signal: #1C140E;
+  --color-measure: #8FA98F;
+  --color-selection: #D98A5B28;
+  --color-witness: #D98A5B14;
+  --color-rule: #232620;
+  --color-rule-strong: #383C31;
 
   --font-display: "Libre Bodoni", Georgia, "Times New Roman", serif;
   --font-text: "Newsreader", Georgia, serif;

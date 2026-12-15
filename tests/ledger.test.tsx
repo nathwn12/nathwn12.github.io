@@ -1098,7 +1098,7 @@ describe("the phone spine", () => {
 describe("the stripped floor", () => {
   test("index.html preloads the three shipped cuts and carries no theme law", () => {
     expect(indexHtml).not.toContain("data-theme");
-    expect(indexHtml).not.toContain("theme-color");
+    expect(indexHtml).toContain('<meta name="theme-color" content="#0E100E" />');
     expect(indexHtml.match(/rel="preload"/g) ?? []).toHaveLength(3);
     expect(indexHtml).toContain('href="/fonts/libre-bodoni-latin-var.woff2"');
     expect(indexHtml).toContain('href="/fonts/newsreader-latin-var.woff2"');
@@ -1110,9 +1110,9 @@ describe("the stripped floor", () => {
   test("tokens carry the committed palette, space scale and motion", () => {
     const tokens = read("src/styles/tokens.css");
     for (const [name, hex] of Object.entries({
-      ground: "#000000", ink: "#E9E6E1", "ink-muted": "#9A968E",
-      signal: "#C68E74", "on-signal": "#1A1512", measure: "#627AC2",
-      selection: "#C68E7428",
+      ground: "#0E100E", ink: "#EDE8DC", "ink-muted": "#AAA294",
+      signal: "#D98A5B", "on-signal": "#1C140E", measure: "#8FA98F",
+      selection: "#D98A5B28",
     })) {
       expect(tokens).toContain(`--color-${name}: ${hex}`);
     }

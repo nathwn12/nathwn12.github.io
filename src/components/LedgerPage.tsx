@@ -34,6 +34,7 @@ import {
   workShelfIntro,
 } from "../content/showcase";
 import { CONTACT_EMAIL, CV_PATH, RESUME_PATH } from "../lib/contact";
+import { credentials } from "../content/credentials";
 
 const SECTIONS = [
   { id: "work", index: "01", label: "Work" },
@@ -473,6 +474,21 @@ export default function LedgerPage() {
             <div>
               base<b>{locatedIn}</b>
             </div>
+          </div>
+          <div className="credentials">
+            <h3>Credentials</h3>
+            <ul>
+              {credentials.map((credential) => (
+                <li key={credential.id}>
+                  <a href={credential.url} target="_blank" rel="noreferrer">
+                    {credential.title}
+                  </a>
+                  <span>
+                    {credential.issuer} · {credential.date}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </Cluster>
 
