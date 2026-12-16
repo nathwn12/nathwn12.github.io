@@ -462,9 +462,30 @@
 <script>
 (function () {
   var bar = document.getElementById("progress");
+  var links = document.querySelectorAll("nav.chapters a");
+  function setCurrent(id) {
+    links.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  function atBottom() {
+    return scrollY >= Math.max(1, document.documentElement.scrollHeight - innerHeight) - 2;
+  }
+  var sections = ["work", "oss", "method", "contact"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  function currentAt() {
+    if (atBottom()) return "contact";
+    var y = scrollY + innerHeight * 0.42;
+    var cur = null;
+    sections.forEach(function (el) {
+      if (el.getBoundingClientRect().top + scrollY <= y) cur = el.id;
+    });
+    return cur;
+  }
   function onScroll() {
     var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, scrollY / max)) + ")";
+    setCurrent(currentAt());
   }
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -485,21 +506,6 @@
     wrap.appendChild(div);
   });
 
-  var links = document.querySelectorAll("nav.chapters a");
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        links.forEach(function (a) {
-          if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true");
-          else a.removeAttribute("aria-current");
-        });
-      }
-    });
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  ["work", "oss", "method", "contact"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) io.observe(el);
-  });
 })();
 </script>
 </body>
