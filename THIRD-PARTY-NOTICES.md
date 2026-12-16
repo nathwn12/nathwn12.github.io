@@ -6,9 +6,9 @@ licences beside the files. Sources: the Google Fonts catalogue and the
 
 | Family | Role | Licence file |
 | --- | --- | --- |
-| Libre Bodoni (variable 400–700) | Display | `public/fonts/OFL-Libre-Bodoni.txt` |
-| Newsreader (variable 400–700, opsz 6–72) | Text | `public/fonts/OFL-Newsreader.txt` |
-| IBM Plex Mono (400, 500, 600) | Data | `public/fonts/OFL-IBM-Plex-Mono.txt` |
+| Archivo (variable, wght 100–900 + wdth 62–125) | Display | `public/fonts/OFL-Archivo.txt` |
+| Source Serif 4 (variable 200–900) | Text | `public/fonts/OFL-SourceSerif4.txt` |
+| JetBrains Mono (variable 100–800, covering 400/600) | Data | `public/fonts/OFL-JetBrainsMono.txt` |
 
 Each file is licensed under the SIL Open Font License 1.1; the full text is in
 the named file. No font is fetched from a CDN at runtime.

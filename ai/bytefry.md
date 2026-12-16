@@ -3,17 +3,17 @@ project: bytefry
 repo: bytefry
 url: https://github.com/nathwn12/bytefry
 one_line: Deep-fry images locally on Windows with repeat JPEG crush, a bulge and five filters.
-stack: [C#]
+stack: [JavaScript]
 topics: [JavaScript, C#, WinForms, WebView2, WebGL]
 language: JavaScript
-status: draft
-since: 2026-11
+status: active
+since: 2026-11-16
 capabilities: []
 limits: []
-updated: 2026-11-22
-draft: true
-measured: 2026-12-15
-stale: true
+updated: 2026-12-12
+draft: false
+measured: 2026-12-16
+stale: false
 vanished: false
 ---
 
@@ -25,4 +25,4 @@ GitHub description: Deep-fry images locally on Windows with repeat JPEG crush, a
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-15 · summaries 2026-12-15 · stats 2026-12-11. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-16 · summaries 2026-12-16 · stats 2026-12-15. Schema nathwn12/ai-card/1.

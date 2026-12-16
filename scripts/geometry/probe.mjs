@@ -115,25 +115,49 @@ function installHelpers() {
     const cs = getComputedStyle(e);
     cx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const out = [];
+    const charMetrics = new Map();
     for (const n of e.childNodes) {
       if (n.nodeType !== 3 || !n.textContent.trim()) continue;
-      const m = cx.measureText(n.textContent);
-      const asc = m.actualBoundingBoxAscent || parseFloat(cs.fontSize) * 0.75;
-      const desc = m.actualBoundingBoxDescent || 0;
+      const text = n.textContent;
+      const m = cx.measureText(text);
       const fontAsc = m.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.9;
+      // Character-level ink rects: a whole-node rect convicts glyphs that
+      // merely share a line (e.g. a comma descender crossing the label's
+      // line box at a different x). Per-character ranges judge glyphs.
       const rg = document.createRange();
-      rg.selectNodeContents(n);
-      for (const r of rg.getClientRects()) {
-        if (r.width <= 0.5 || r.height <= 0.5) continue;
-        const baseline = r.top + fontAsc;
-        out.push({ t: baseline - asc, b: baseline + desc, l: r.left, r: r.right,
-                   text: n.textContent.trim().slice(0, 28) });
+      let offset = 0;
+      for (const ch of text) {
+        const width = ch.length;
+        if (ch !== ' ') {
+          let cm = charMetrics.get(ch);
+          if (!cm) {
+            const mm = cx.measureText(ch);
+            cm = {
+              asc: mm.actualBoundingBoxAscent || parseFloat(cs.fontSize) * 0.75,
+              desc: mm.actualBoundingBoxDescent || 0,
+            };
+            charMetrics.set(ch, cm);
+          }
+          rg.setStart(n, offset);
+          rg.setEnd(n, offset + width);
+          for (const r of rg.getClientRects()) {
+            if (r.width <= 0.5 || r.height <= 0.5) continue;
+            const baseline = r.top + fontAsc;
+            out.push({ t: baseline - cm.asc, b: baseline + cm.desc, l: r.left, r: r.right,
+                       text: n.textContent.trim().slice(0, 28) });
+          }
+        }
+        offset += width;
       }
     }
     return out;
   };
   const leavesOf = () => [...document.querySelectorAll('body *')].filter((e) => {
     if (e.closest('script,style,noscript,svg')) return false;
+    // aria-hidden decoration (ghost numerals layered behind headings) and
+    // visually-hidden text twins (.vh heat dates list) are non-visual ink:
+    // excluded from INV1/INV4 leaf comparison per contract.yaml.
+    if (e.closest('[aria-hidden="true"], .vh')) return false;
     if (!visible(e)) return false;
     const r = e.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) return false;
@@ -213,11 +237,23 @@ function checkStatic({ width, mode, exemptions, tol }) {
     }
     if (issues.length) push('INV2', [pathOf(e)], issues.join(', '), 'visible box inside document (tol 1px)');
     const cs = getComputedStyle(e);
-    if (cs.overflowX === 'visible' && e.scrollWidth > e.clientWidth + BOX)
+    // Visually-hidden clipped twins (.vh) report scrollWidth from their
+    // clipped nowrap text; their overflow is cut by the .vh container, so
+    // they cannot widen the document. Excluded with the INV1 leaf set.
+    if (e.closest('.vh')) continue;
+    // Designed bleeds contained by an overflow-hidden/clip ancestor
+    // (section-contained figure bleed, hero media) are judged by their
+    // clipped visible box above, not by raw scroll overflow.
+    let clipped = false;
+    for (let p = e.parentElement; p; p = p.parentElement) {
+      const pcs = getComputedStyle(p);
+      if (['hidden', 'clip'].includes(pcs.overflowX) || ['hidden', 'clip'].includes(pcs.overflowY)) { clipped = true; break; }
+    }
+    if (!clipped && cs.overflowX === 'visible' && e.scrollWidth > e.clientWidth + BOX)
       push('INV2', [pathOf(e)], `scrollWidth ${e.scrollWidth} > clientWidth ${e.clientWidth}`,
         'scrollWidth <= clientWidth + 1');
   }
-  for (const f of document.querySelectorAll('.chapter .field')) {
+  for (const f of document.querySelectorAll('.chapter-inner')) {
     const cs = getComputedStyle(f);
     const box = visibleBoxOf(f);
     const cb = {
@@ -235,7 +271,7 @@ function checkStatic({ width, mode, exemptions, tol }) {
     if (issues.length) push('INV2', [pathOf(f)], `field content ${issues.join(', ')}`, 'inside parent (tol 1px)');
   }
 
-  const leftEls = ['.lab-nav .mark', '#horizon h1', '.ch-coordinate', '.ch-name']
+  const leftEls = ['.ghost-numeral', '.chapter-name', '.debris-coordinate']
     .flatMap((s) => [...document.querySelectorAll(s)]);
   const lefts = leftEls.map((e) => ({ e, x: e.getBoundingClientRect().left }));
   if (lefts.length > 1) {
@@ -248,12 +284,12 @@ function checkStatic({ width, mode, exemptions, tol }) {
         `${f1(spread)}px left spread (${f1(lo.x)}..${f1(hi.x)})`, '<= 1.5px');
     }
   }
-  const field = document.querySelector('.chapter .field');
+  const field = document.querySelector('.chapter-inner');
   if (field) {
     const fcs = getComputedStyle(field);
     const fr = field.getBoundingClientRect();
     const contentRight = fr.right - (parseFloat(fcs.paddingRight) || 0) - (parseFloat(fcs.borderRightWidth) || 0);
-    for (const s of ['.band', '.ledger', '.spec', '.colophon-links', '.nav-ticker', '.hud-role p']) {
+    for (const s of ['.streaks', '.featured-list', '.index-list', '.stream', '.heat-block', '.counters-strip', '.footer-strip']) {
       for (const e of document.querySelectorAll(s)) {
         const r = e.getBoundingClientRect();
         if (r.width < 1 || !visible(e)) continue;
@@ -296,8 +332,8 @@ function checkAnchor({ href, group, index, width, mode }) {
   const V = [];
   const obstacles = [];
   for (const [sel, el] of [
-    ['.lab-nav', document.querySelector('.lab-nav')],
-    ['nav.spine', document.querySelector('nav.spine')],
+    ['.site-rail', document.querySelector('.site-rail')],
+    ['.phone-dock', document.querySelector('.phone-dock')],
   ]) {
     if (!el) continue;
     const b = el.getBoundingClientRect();
@@ -306,7 +342,7 @@ function checkAnchor({ href, group, index, width, mode }) {
   const sec = href && href.startsWith('#') ? document.querySelector(href) : null;
   if (!sec) return [{ invariant: 'INV5', elements: [`${group}[${index}] ${href}`, 'missing target'],
                      width, mode, anchor: href, measured: 'target missing', expected: 'target exists' }];
-  const heading = sec.querySelector('.ch-name') || sec.querySelector('h1,h2,h3') || sec;
+  const heading = sec.querySelector('.chapter-name') || sec.querySelector('h1,h2,h3') || sec;
   for (const r of inkOf(heading)) {
     for (const o of obstacles) {
       const ox = Math.min(r.r, o.r) - Math.max(r.l, o.l);
@@ -320,9 +356,9 @@ function checkAnchor({ href, group, index, width, mode }) {
   return V;
 }
 
-const CSS_INJECTS = { edge: '.band{transform:translateX(20px)!important}' };
+const CSS_INJECTS = { edge: '.streaks{transform:translateX(20px)!important}' };
 function injectOverlap() {
-  const p = [...document.querySelectorAll('.hud-role p')].find((e) => !e.className);
+  const p = document.querySelector('.debris-stack p');
   if (p) p.style.setProperty('transform', 'translateY(20px)', 'important');
 }
 function injectOcclude() {
@@ -346,7 +382,13 @@ try {
     const page = await ctx.newPage();
     await page.goto(url, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForSelector('.lab-nav', { timeout: 10000 });
+    await page.waitForSelector('.chapter-name', { timeout: 10000 });
+    // Measure settled layout, not the 480ms infall animation frame:
+    // armed chapters carry a scale/translate transform until they settle
+    // on scroll, which would skew every box measurement below the fold.
+    // Neutralising the animation transform (layout untouched) puts all
+    // chapters in their settled state — the state a reader sees.
+    await page.addStyleTag({ content: '.chapter.is-armed,.cold-read.is-armed{transform:none!important}' });
     await page.waitForTimeout(350);
     if (inject === 'edge' || inject === 'all') await page.addStyleTag({ content: CSS_INJECTS.edge });
     if (inject === 'overlap' || inject === 'all') await page.evaluate(injectOverlap);

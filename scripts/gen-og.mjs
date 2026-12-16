@@ -38,22 +38,29 @@ const signal = token("signal");
 
 const SKY = "/horizon-poster-desktop.webp";
 
+// Event Horizon card (W4): the ground token is the design, not a
+// fallback behind the poster. The recorded poster sits right-of-centre
+// over pure black; all type sits on the solid ground at left, with one
+// photon rule under the eyebrow. Faces are the shipped variable files
+// (Archivo wdth axis for the expanded display instance, JetBrains Mono
+// variable covering 400/600) — paths match src/styles/fonts.css.
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:"Libre Bodoni";font-style:normal;font-weight:400 700;src:url("http://og.local/fonts/libre-bodoni-latin-var.woff2") format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;src:url("http://og.local/fonts/ibm-plex-mono-400-latin.woff2") format("woff2")}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;src:url("http://og.local/fonts/archivo-latin-var.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;src:url("http://og.local/fonts/jetbrains-mono-latin-var.woff2") format("woff2")}
 *{margin:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;background:${ground};color:${ink}}
-.card{position:relative;width:1200px;height:630px;overflow:hidden}
-/* The singularity sits low-centre in the void; the top stays open for type. */
-.sky{position:absolute;inset:0;background:url("${SKY}") no-repeat;background-size:auto 128%;background-position:25% 55%}
+.card{position:relative;width:1200px;height:630px;overflow:hidden;background:${ground}}
+.sky{position:absolute;inset:0;background:url("${SKY}") no-repeat;background-size:auto 118%;background-position:84% 52%}
 .type{position:absolute;inset:0;padding:56px 64px;display:flex;flex-direction:column}
-.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:17px;letter-spacing:.06em;color:${signal}}
-h1{font-family:"Libre Bodoni",serif;font-size:76px;font-weight:500;line-height:.92;letter-spacing:-.01em;margin-top:22px;color:${ink};white-space:nowrap}
-.foot{font-family:"IBM Plex Mono",monospace;font-size:15px;line-height:1.45;color:${inkMuted};margin-top:auto}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:${signal}}
+.rule{width:72px;height:2px;background:${signal};margin-top:20px}
+h1{font-family:"Archivo",sans-serif;font-stretch:125%;font-size:60px;font-weight:850;line-height:.95;letter-spacing:-.01em;text-transform:uppercase;margin-top:26px;color:${ink};white-space:nowrap}
+.foot{font-family:"JetBrains Mono",monospace;font-size:15px;line-height:1.45;color:${inkMuted};margin-top:auto;max-width:640px}
 </style></head><body><div class="card">
 <div class="sky"></div>
 <div class="type">
 <div class="eyebrow">${escape(lawName)} / 2026</div>
+<div class="rule"></div>
 <h1>${escape(name)}</h1>
 <div class="foot">${escape(provenance)}<br>nathwn12.github.io</div>
 </div>

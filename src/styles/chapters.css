@@ -1,0 +1,1168 @@
+/* Chapters #work/#oss/#method/#contact + footer debris strip
+   (W2 §6). Radius 0 everywhere except the contact disc successor,
+   the rail dots and 2px heatmap cells. No shadows except focus.
+   No CSS gradients. Page surface is #000 except the hero plate. */
+
+.chapter {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--orbit-2);
+  padding-inline: var(--gutter);
+  scroll-margin-block-start: var(--space-64);
+}
+
+.chapter-work {
+  padding-block: var(--orbit-1);
+}
+
+.chapter-method {
+  padding-block: var(--orbit-3);
+}
+
+.chapter-contact {
+  padding-block: var(--orbit-4);
+}
+
+/* Infall settle (W2 §5): armed by JS only, so no-JS and reduced
+   motion show content in place. Opacity is never touched here.
+   No scale: a full-bleed chapter scaled 1.03 extends ~1.5% of its
+   width past the viewport on both sides (horizontal overflow at
+   every width); the translateY settle carries the motion. */
+.chapter.is-armed {
+  transform: translateY(24px);
+  transition: transform var(--motion-infall);
+}
+
+.chapter.is-armed.is-settled {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter.is-armed {
+    transform: none;
+  }
+}
+
+.chapter-inner {
+  position: relative;
+  max-width: 1680px;
+  margin-inline: auto;
+  /* Component context for the container queries at the foot of this
+     file: rows adapt to the chapter field itself, not the viewport. */
+  container-type: inline-size;
+}
+
+.ghost-numeral {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--space-32));
+  inset-inline-start: 0;
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: var(--text-ghost);
+  line-height: 0.8;
+  font-weight: 900;
+  color: var(--color-rule);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Ghost numerals go outline-only where the stroke is available
+   (redesign): decoration stays aria-hidden and behind the heading. */
+@supports (-webkit-text-stroke: 1px transparent) {
+  .ghost-numeral {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-rule-strong);
+  }
+}
+
+.chapter-head {
+  position: relative;
+  margin-block-end: var(--space-48);
+}
+
+.chapter-name {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: var(--text-chapter);
+  line-height: var(--leading-chapter);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.debris-coordinate {
+  margin-block-start: var(--space-12);
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.debris-sub {
+  margin-block-start: var(--space-4);
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* #work: consequence + lede, band figures, spiral stream. */
+.consequence {
+  font-family: var(--font-text);
+  font-size: var(--text-lede);
+  line-height: var(--leading-lede);
+  max-width: 62%;
+  color: var(--color-ink);
+}
+
+.consequence-lede {
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  max-width: 62%;
+  margin-block-start: var(--space-16);
+  color: var(--color-ink-muted);
+}
+
+.work-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-48);
+  margin-block-start: var(--space-48);
+}
+
+.work-figure {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: var(--text-figure);
+  line-height: var(--leading-figure);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.work-caption {
+  display: block;
+  margin-block-start: var(--space-8);
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.work-caption-long {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .work-caption {
+    display: none;
+  }
+
+  .work-caption-long {
+    display: block;
+    margin-block-start: var(--space-8);
+    font-family: var(--font-data);
+    font-size: var(--text-data);
+    line-height: var(--leading-data);
+    letter-spacing: var(--tracking-data);
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+}
+
+/* ZeroSeal successor disc (W2 §7): figure + label + stamp as real
+   visible text inside a 50%-radius disc. No role=img. */
+.disc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  width: 13rem;
+  height: 13rem;
+  padding: var(--space-24);
+  border-radius: 50%;
+  border: 1px solid var(--color-signal);
+  text-align: center;
+}
+
+/* Orbit ring (redesign): dashed companion circle, aria-hidden, turned
+   by WAAPI in ZeroSeal and parked under reduced motion. */
+.disc-orbit {
+  position: absolute;
+  inset: calc(-1 * var(--space-16));
+  border: 1px dashed color-mix(in srgb, var(--color-signal) 45%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.disc .disc-figure {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 0.9;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-signal);
+}
+
+.disc .disc-label {
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.disc .disc-stamp {
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* Row settles (redesign): stream + featured rows ride the same
+   one-time infall as their chapters (LedgerPage observer arms them),
+   transform only, never opacity, never a loop. */
+.stream-row.is-armed,
+.featured-row.is-armed {
+  transform: translateY(16px);
+  transition: transform var(--motion-infall);
+}
+
+.stream-row.is-armed.is-settled,
+.featured-row.is-armed.is-settled {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stream-row.is-armed,
+  .featured-row.is-armed {
+    transform: none;
+  }
+}
+
+.stream-row h3 {
+  transition: color var(--motion-hover);
+}
+
+.stream-row:hover h3 {
+  color: var(--color-photon-bright);
+}
+
+.stream-row:hover .stream-date {
+  color: var(--color-signal);
+}
+
+.featured-row .featured-name {
+  display: inline-block;
+  transition:
+    transform var(--motion-hover),
+    color var(--motion-hover);
+}
+
+a.featured-row:hover .featured-name {
+  transform: translateX(var(--space-8));
+  color: var(--color-photon-bright);
+}
+
+.streak .streak-name {
+  transition: color var(--motion-hover);
+}
+
+.streak:hover .streak-name {
+  color: var(--color-photon-bright);
+}
+
+.index-row:hover .index-main {
+  color: var(--color-photon-bright);
+}
+
+/* Experience stream: spiral indent 0/24/48px on desktop, 0 on phone.
+   Same DOM order and atoms as the old spine rows — placement only. */
+.stream {
+  display: grid;
+  gap: var(--space-48);
+  margin-block-start: var(--space-64);
+}
+
+.stream-row .stream-date {
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.stream-row .stream-stamp {
+  margin-inline-start: var(--space-16);
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  color: var(--color-signal);
+  font-variant-numeric: tabular-nums;
+}
+
+.stream-row h3 {
+  margin-block-start: var(--space-8);
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.stream-row .stream-outcome {
+  margin-block-start: var(--space-8);
+  font-family: var(--font-text);
+  font-size: var(--text-outcome);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.stream-row .stream-texture {
+  margin-block-start: var(--space-4);
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+}
+
+@media (min-width: 1100px) {
+  .stream-row:nth-child(2) {
+    margin-inline-start: 24px;
+  }
+
+  .stream-row:nth-child(3) {
+    margin-inline-start: 48px;
+  }
+
+  .stream-row:nth-child(n + 4) {
+    margin-inline-start: 48px;
+  }
+}
+
+.facts-line {
+  margin-block-start: var(--space-32);
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* #oss blocks. */
+.ticker-strip {
+  margin-block-end: var(--space-32);
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-signal);
+}
+
+.oss-intro {
+  font-family: var(--font-text);
+  font-size: var(--text-lede);
+  line-height: var(--leading-lede);
+  max-width: 56ch;
+  color: var(--color-ink);
+}
+
+.lifetime-block {
+  margin-block-start: var(--space-48);
+  text-align: end;
+}
+
+.lifetime-figure {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: var(--text-figure);
+  /* Local 1.0 (token stays 0.9): the comma descender in "66,371"
+     sat 1.1px into the flabel below at 768px. */
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+/* Real clearance under the figure (comma descender vs flabel tops). */
+.lifetime-block > .flabel {
+  margin-block-start: var(--space-8);
+}
+
+.flabel {
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.counts-for {
+  margin-block-start: var(--space-16);
+}
+
+.counts-line {
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+}
+
+.coverage-footnote {
+  margin-block-start: var(--space-16);
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 699px) {
+  .lifetime-block {
+    text-align: start;
+  }
+}
+
+/* Micros counters strip above the heatmap (sole-carrier counts). */
+.counters-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24) var(--space-48);
+  margin-block-start: var(--space-64);
+}
+
+/* Counter ticks (redesign): each figure hangs from a hairline rule
+   instead of floating in the strip. */
+.counter {
+  border-block-start: 1px solid var(--color-rule-strong);
+  padding-block-start: var(--space-12);
+}
+
+.counter .count-up {
+  display: block;
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.counter .counter-label {
+  display: block;
+  margin-block-start: var(--space-4);
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* Package streaks: full-width rows; Sparkline geometry reused as a
+   horizontal band with its .pval text twin. */
+.streaks {
+  margin-block-start: var(--space-64);
+  border-block-start: 1px solid var(--color-rule-strong);
+}
+
+.streak {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: var(--space-16);
+  padding-block: var(--space-16);
+  border-block-end: 1px solid var(--color-rule-strong);
+}
+
+.streak .streak-name {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 800;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.streak .spark {
+  width: 100%;
+  height: 24px;
+}
+
+.streak .pval {
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-measure);
+  white-space: nowrap;
+}
+
+.streak .streak-window {
+  grid-column: 1 / -1;
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 699px) {
+  .streak {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .streak .spark {
+    grid-column: 1 / -1;
+  }
+}
+
+.spark polyline {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: 1.5;
+}
+
+.spark.measure polyline {
+  stroke: var(--color-measure);
+}
+
+/* Featured rows: full-width streaks. The accessible name is the
+   visible composite name + claim + detail (no aria-label override). */
+.featured-list {
+  margin-block-start: var(--space-48);
+  border-block-start: 1px solid var(--color-rule-strong);
+}
+
+.featured-row {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-24);
+  border-block-end: 1px solid var(--color-rule-strong);
+  text-decoration: none;
+  color: var(--color-ink);
+  transition: color var(--motion-hover);
+}
+
+a.featured-row:hover {
+  color: var(--color-photon-bright);
+}
+
+.featured-row .featured-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-8) var(--space-16);
+}
+
+.featured-row .featured-name {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.featured-row .featured-claim {
+  font-family: var(--font-text);
+  font-size: var(--text-outcome);
+  color: var(--color-ink-muted);
+}
+
+.featured-row .featured-detail {
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+}
+
+.featured-row .featured-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* Index rows: compact two-column debris list. */
+.index-list {
+  margin-block-start: var(--space-48);
+  columns: 2;
+  column-gap: var(--space-48);
+}
+
+.index-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-block: var(--space-12);
+  break-inside: avoid;
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  color: var(--color-ink-muted);
+}
+
+.index-row .index-main a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink);
+}
+
+.index-row .index-meta {
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 699px) {
+  .index-list {
+    columns: 1;
+  }
+}
+
+/* Heatmap cells (ramp in tokens.css) + visible text twin. */
+.heat-block {
+  margin-block-start: var(--space-64);
+}
+
+.heatmap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.heat-cell {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background-color: var(--heat-0);
+  transition: transform var(--motion-hover);
+}
+
+.heat-cell:hover {
+  transform: scale(1.4);
+}
+
+.heat-cell[data-level="1"] {
+  background-color: var(--heat-1);
+}
+
+.heat-cell[data-level="2"] {
+  background-color: var(--heat-2);
+}
+
+.heat-cell[data-level="3"] {
+  background-color: var(--heat-3);
+}
+
+.heat-cell[data-level="4"] {
+  background-color: var(--heat-4);
+}
+
+.heat-cell[data-level="5"] {
+  background-color: var(--heat-5);
+}
+
+.heat-note {
+  margin-block-start: var(--space-12);
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  color: var(--color-ink-muted);
+}
+
+.oss-stamp {
+  margin-block-start: var(--space-32);
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* #method: narrow prose, spec list, dl readouts, credentials. */
+.method-prose {
+  max-width: 56ch;
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-ink);
+}
+
+.method-prose p + p {
+  margin-block-start: var(--space-16);
+}
+
+.spec-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-12) var(--space-32);
+  margin-block-start: var(--space-48);
+  max-width: 68ch;
+}
+
+.spec-list .spec-key {
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-signal);
+}
+
+.spec-list .spec-value {
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+}
+
+/* Spec rows ruled between entries (redesign): hairline separators on
+   the shared grid tracks, keys keep the photon ink. */
+.spec-list .spec-key,
+.spec-list .spec-value {
+  border-block-end: 1px solid var(--color-rule);
+  padding-block-end: var(--space-12);
+}
+
+.readouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24) var(--space-64);
+  margin-block-start: var(--space-48);
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* Readout ticks (redesign): tenure/period/base hang from hairlines,
+   matching the Open Source counter ticks above. */
+.readouts > div {
+  border-block-start: 1px solid var(--color-rule-strong);
+  padding-block-start: var(--space-12);
+}
+
+.readouts b {
+  display: block;
+  margin-block-start: var(--space-4);
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-ink);
+}
+
+.credentials-list {
+  margin-block-start: var(--space-48);
+}
+
+.credentials-list h3 {
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.credentials-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-4) var(--space-16);
+  padding-block: var(--space-8);
+}
+
+.credentials-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+}
+
+.credentials-list a {
+  transition: color var(--motion-hover);
+}
+
+.credentials-list a:hover {
+  color: var(--color-photon-bright);
+}
+
+.credentials-list .credential-meta {
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* #contact: the email address itself is the giant link (W2 §6).
+   No button chrome; padding-block >=12px so the hit area exceeds
+   the glyphs. Never truncated below 320px. */
+.contact-line {
+  font-family: var(--font-text);
+  font-size: var(--text-lede);
+  line-height: var(--leading-lede);
+  max-width: 56ch;
+  color: var(--color-ink);
+}
+
+.email-link {
+  position: relative;
+  display: block;
+  margin-block-start: var(--space-32);
+  padding-block: var(--space-12);
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: clamp(1.75rem, 6vw, 5.5rem);
+  line-height: 1;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color var(--motion-hover);
+}
+
+.email-link:hover {
+  color: var(--color-photon-bright);
+}
+
+/* Email sweep (redesign): a solid photon bar draws under the address
+   on hover/focus; no gradient text, no button chrome. */
+.email-link::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  inline-size: 100%;
+  block-size: 3px;
+  background-color: var(--color-signal);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--motion-infall);
+}
+
+.email-link:hover::after,
+.email-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.contact-next-step {
+  margin-block-start: var(--space-16);
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+}
+
+/* Footer debris strip (DOM: footer landmark closing #contact). */
+.site-footer {
+  border-block-start: 1px solid var(--color-rule-strong);
+  padding-block: var(--space-32) var(--space-48);
+  padding-inline: var(--gutter);
+}
+
+.footer-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-24);
+  max-width: 1680px;
+  margin-inline: auto;
+}
+
+.footer-strip .footer-mark {
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.footer-strip a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-ink-muted);
+  transition: color var(--motion-hover);
+}
+
+.footer-strip a:hover {
+  color: var(--color-photon-bright);
+}
+
+/* Footer links lift a step on hover (redesign), colour + transform
+   on the hover token; focus ring stays the global dual ring. */
+.footer-strip a {
+  transition:
+    color var(--motion-hover),
+    transform var(--motion-hover);
+}
+
+.footer-strip a:hover {
+  transform: translateY(-2px);
+}
+
+/* Phone: work headline/lede full width, spiral indent 0. */
+@media (max-width: 699px) {
+  .consequence,
+  .consequence-lede {
+    max-width: none;
+  }
+
+  .chapter {
+    padding-inline: var(--space-16);
+  }
+
+  /* Phone email on one clean line: natural width + tight tracking
+     at a fluid size sized to the address (17.14em at 800/100%/-0.02em),
+     instead of the expanded display clamp wrapping it over 3 lines.
+     The base overflow-wrap:anywhere remains only as a safety net. */
+  .email-link {
+    font-size: clamp(1rem, 4.6vw, 1.3125rem);
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+  }
+
+  .site-footer {
+    padding-inline: var(--space-16);
+    padding-block-end: calc(var(--space-64) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Ultra (>=1600px): figures/media bleed is contained by the
+   section overflow:hidden; prose stays offset behind the hole. */
+@media (min-width: 1600px) {
+  .lifetime-figure {
+    margin-inline-end: calc(-1 * var(--space-64));
+  }
+}
+
+/* Container-driven rows (redesign): streaks and the spec list adapt
+   to the chapter field width itself. The viewport media queries
+   above still carry the phone layout; these rules engage wherever
+   the field narrows (small tablet included) without a breakpoint
+   tied to the window. */
+@container (max-width: 700px) {
+  .streak {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .spec-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (min-width: 1100px) {
+  .featured-row .featured-detail {
+    max-width: 62ch;
+  }
+
+  .consequence {
+    letter-spacing: -0.01em;
+  }
+}
+
+/* === CHURN PASS 1 (UI/UX Pro Max: brutalist/editorial, variance 10) ===
+   Late-cascade mutations; the pinned first blocks above stay intact
+   for the contract tests. Condensed mega chapter titles (alternating
+   alignment), lifetime figure flipped label-first and start-aligned,
+   featured streaks become a ruled 3-column grid, stream rows
+   alternate alignment, Approach prose gains a drop cap, and the
+   email address renders outline-only until hovered. */
+.chapter-name {
+  font-stretch: 62%;
+  font-size: clamp(3.25rem, 8vw, 7.5rem);
+  letter-spacing: -0.03em;
+}
+
+.ghost-numeral {
+  font-stretch: 62%;
+}
+
+.chapter-oss .chapter-name,
+.chapter-contact .chapter-name {
+  text-align: end;
+}
+
+.lifetime-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+}
+
+.lifetime-block > .flabel {
+  order: -1;
+  margin-block-start: 0;
+  margin-block-end: var(--space-8);
+}
+
+.featured-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-32);
+}
+
+.featured-row {
+  border-block-start: 2px solid var(--color-signal);
+  border-block-end: 0;
+}
+
+@media (min-width: 700px) {
+  .stream-row:nth-child(odd) {
+    text-align: end;
+  }
+}
+
+.method-prose {
+  max-width: 44ch;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+}
+
+.method-prose p:first-child::first-letter {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: 3.2em;
+  line-height: 0.8;
+  float: left;
+  padding-inline-end: var(--space-12);
+  color: var(--color-signal);
+}
+
+@media (min-width: 700px) {
+  @supports (-webkit-text-stroke: 1px transparent) {
+    .email-link {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--color-ink);
+    }
+  }
+}
+
+.email-link {
+  text-align: center;
+}
+
+@container (max-width: 1100px) {
+  .featured-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* === CHURN PASS 2 (UI/UX Pro Max: oversized outline type, data
+   instruments at full height) === Chapter titles render outline-only;
+   the Work disc becomes an absolute watermark at desktop widths;
+   streak sparklines grow into tall instruments with display-figure
+   values; the spec list flows inline; the footer mark goes giant;
+   the email outline turns photon. Pinned first blocks stay intact. */
+@supports (-webkit-text-stroke: 1px transparent) {
+  .chapter-name {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-ink);
+  }
+
+  .email-link {
+    -webkit-text-stroke-color: var(--color-signal);
+  }
+}
+
+@media (min-width: 1100px) {
+  .work-band {
+    position: relative;
+  }
+
+  .work-band > div {
+    position: relative;
+    z-index: 1;
+  }
+
+  .work-band .disc {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+  }
+}
+
+.streak .spark {
+  block-size: 56px;
+}
+
+.spark polyline {
+  stroke-width: 2.5;
+}
+
+.streak .pval {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  color: var(--color-ink);
+}
+
+@media (max-width: 699px) {
+  .streak .spark {
+    block-size: 40px;
+  }
+}
+
+.spec-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12) var(--space-32);
+  max-width: none;
+}
+
+.spec-list .spec-key,
+.spec-list .spec-value {
+  border-block-end: 0;
+  padding-block-end: 0;
+}
+
+.footer-strip {
+  justify-content: center;
+  text-align: center;
+}
+
+.footer-strip .footer-mark {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: clamp(2rem, 5vw, 4rem);
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+

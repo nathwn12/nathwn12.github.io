@@ -2,27 +2,27 @@
 project: nathwn12.github.io
 repo: nathwn12.github.io
 url: https://github.com/nathwn12/nathwn12.github.io
-one_line: Explore the portfolio and resume in a terminal-themed single page — TypeScript.
+one_line: AI Forward Engineer portfolio: agentic systems, MCP servers, resume and measured work — one page.
 stack: [TypeScript]
 topics: [TypeScript]
 language: TypeScript
-status: draft
-since: 2026-04
+status: active
+since: 2026-04-05
 capabilities: []
 limits: []
-updated: 2026-11-22
-draft: true
-measured: 2026-12-15
-stale: true
+updated: 2026-12-15
+draft: false
+measured: 2026-12-16
+stale: false
 vanished: false
 ---
 
 # nathwn12.github.io
 
-Explore the portfolio and resume in a terminal-themed single page — TypeScript.
+AI Forward Engineer portfolio: agentic systems, MCP servers, resume and measured work — one page.
 
 GitHub description: AI Forward Engineer portfolio: agentic systems, MCP servers, resume and measured work — one page.
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-15 · summaries 2026-12-15 · stats 2026-12-11. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-16 · summaries 2026-12-16 · stats 2026-12-15. Schema nathwn12/ai-card/1.

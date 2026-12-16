@@ -15,20 +15,20 @@
   ],
   "capabilities": [],
   "limits": [],
-  "status": "draft",
-  "since": "2026-10",
-  "updated": "2026-11-22",
-  "draft": true,
-  "stale": true,
+  "status": "active",
+  "since": "2026-10-02",
+  "updated": "2026-12-16",
+  "draft": false,
+  "stale": false,
   "vanished": false,
   "npm": null,
   "dates": {
     "createdAt": "2026-10-02",
-    "pushedAt": "2026-12-14"
+    "pushedAt": "2026-12-16"
   },
   "measuredAt": {
-    "repos": "2026-12-15",
-    "summaries": "2026-12-15",
-    "stats": "2026-12-11"
+    "repos": "2026-12-16",
+    "summaries": "2026-12-16",
+    "stats": "2026-12-15"
   }
 }

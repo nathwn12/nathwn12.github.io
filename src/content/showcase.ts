@@ -122,7 +122,14 @@ const byPackage = new Map(
   downloads.packages.map((item) => [item.name, ledgerPackageValue(item.name) ?? item.downloads]),
 );
 
-const rows: ShowcaseRow[] = projects.map((project, index) => {
+/* Live pruning + ranking: only projects the probe still publishes
+   (public, unarchived) render at all — archived, private, deleted,
+   or renamed repos drop off the site automatically at refresh.
+   Rows then rank by lifetime downloads (nulls last), newest push
+   as tie-break, so featured is always the most-downloaded three. */
+const rows: ShowcaseRow[] = projects
+  .filter((project) => byRepo.has(project.dir))
+  .map((project, index) => {
   const repo = byRepo.get(project.dir);
   const summary = bySummary.get(project.dir);
   const names = PACKAGE_NAMES[project.dir] ?? [];
@@ -157,7 +164,17 @@ const rows: ShowcaseRow[] = projects.map((project, index) => {
   };
 });
 
-const allRows: ShowcaseRow[] = rows;
+const allRows: ShowcaseRow[] = [...rows]
+  .sort(
+    (a, b) =>
+      (b.lifetime ?? -1) - (a.lifetime ?? -1) ||
+      String(b.pushedAt ?? "").localeCompare(String(a.pushedAt ?? "")) ||
+      a.name.localeCompare(b.name),
+  )
+  .map((row, index) => ({
+    ...row,
+    num: String(index + 1).padStart(2, "0"),
+  }));
 
 export const workShelfIntro =
   "The public repositories are the argument. Three are worth opening first; " +

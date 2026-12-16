@@ -2,27 +2,27 @@
 project: hand
 repo: hand
 url: https://github.com/nathwn12/hand
-one_line: Browser automation and Windows computer use in one MCP server: headless Chrome over CDP, native UI via UIA. Click, type, screenshot, test extensions - one Rust binary, no pointer steal.
+one_line: Give an AI agent one MCP server for headless Chrome and the Windows desktop: 11 tools, one Rust binary, background-first delivery, no pointer steal.
 stack: [Rust]
 topics: [Rust, MCP stdio, CDP, Win32, UIA]
 language: Rust
-status: draft
-since: 2026-11
+status: active
+since: 2026-11-17
 capabilities: []
 limits: []
-updated: 2026-11-22
-draft: true
-measured: 2026-12-15
-stale: true
+updated: 2026-12-15
+draft: false
+measured: 2026-12-16
+stale: false
 vanished: false
 ---
 
 # hand
 
-Browser automation and Windows computer use in one MCP server: headless Chrome over CDP, native UI via UIA. Click, type, screenshot, test extensions - one Rust binary, no pointer steal.
+Give an AI agent one MCP server for headless Chrome and the Windows desktop: 11 tools, one Rust binary, background-first delivery, no pointer steal.
 
 GitHub description: Give an AI agent one MCP server for headless Chrome and the Windows desktop: 11 tools, one Rust binary, background-first delivery, no pointer steal.
 
-npm: hand-mcp — 30-day 5438, all-time 5438 (snapshot 2026-12-11).
+npm: hand-mcp — 30-day 6798, all-time 6798 (snapshot 2026-12-15).
 
-Measured: repos 2026-12-15 · summaries 2026-12-15 · stats 2026-12-11. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-16 · summaries 2026-12-16 · stats 2026-12-15. Schema nathwn12/ai-card/1.

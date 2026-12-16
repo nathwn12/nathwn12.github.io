@@ -1,6 +1,9 @@
 /**
- * Mark, never prune. A 404 or a repo leaving the account keeps its last row;
- * a return clears the mark; only an explicit --prune --yes deletes named rows.
+ * Central summaries, automatic removal. Rows are generated from the
+ * probe at refresh time: a repo that leaves the public account (or is
+ * archived, which the probe excludes) simply has no row — no fetch,
+ * no tombstone, no kept stale copy. The legacy --prune path remains
+ * as a no-op guard for any hand-edited snapshot carrying old marks.
  */
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -16,105 +19,74 @@ afterEach(() => {
   for (const dir of tempDirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
-const FRONT = `---
-project: hand
-one_line: A repo says what it does in its own words.
-stack: [Rust]
-status: draft
-since: 2026-11
-capabilities: []
-limits: []
-updated: 2026-11-22
-draft: true
----
-
-body
-`;
-
-const priorRow = (over = {}) => ({
-  repo: "hand",
-  one_line: "The last known line about this repo.",
-  stack: ["Rust"],
-  updated: "2026-11-01",
-  pushedAt: "2026-11-01",
-  draft: true,
-  stale: false,
-  vanished: false,
-  lastSeen: null,
+const fixture = (name, over = {}) => ({
+  name,
+  description: `${name} description.`,
+  primaryLanguage: "Rust",
+  createdAt: "2026-01-15",
+  pushedAt: "2026-11-20",
+  visibility: "PUBLIC",
+  isArchived: false,
+  isFork: false,
   ...over,
 });
-const previous = (row = priorRow()) => ({ measuredAt: "2026-11-22", summaries: [row] });
-const account = [{ name: "hand", pushedAt: "2026-11-01" }];
-const options = (fetchText) => ({
-  today: "2026-11-22",
-  repos: account,
-  previous: previous(),
-  fetchText,
-});
 
-describe("vanished repos are marked, never deleted", () => {
-  test("RED PROOF: a seeded 404 keeps the row and marks it with the first missed date", async () => {
-    const { record, notes } = await measure(
-      options(async () => ({ status: 404, text: "" })),
-    );
-    expect(record.summaries).toHaveLength(1);
-    const row = record.summaries[0];
-    expect(row.vanished).toBe(true);
-    expect(row.lastSeen).toBe("2026-11-22");
-    expect(row.one_line).toBe("The last known line about this repo.");
-    expect(notes.some((note) => note.startsWith("vanished hand:"))).toBe(true);
-  });
-
-  test("an already-marked row keeps its original first-missed date", async () => {
-    const { record } = await measure(
-      options(async () => ({ status: 404, text: "" })),
-    );
-    const again = await measure({
-      ...options(async () => ({ status: 404, text: "" })),
-      today: "2026-12-01",
-      previous: previous(record.summaries[0]),
-    });
-    expect(again.record.summaries[0].lastSeen).toBe("2026-11-22");
-  });
-
-  test("RED PROOF: a seeded return clears the mark and restores the row", async () => {
-    const marked = priorRow({ vanished: true, lastSeen: "2026-11-01" });
-    const { record, notes } = await measure({
-      ...options(async () => ({ status: 200, text: FRONT })),
-      previous: previous(marked),
-    });
-    expect(record.summaries[0].vanished).toBe(false);
-    expect(record.summaries[0].lastSeen).toBeNull();
-    expect(notes.some((note) => note.startsWith("returned hand:"))).toBe(true);
-  });
-
-  test("a repo that leaves the account is marked without a fetch", async () => {
-    let fetched = false;
+describe("central summaries remove gone repos automatically", () => {
+  test("a repo absent from the probe gets no row, even with a previous row", async () => {
     const { record, notes } = await measure({
       today: "2026-11-22",
-      repos: [],
-      previous: previous(),
+      repos: [fixture("gladius")],
+      omitted: [],
+      previous: {
+        measuredAt: "2026-11-01",
+        summaries: [
+          { repo: "hand", one_line: "old line", updated: "2026-11-01", vanished: true },
+        ],
+      },
       fetchText: async () => {
-        fetched = true;
-        return { status: 200, text: FRONT };
+        throw new Error("must not be called");
       },
     });
-    expect(fetched).toBe(false);
-    expect(record.summaries[0].vanished).toBe(true);
-    expect(notes.some((note) => note.includes("no longer in the public account"))).toBe(true);
+    expect(record.summaries.map((row) => row.repo)).toEqual(["gladius"]);
+    expect(notes).not.toContain("vanished hand");
+    expect(record.summaries[0].vanished).toBe(false);
+    expect(record.summaries[0].stale).toBe(false);
+    expect(record.summaries[0].draft).toBe(false);
   });
 
-  test("the row keeps its name and one-liner with a quiet disabled marker", () => {
+  test("declared omissions get no row and nothing is ever marked stale or draft", async () => {
+    const { record } = await measure({
+      today: "2026-11-22",
+      repos: [fixture("hand"), fixture("my-monkey-scripts")],
+      omitted: ["my-monkey-scripts"],
+    });
+    expect(record.summaries.map((row) => row.repo)).toEqual(["hand"]);
+    const row = record.summaries[0];
+    expect(row.updated).toBe(row.pushedAt);
+    expect(row.one_line).toBe("hand description.");
+  });
+
+  test("the showcase renders only probe-published projects, ranked by lifetime", () => {
     const showcase = readFileSync(resolve(root, "src", "content", "showcase.ts"), "utf8");
-    const page = readFileSync(resolve(root, "src", "components", "LedgerPage.tsx"), "utf8");
-    expect(showcase).toContain("unavailable since ${summary.lastSeen}");
-    expect(showcase).toContain("seeded: Boolean(summary)");
-    expect(page).toContain('aria-disabled={row.vanished ? "true" : undefined}');
-    expect(page).toContain('<span className="b-name">{row.name}</span>');
+    expect(showcase).toContain("byRepo.has(project.dir)");
+    expect(showcase).toContain("(b.lifetime ?? -1) - (a.lifetime ?? -1)");
   });
 });
 
 describe("pruning needs an explicit --yes", () => {
+  const priorRow = (over = {}) => ({
+    repo: "hand",
+    one_line: "The last known line about this repo.",
+    stack: ["Rust"],
+    updated: "2026-11-01",
+    pushedAt: "2026-11-01",
+    draft: true,
+    stale: false,
+    vanished: false,
+    lastSeen: null,
+    ...over,
+  });
+
   function pruneFixture() {
     const dir = mkdtempSync(join(tmpdir(), "prune-policy-"));
     tempDirs.push(dir);
@@ -149,7 +121,7 @@ describe("pruning needs an explicit --yes", () => {
     });
   }
 
-  test("RED PROOF: --prune names the rows and makes no change without --yes", () => {
+  test("--prune names the rows and makes no change without --yes", () => {
     const { dir, file } = pruneFixture();
     const before = readFileSync(file, "utf8");
     const result = prune(dir, ["--prune"]);
@@ -160,7 +132,7 @@ describe("pruning needs an explicit --yes", () => {
     expect(readFileSync(file, "utf8")).toBe(before);
   });
 
-  test("RED PROOF: --prune --yes removes only the named rows", () => {
+  test("--prune --yes removes only the named rows", () => {
     const { dir, file } = pruneFixture();
     const result = prune(dir, ["--prune", "--yes"]);
     expect(result.status).toBe(0);

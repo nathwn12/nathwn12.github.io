@@ -15,15 +15,15 @@
     "Spotify"
   ],
   "stack": [
-    "Python"
+    "Rust"
   ],
   "capabilities": [],
   "limits": [],
-  "status": "draft",
-  "since": "2026-11",
-  "updated": "2026-11-22",
-  "draft": true,
-  "stale": true,
+  "status": "active",
+  "since": "2026-11-11",
+  "updated": "2026-12-13",
+  "draft": false,
+  "stale": false,
   "vanished": false,
   "npm": null,
   "dates": {
@@ -31,8 +31,8 @@
     "pushedAt": "2026-12-13"
   },
   "measuredAt": {
-    "repos": "2026-12-15",
-    "summaries": "2026-12-15",
-    "stats": "2026-12-11"
+    "repos": "2026-12-16",
+    "summaries": "2026-12-16",
+    "stats": "2026-12-15"
   }
 }

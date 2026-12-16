@@ -237,6 +237,58 @@ export async function collectDownloads(
   };
 }
 
+export const NPM_OWNER = "nathwn12";
+
+/* Live inventory discovery: every package the npm registry search
+   attributes to the owner, verified against registry metadata
+   (maintainers must include the owner). Search alone is fuzzy, so
+   discovery is never trusted without the metadata check. */
+export async function discoverPackages(fetcher = fetch) {
+  const found = [];
+  for (let from = 0; ; from += 250) {
+    const url = `https://registry.npmjs.org/-/v1/search?text=maintainer:${NPM_OWNER}&size=250&from=${from}`;
+    const body = await readJson(fetcher, url);
+    const objects = Array.isArray(body?.objects) ? body.objects : [];
+    for (const entry of objects) {
+      const name = entry?.package?.name;
+      if (typeof name === "string" && name.length > 0) found.push(name);
+    }
+    const total = body?.total;
+    if (
+      !Number.isSafeInteger(total) ||
+      objects.length === 0 ||
+      from + objects.length >= total
+    ) {
+      break;
+    }
+  }
+  const unique = validatePackageNames([...new Set(found)]);
+  const owned = [];
+  for (const name of unique) {
+    const metadata = await readJson(
+      fetcher,
+      NPM_ENDPOINTS.registry.replace("{package}", encodeURIComponent(name)),
+    );
+    if (
+      metadata?.name === name &&
+      metadata.maintainers?.some((maintainer) => maintainer?.name === NPM_OWNER)
+    ) {
+      owned.push(name);
+    }
+  }
+  if (owned.length === 0) {
+    throw new Error(`npm discovery found no packages maintained by ${NPM_OWNER}`);
+  }
+  return owned;
+}
+
+/* Rank snapshot packages by lifetime downloads, name as tie-break. */
+export function rankByDownloads(packages) {
+  return [...packages].sort(
+    (a, b) => b.downloads - a.downloads || a.name.localeCompare(b.name),
+  );
+}
+
 export async function updateSnapshot({
   outputPath = DEFAULT_OUTPUT,
   names = NPM_PACKAGES,
@@ -252,8 +304,40 @@ export async function updateSnapshot({
   return data;
 }
 
+async function writeJsonAtomic(target, data) {
+  const temp = `${target}.tmp`;
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(temp, `${JSON.stringify(data, null, 2)}\n`, "utf8");
+  await rename(temp, target);
+}
+
+/* Discovery path (standalone refresh): find every owned package live,
+   measure in discovery order, then persist the snapshot ranked by
+   lifetime downloads and rewrite the committed inventory in the same
+   ranked order, so the site always lists exactly what npm returns. */
+export async function updateDiscoveredSnapshot({
+  outputPath = DEFAULT_OUTPUT,
+  now = new Date(),
+  fetcher = fetch,
+} = {}) {
+  const discovered = await discoverPackages(fetcher);
+  const measured = await collectDownloads({ names: discovered, now, fetcher });
+  const ranked = rankByDownloads(measured.packages);
+  const data = { ...measured, packages: ranked };
+  const target = resolve(outputPath);
+  await writeJsonAtomic(target, data);
+  await writeJsonAtomic(
+    resolve(dirname(target), "npm-packages.json"),
+    ranked.map((item) => item.name),
+  );
+  return data;
+}
+
 export async function updateOrKeepSnapshot(options = {}) {
-  const result = await updateSnapshot(options);
+  const result =
+    options.names !== undefined
+      ? await updateSnapshot(options)
+      : await updateDiscoveredSnapshot(options);
   console.log(
     `npm downloads updated: ${result.total.toLocaleString("en-US")} through ${result.snapshotDate}`,
   );

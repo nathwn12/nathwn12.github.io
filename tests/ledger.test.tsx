@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
 /**
- * The ledger's surviving floor: one nav, four chapters in consequence order,
- * committed data, and a document with no committed design law.
+ * The event-horizon floor: one rail navigation (plus the phone dock),
+ * four chapters in consequence order, committed data, and a document
+ * with no committed design law. Anatomy pins target the shipped CSS
+ * (base + horizon + chapters) and the live tokens — never old values
+ * carried in prose.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -10,7 +13,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
 import LedgerPage from "../src/components/LedgerPage";
 import { aiPractice, consequenceHeadline, consequenceLede, contactBlock, displayName, figures, heroRoleLine, name, proofRows, spineStamp, standfirst, statusLine, systemArea, teamSize, teamWord, workBand, workFacts } from "../src/content/ledger";
-import { experience, formerRoleLine, provenance, spineDate, teamLine, tenureSpan } from "../src/content/experience";
+import { employer, experience, formerRoleLine, provenance, spineDate, teamLine, tenureSpan } from "../src/content/experience";
 import { projects } from "../src/content/projects";
 import { signal, specLines } from "../src/content/signal";
 import { featuredRows, indexRows, metaOf, workShelfIntro } from "../src/content/showcase";
@@ -26,19 +29,34 @@ const read = (rel: string) => readFileSync(resolve(root, rel), "utf8");
 const html = renderToStaticMarkup(createElement(LedgerPage));
 const indexHtml = read("index.html");
 const ORDER = ["work", "oss", "method", "contact"];
+// Every shipped stylesheet, in import order — anatomy pins read the
+// live CSS text, so a deleted rule fails here instead of passing stale.
+const css = [
+  read("src/styles/base.css"),
+  read("src/styles/horizon.css"),
+  read("src/styles/chapters.css"),
+].join("\n");
 
-describe("one nav, four chapters in consequence order", () => {
-  test("the nav lists the four stages in consequence order", () => {
+describe("one rail, four chapters in consequence order", () => {
+  test("the rail lists the four stages in consequence order", () => {
     expect(html.match(/<nav\b/g) ?? []).toHaveLength(2);
-    const nav = html.match(/<nav class="links"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    const nav = html.match(/<nav class="rail-links"[\s\S]*?<\/nav>/)?.[0] ?? "";
     const links = [...nav.matchAll(/href="#([a-z]+)"/g)].map((match) => match[1]);
     expect(links).toEqual(ORDER);
+    for (const [id, num, label] of [
+      ["work", "01", "Work"], ["oss", "02", "Open Source"],
+      ["method", "03", "Approach"], ["contact", "04", "Contact"],
+    ]) {
+      expect(nav).toContain(`href="#${id}"`);
+      expect(nav).toContain(`<span aria-hidden="true">${num}</span>`);
+      expect(nav).toContain(`<span class="rail-label">${label}</span>`);
+    }
   });
 
   test("the sections render after the hero in the same order", () => {
     expect(html.match(/<main\b/g) ?? []).toHaveLength(1);
     expect(html.match(/<header\b/g) ?? []).toHaveLength(1);
-    expect(html.indexOf("skip-link")).toBeLessThan(html.indexOf("lab-nav"));
+    expect(html.indexOf("skip-link")).toBeLessThan(html.indexOf("site-rail"));
     const ids = [...html.matchAll(/<section id="([a-z]+)"/g)].map((match) => match[1]);
     expect(ids.slice(0, 5)).toEqual(["horizon", ...ORDER]);
     for (const id of ORDER) {
@@ -53,23 +71,29 @@ describe("one nav, four chapters in consequence order", () => {
     expect(src).toMatch(/if \(atEnd\(\) && lastId\) setActive\(lastId\)/);
   });
 
-  test("the footer is a colophon, not a second nav", () => {
-    expect(html).toContain("colophon");
+  test("the footer debris strip is not a second nav", () => {
+    const footer = html.slice(html.indexOf('<footer class="site-footer">'));
+    expect(footer).toContain('class="footer-strip"');
+    expect(footer).not.toContain("<nav");
+    expect(footer.match(/<a /g) ?? []).toHaveLength(6);
+    expect(footer).toContain('href="/llms.txt"');
+    expect(footer).toContain("NNL / event horizon / 2026");
   });
 
-  test("the banner ticker is decorative and the mark reserves its box", () => {
-    expect(html).toMatch(/class="nav-ticker" aria-hidden="true"/);
-    expect(html).toMatch(/<img[^>]*brand\/signature-glyph\.svg[^>]*width="300"[^>]*height="252"/);
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.wc \.a-name \{[^}]*text-wrap:\s*balance/);
-    expect(css).toMatch(/\.wc \.intro \{[^}]*text-wrap:\s*pretty/);
+  test("the ticker is a visible strip in Open Source, not hidden chrome", () => {
+    expect(html).toContain(`<p class="ticker-strip">${signal.ticker.join(" · ")}</p>`);
+    expect(html).not.toContain("nav-ticker");
+    expect(html).toContain(`class="ticker-strip"`);
+    const oss = html.slice(html.indexOf('id="oss"'), html.indexOf('id="method"'));
+    expect(oss.indexOf('class="ticker-strip"')).toBeLessThan(
+      oss.indexOf('class="oss-intro"'),
+    );
   });
 
   test("the masthead uses the owned glyph once as a token-scaled imprint", () => {
     expect(html.match(/<img[^>]*brand\/signature-glyph\.svg/g) ?? []).toHaveLength(1);
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.lab-nav \.mark img\s*\{[^}]*height:\s*var\(--nav-mark\)/);
-    expect(css).toMatch(/\.lab-nav \.mark img\s*\{[^}]*opacity:\s*0\.6/);
+    expect(html).toMatch(/<img[^>]*brand\/signature-glyph\.svg[^>]*width="300"[^>]*height="252"/);
+    expect(css).toMatch(/\.site-rail \.brand-mark img\s*\{[^}]*width:\s*4\.5rem/);
   });
 
   test("the final labels are visible with stable ids", () => {
@@ -82,33 +106,33 @@ describe("one nav, four chapters in consequence order", () => {
     }
   });
 
-  test("one chapter is active in each navigation", () => {
-    expect(html.match(/aria-current="true"/g) ?? []).toHaveLength(2);
+  // W5b repair: at #horizon no chapter is current — the initial
+  // scrollspy state is none (was a hardcoded "work"), so the
+  // prerendered document carries no aria-current in either nav.
+  test("no chapter is active at the horizon in either navigation", () => {
+    expect(html.match(/aria-current="true"/g) ?? []).toHaveLength(0);
   });
 
   test("the field is fluid from phone to native", () => {
     const tokens = read("src/styles/tokens.css");
-    const css = read("src/styles/ledger.css");
-    expect(tokens).toMatch(/--gutter:\s*3vw/);
-    expect(tokens).toMatch(/--index-rail:\s*5vw/);
-    expect(tokens).not.toContain("--frame-native");
-    expect(tokens).not.toContain("--frame:");
-    expect(tokens).not.toContain("--field:");
-    expect(css).toMatch(/\.field \{[^}]*width:\s*100%[^}]*padding-inline:\s*var\(--gutter\)/);
-    expect(css).toMatch(/\.hero-hud \{[^}]*width:\s*100%[^}]*padding-inline-start:\s*calc\(var\(--gutter\) \+ var\(--index-rail\)\)/);
+    expect(tokens).toMatch(/--gutter:\s*clamp\(20px,\s*4vw,\s*72px\)/);
+    expect(tokens).not.toContain("--index-rail");
+    expect(css).toMatch(/\.chapter \{[^}]*padding-inline:\s*var\(--gutter\)/);
+    expect(css).toMatch(/\.chapter-inner \{[^}]*max-width:\s*1680px[^}]*margin-inline:\s*auto/);
+    expect(css).toMatch(/\.hero-plate \{[^}]*inset-inline-start:\s*var\(--gutter\)/);
   });
 
-  test("nav B scales from tokens and hides the ticker on phone", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.lab-nav \{[^}]*height:\s*var\(--nav-height\)/);
-    expect(css).toMatch(/@media \(max-width: 900px\)[\s\S]*?\.lab-nav \.nav-ticker\s*\{[^}]*display:\s*none/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?\.lab-nav \.links a\s*\{[^}]*font-size/);
-    expect(css).toMatch(/\.lab-nav \.links a span\s*\{[^}]*display:\s*none/);
+  test("the rail is fixed on desktop, a top strip on tablet, hidden on phone", () => {
+    expect(css).toMatch(/\.site-rail \{[^}]*position:\s*fixed[^}]*width:\s*11rem/);
+    expect(css).toMatch(/main,\s*\.site-footer \{[^}]*margin-inline-start:\s*11rem/);
+    expect(css).toMatch(/@media \(min-width: 700px\) and \(max-width: 1099px\)[\s\S]*?\.site-rail \{[^}]*border-block-end:\s*1px solid var\(--color-rule-strong\)/);
+    expect(css).toMatch(/\.rail-link \.rail-label \{[^}]*opacity:\s*0/);
+    expect(css).toMatch(/\.rail-link\[aria-current="true"\] \.rail-label \{[^}]*opacity:\s*1/);
+    expect(css).toMatch(/@media \(min-width: 700px\) and \(max-width: 1099px\)[\s\S]*?\.rail-link \.rail-label \{[^}]*opacity:\s*1/);
   });
 
-  test("the readout lives in the nav, free of figures", () => {
-    expect(html.match(/class="nav-ticker"/g) ?? []).toHaveLength(1);
-    expect(html).not.toContain('class="ticker"');
+  test("the ticker notes are figure-free readout text", () => {
+    expect(html.match(/class="ticker-strip"/g) ?? []).toHaveLength(1);
     expect(signal.ticker.length).toBeLessThanOrEqual(2);
     for (const note of signal.ticker) {
       expect(note).not.toMatch(/\d/);
@@ -116,7 +140,6 @@ describe("one nav, four chapters in consequence order", () => {
   });
 
   test("sparklines are stroked rules, never black fills", () => {
-    const css = read("src/styles/ledger.css");
     expect(css).toMatch(/\.spark polyline\s*\{[^}]*fill:\s*none/);
     expect(css).toMatch(/\.spark\.measure polyline/);
     expect(css).toContain("font-variant-numeric: tabular-nums");
@@ -125,8 +148,8 @@ describe("one nav, four chapters in consequence order", () => {
 });
 
 describe("the content survives the strip", () => {
-  test("every committed package draws one sparkline cell", () => {
-    expect(html.match(/class="cell"/g) ?? []).toHaveLength(
+  test("every committed package draws one streak", () => {
+    expect(html.match(/class="streak"/g) ?? []).toHaveLength(
       signal.packages.length,
     );
     expect(signal.packages.length).toBeGreaterThanOrEqual(9);
@@ -138,45 +161,37 @@ describe("the content survives the strip", () => {
       html.indexOf('id="oss"'),
       html.indexOf('id="method"'),
     );
-    expect(ossSection).toContain('class="v-body wc sa"');
-    expect(ossSection).toContain('class="top"');
-    expect(ossSection).toContain('class="strip"');
-    expect(ossSection).toContain('class="lower"');
-    expect(ossSection).toContain('class="stamp"');
-    // The evidence follows the intro and precedes the public activity row.
-    expect(ossSection.indexOf('class="intro"')).toBeLessThan(
-      ossSection.indexOf('class="top"'),
+    expect(ossSection).toContain('class="lifetime-block"');
+    expect(ossSection).toContain('class="counters-strip"');
+    expect(ossSection).toContain('class="streaks"');
+    expect(ossSection).toContain('class="heat-block"');
+    expect(ossSection).toContain('class="oss-stamp"');
+    // The evidence follows the intro; the counters sit above the heatmap.
+    expect(ossSection.indexOf('class="oss-intro"')).toBeLessThan(
+      ossSection.indexOf('class="lifetime-block"'),
     );
-    expect(ossSection.indexOf('class="ledger"')).toBeLessThan(
-      ossSection.indexOf('class="lower"'),
+    expect(ossSection.indexOf('class="counters-strip"')).toBeLessThan(
+      ossSection.indexOf('class="heat-block"'),
     );
   });
 
   test("the heat strip wraps at narrow widths instead of widening the page", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.sa \.lower > div:not\(\.micros\) \{[^}]*min-width:\s*0/);
-    expect(css).toMatch(/\.sa \.heat \.heatmap \{[^}]*flex-wrap:\s*wrap/);
+    expect(css).toMatch(/\.heatmap \{[^}]*display:\s*flex[^}]*flex-wrap:\s*wrap/);
+    expect(css).toMatch(/\.streak \{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
   });
 
-  test("the npm strip divides evenly and breaks only at tokens", () => {
-    const css = read("src/styles/ledger.css");
-    // A prime count divides into no column grid, so the strip wraps as flex and
-    // the remainder row shares the width: no cell is ever stranded by a hole.
-    expect(css).toMatch(/\.sa \.strip \{[^}]*display:\s*flex/);
-    expect(css).toMatch(/\.sa \.strip \{[^}]*flex-wrap:\s*wrap/);
-    expect(css).toMatch(/\.sa \.strip \.cell \{[^}]*flex:\s*1 1 0/);
-    expect(css).toMatch(/@media \(max-width: 1100px\)[\s\S]*?\.sa \.strip \.cell \{[^}]*calc\(25%/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?\.sa \.strip \.cell \{[^}]*calc\(50%/);
+  test("package streaks are full-width rows that stack on phone", () => {
+    expect(css).toMatch(/\.streak \{[^}]*display:\s*grid/);
+    expect(css).toMatch(/\.streak \.pval \{[^}]*white-space:\s*nowrap/);
+    expect(css).toMatch(/@media \(max-width: 699px\)[\s\S]*?\.streak \{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\) auto/);
     expect(css).not.toMatch(/auto-fit/);
-    expect(css).toMatch(/\.sa \.pname \{[^}]*overflow-wrap:\s*normal/);
-    expect(css).toMatch(/\.sa \.pname \{[^}]*word-break:\s*normal/);
-    expect(css).toMatch(/\.sa \.pname \{[^}]*hyphens:\s*none/);
-    expect(css).not.toMatch(/\.sa \.pname \{[^}]*overflow-wrap:\s*anywhere/);
   });
 
   test("the activity strip is thirty measured cells with a text alternative", () => {
     expect(html.match(/class="heat-cell"/g) ?? []).toHaveLength(30);
     expect(html).toContain("active days from");
+    expect(html).toContain('class="vh heat-dates"');
+    expect(html).toContain(`${signal.cells[0]!.date}: activity level ${signal.cells[0]!.level}`);
   });
 
   test("the bake date is visible in micro-type", () => {
@@ -184,14 +199,10 @@ describe("the content survives the strip", () => {
     expect(html).toContain(signal.snapshotDate);
   });
 
-  test("the nav carries the readout text", () => {
-    expect(html).toContain(signal.ticker.join(" · "));
-  });
-
-  test("the ledger has three tier-A rows and the rest as tier-B", () => {
+  test("the ledger has three featured rows and the rest as index rows", () => {
     expect(featuredRows).toHaveLength(3);
-    expect(html.match(/class="tier-a"/g) ?? []).toHaveLength(3);
-    expect(html.match(/class="tier-b"/g) ?? []).toHaveLength(indexRows.length);
+    expect(html.match(/class="featured-row"/g) ?? []).toHaveLength(3);
+    expect(html.match(/class="index-row"/g) ?? []).toHaveLength(indexRows.length);
     expect(html.match(/class="card"/g) ?? []).toHaveLength(0);
     expect(html.match(/class="item"/g) ?? []).toHaveLength(0);
   });
@@ -217,7 +228,7 @@ describe("the content survives the strip", () => {
       .find((project) => project.dir === "hand")
       ?.stats.find((stat) => stat.label === "tools")?.value;
     expect(toolCount).toBeTruthy();
-    expect(featuredRows[0]!.detail).toContain(toolCount!);
+    expect(featuredRows.find((row) => row.dir === "hand")!.detail).toContain(toolCount!);
     expect(work).not.toContain("40 MCP tools");
   });
 
@@ -230,7 +241,7 @@ describe("the content survives the strip", () => {
     for (const figure of lifetime) {
       expect(work).not.toContain(figure);
     }
-    expect(work).not.toContain('class="spark"');
+    expect(work).not.toContain('class="spark');
     expect(work).toContain(figures.commits!);
 
     const oss = html.slice(html.indexOf('id="oss"'), html.indexOf('id="method"'));
@@ -256,47 +267,38 @@ describe("the content survives the strip", () => {
     expect(work).not.toContain("opencode-harness");
   });
 
-  test("the shelf is one ruled ledger, never boxed cards", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.wc \.ledger \{[^}]*border-block-start:\s*1px solid/);
-    expect(css).toMatch(/\.wc \.tier-a,\s*\.wc \.tier-b \{[^}]*border-block-end:\s*1px solid/);
-    expect(css).not.toMatch(/\.wc \.tier-a \{[^}]*background:/);
-    expect(css).not.toMatch(/\.wc \.tier-b \{[^}]*background:/);
-    expect(css).toMatch(/\.wc \.tier-a \{[^}]*min-height:\s*48px/);
-    expect(css).toMatch(/\.wc \.tier-b \{[^}]*min-height:\s*48px/);
-    expect(css).toMatch(/\.wc \.tier-b \{[^}]*display:\s*block/);
-    expect(css).toMatch(/\.wc \.tier-b a \{[^}]*display:\s*inline/);
-    expect(css).toMatch(/@media \(min-width: 1100px\)[\s\S]*?\.wc \.tier-b \{[^}]*grid-template-columns:\s*5fr 3fr/);
-    expect(css).toMatch(/\.wc \.b-meta \{[^}]*text-align:\s*right/);
-    expect(read("DESIGN.md")).toContain("ruled data bands");
-    expect(read("DESIGN.md")).not.toContain("one exception");
+  test("the shelf is full-width streaks, never boxed cards", () => {
+    expect(css).toMatch(/\.featured-list \{[^}]*border-block-start:\s*1px solid/);
+    expect(css).toMatch(/\.featured-row \{[^}]*border-block-end:\s*1px solid/);
+    expect(css).not.toMatch(/\.featured-row \{[^}]*background:/);
+    expect(css).toMatch(/\.featured-row \{[^}]*padding-block:\s*var\(--space-24\)/);
+    expect(css).toMatch(/\.index-list \{[^}]*columns:\s*2/);
+    expect(read("DESIGN.md")).toContain("full-width streaks");
   });
 
-  test("tier A is one whole-row link; tier B links only the name", () => {
+  test("featured rows are whole-row links named by their visible text; index rows link only the name", () => {
     const work = html.slice(html.indexOf('id="oss"'), html.indexOf('id="method"'));
-    const anchors = work.match(/<a class="tier-a"[^>]*>[\s\S]*?<\/a>/g) ?? [];
+    const anchors = work.match(/<a class="featured-row"[^>]*>[\s\S]*?<\/a>/g) ?? [];
+    expect(anchors).toHaveLength(featuredRows.length);
     for (const row of featuredRows) {
       const anchor = anchors.find((part) => part.includes(row.name)) ?? "";
       expect(anchor).toContain(row.claim);
       expect(anchor).toContain(row.detail);
       expect(anchor).toContain(row.tech[0]!);
       expect(anchor).toContain(row.language);
-      expect(anchor).toContain(`aria-label="${row.name}"`);
+      // No aria-label override: the accessible name is the visible
+      // composite name + claim + detail, never the name alone.
+      expect(anchor).not.toContain("aria-label=");
       expect(anchor.match(/<a /g) ?? []).toHaveLength(1);
     }
     for (const row of indexRows) {
-      const lines = work.match(/<div class="tier-b">[\s\S]*?<\/div>/g) ?? [];
+      const lines = work.match(/<div class="index-row">[\s\S]*?<\/div>/g) ?? [];
       const entry = lines.find((part) => part.includes(row.name)) ?? "";
       expect(entry).toContain(
         `<a href="${row.url}" target="_blank" rel="noreferrer">${row.name}</a>`,
       );
-      expect(entry).toContain(` · ${row.claim}</span>`);
-      const metas = [...entry.matchAll(/<span class="b-meta">([^<]*)<\/span>/g)].map(
-        (match) => match[1],
-      );
-      expect(metas).toEqual([metaOf(row)]);
-      expect(entry).not.toContain('class="b-life"');
-      expect(entry).not.toContain('class="b-lang"');
+      expect(entry).toContain(` · ${row.claim}`);
+      expect(entry).toContain(`<span class="index-meta">${metaOf(row)}</span>`);
     }
   });
 
@@ -313,7 +315,7 @@ describe("the content survives the strip", () => {
     expect(placeholders).toEqual([]);
   });
 
-  test("the proof figures survive the spine composition", () => {
+  test("the proof figures survive the stream composition", () => {
     expect(html).toContain("−98%");
     expect(html).not.toContain("−40%+");
     expect(html).toContain("−40%");
@@ -322,36 +324,23 @@ describe("the content survives the strip", () => {
     expect(html).toContain(figures.commits!);
   });
 
-  test("Work body fills the field and the dates leave the rail", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.pc \.spine \{[^}]*grid-column:\s*measure-start \/ field-end/);
-    expect(css).toMatch(/\.pc \.node \{[^}]*grid-column:\s*measure-start \/ field-end/);
-    expect(css).toMatch(/\.node-body \{[^}]*display:\s*contents/);
-    expect(css).toMatch(/\.pc \.spine \{[^}]*padding-inline-start:\s*0/);
-    expect(css).toMatch(/\.pc \.spine::before \{[^}]*inset-inline-start:\s*calc\(-1 \* var\(--space-16\)\)/);
-    expect(css).toMatch(/\.pc \.date \{[^}]*font-size:\s*var\(--text-mono\)/);
-    expect(css).toMatch(/\.pc \.tex \{[^}]*grid-column:\s*band-start \/ field-end/);
-    expect(css).toMatch(/@media \(min-width: 1100px\)[\s\S]*?\.pc \.tex \{[^}]*grid-row:\s*1 \/ span 2/);
-    expect(css).toMatch(/@media \(max-width: 1099px\)[\s\S]*?\.pc \.tex \{[^}]*grid-column:\s*1 \/ -1/);
+  test("Work stream rows carry date, stamp, name, outcome and texture", () => {
+    expect(css).toMatch(/\.stream \{[^}]*display:\s*grid[^}]*gap:\s*var\(--space-48\)/);
+    expect(css).toMatch(/\.stream-row \.stream-date \{[^}]*font-family:\s*var\(--font-data\)/);
+    expect(css).toMatch(/@media \(min-width: 1100px\)[\s\S]*?\.stream-row:nth-child\(2\) \{[^}]*margin-inline-start:\s*24px/);
+    expect(css).toMatch(/@media \(min-width: 1100px\)[\s\S]*?\.stream-row:nth-child\(3\) \{[^}]*margin-inline-start:\s*48px/);
   });
 
-  test("Work dates move to the aside at 1100 and stack above below it", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.pc \.date,\s*\.pc \.stampfig \{[^}]*grid-column:\s*measure-start \/ aside-start/);
-    expect(css).toMatch(/@media \(min-width: 1100px\)[\s\S]*?\.pc \.date,\s*\.pc \.stampfig \{[^}]*grid-column:\s*aside-start \/ band-start/);
-    expect(css).not.toMatch(/\.pc \.date \{[^}]*position:\s*absolute/);
-  });
-
-  test("the Work band and spine derive from the measured record", () => {
+  test("the Work band and stream derive from the measured record", () => {
     const work = html.slice(html.indexOf('id="work"'), html.indexOf('id="oss"'));
-    expect(work).toContain('class="band"');
-    expect(work).toContain('class="spine"');
-    expect(work.match(/class="node"/g) ?? []).toHaveLength(experience.length);
+    expect(work).toContain('class="work-band"');
+    expect(work).toContain('class="stream"');
+    expect(work.match(/class="stream-row"/g) ?? []).toHaveLength(experience.length);
     for (const item of workBand) {
       expect(work).toContain(item.figure);
       expect(work).toContain(item.label);
     }
-    expect(work.match(/class="stampfig"/g) ?? []).toHaveLength(2);
+    expect(work.match(/class="stream-stamp"/g) ?? []).toHaveLength(2);
     for (const entry of experience) {
       expect(work).toContain(spineDate(entry.date));
       expect(work).toContain(entry.name);
@@ -360,19 +349,22 @@ describe("the content survives the strip", () => {
     }
   });
 
-  test("Approach is prose left, five ruled lines right, facts and data below", () => {
+  test("Approach is prose, facts line, spec list and readouts below", () => {
     const from = html.indexOf('id="method"');
     const to = html.indexOf('id="contact"');
     const method = html.slice(from, to);
-    expect(method).toContain('class="prose"');
+    expect(method).toContain('class="method-prose"');
     expect(method.match(/<p>/g) ?? []).toHaveLength(aiPractice.sentences.length);
     for (const sentence of aiPractice.sentences) {
       expect(method).toContain(sentence);
     }
     expect(method).toContain(aiPractice.facts.join(" · "));
-    expect(method.match(/class="sline"/g) ?? []).toHaveLength(specLines.length);
-    expect(method).toContain('class="spec"');
-    expect(method).toContain('class="dl"');
+    expect(method.match(/class="spec-key"/g) ?? []).toHaveLength(specLines.length);
+    expect(method.match(/class="spec-value"/g) ?? []).toHaveLength(specLines.length);
+    expect(method).toContain('class="spec-list"');
+    expect(method).toContain('class="readouts"');
+    expect(method).toContain(figures.tenure!);
+    expect(method).toContain(employer.period);
   });
 
   test("the contact is a mailto, with no form", () => {
@@ -380,61 +372,51 @@ describe("the content survives the strip", () => {
     expect(html).not.toContain("<form");
   });
 
-  test("display statements balance and prose avoids lone-word orphans", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.ca \.line \{[^}]*text-wrap:\s*balance/);
-    expect(css).toMatch(/\.ma \.prose p \{[^}]*text-wrap:\s*pretty/);
+  test("display statements carry their type tokens", () => {
+    expect(css).toMatch(/\.contact-line \{[^}]*font-size:\s*var\(--text-lede\)/);
+    expect(css).toMatch(/\.method-prose \{[^}]*max-width:\s*56ch/);
     const tokens = read("src/styles/tokens.css");
-    expect(tokens).toMatch(/--measure-wide:\s*(6[0-9]|7[0-5])ch/);
+    expect(tokens).toMatch(/--measure-wide:\s*68ch/);
   });
 
-  test("Contact uses the approved variant A structure", () => {
-    const contact = html.slice(html.indexOf('id="contact"'));
-    expect(contact).toContain('class="line"');
-    expect(contact).toContain('class="mail"');
+  test("Contact is the email address itself, with the next step beneath", () => {
+    const contact = html.slice(html.indexOf('id="contact"'), html.indexOf('<footer class="site-footer">'));
+    expect(contact).toContain('class="contact-line"');
+    expect(contact).toContain('class="email-link"');
+    expect(contact).toContain(`href="mailto:${CONTACT_EMAIL}?subject=`);
     expect(contact).toContain(contactBlock.nextStep);
-    expect(contact.match(new RegExp(contactBlock.nextStep, "g")) ?? []).toHaveLength(1);
-    const colophon = html.slice(html.indexOf('class="colophon'));
-    expect(colophon.match(/<a /g) ?? []).toHaveLength(6);
-    expect(colophon).toContain('href="/llms.txt"');
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.ca \.line \{[^}]*max-width:\s*var\(--measure-contact\)/);
-    expect(css).toMatch(/\.ca \.mail \{[^}]*border-block-end:\s*1px solid var\(--color-signal\)/);
-    expect(css).toContain(".colophon-links");
+    expect(contact.match(new RegExp(contactBlock.nextStep.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) ?? []).toHaveLength(1);
+    expect(contact.indexOf('class="email-link"')).toBeLessThan(
+      contact.indexOf('class="contact-next-step"'),
+    );
+    expect(css).toMatch(/\.email-link \{[^}]*padding-block:\s*var\(--space-12\)[^}]*font-family:\s*var\(--font-display\)/);
+    expect(css).toMatch(/\.email-link \{[^}]*text-decoration:\s*none/);
   });
 
   test("all four chapters share one field, type scale and rhythm", () => {
-    const css = read("src/styles/ledger.css");
     const tokens = read("src/styles/tokens.css");
-    // One 12-track field inside every chapter, with subgrid children.
-    expect(css).toMatch(/\.field \{[^}]*width:\s*100%[^}]*padding-inline:\s*var\(--gutter\)/);
-    expect(css).toMatch(/\.chapter > \.field \{[^}]*display:\s*grid/);
-    expect(css).toMatch(/\.ch-head,\s*\.v-body,\s*\.chapter-margin \{[^}]*grid-column:\s*field-start \/ field-end/);
-    // One type scale: the same roles across all four variants.
-    expect(css).toMatch(/\.ma \.prose p \{[^}]*font-size:\s*var\(--text-lede\)/);
-    expect(css).toMatch(/\.wc \.intro \{[^}]*font-size:\s*var\(--text-lede\)/);
-    expect(css).toMatch(/\.pc h3 \{[^}]*font-size:\s*var\(--text-lede\)/);
-    expect(css).toMatch(/\.sa \.pval \{[^}]*font-size:\s*var\(--text-detail\)/);
-    expect(css).toMatch(/\.wc \.tier-b \{[^}]*font-size:\s*var\(--text-mono\)/);
-    expect(css).toMatch(/\.pc \.tex \{[^}]*font-size:\s*var\(--text-detail\)/);
-    expect(css).toMatch(/\.sa \.flabel \{[^}]*font-size:\s*var\(--text-mono\)/);
-    expect(css).toMatch(/\.sa \.flabel \{[^}]*text-align:\s*right/);
-    expect(css).toMatch(/\.chapter-margin \{[^}]*font-size:\s*var\(--text-mono\)/);
-    // The npm evidence figures and the Work band share one display token;
-    // both are data bands spanning the same field.
-    expect(css).toMatch(/\.sa \.figure \{[^}]*font-size:\s*var\(--text-figure\)/);
-    expect(css).toMatch(/\.pc \.band b \{[^}]*font-size:\s*var\(--text-figure\)/);
-    expect(css).toMatch(/\.pc \.band \{[^}]*justify-content:\s*space-between/);
-    expect(css).toMatch(/\.pc \.tex \{[^}]*max-width:\s*var\(--measure-wide\)/);
-    // Contact uses the chapter display scale, not a lab clamp.
-    expect(css).toMatch(/\.ca \.line \{[^}]*font-size:\s*var\(--text-chapter\)/);
-    // Geometry is fluid; the native steps tune only measure and type scale.
-    expect(tokens).toMatch(/--gutter:\s*3vw/);
-    expect(tokens).toMatch(/--text-variant-value:\s*clamp\(/);
-    expect(css).toMatch(/@media \(min-width: 1600px\)[\s\S]*?--measure-wide:/);
-    expect(css).toMatch(/@media \(min-width: 2200px\)[\s\S]*?--text-date-margin:/);
-    // Below the measure the spec stacks on the measure line, not in the rail.
-    expect(css).toMatch(/@media \(min-width: 701px\) and \(max-width: 1100px\)[\s\S]*?\.ma \.prose,[\s\S]*?grid-column:\s*measure-start \/ field-end/);
+    // One fluid field per chapter: gutter padding + centred inner cap.
+    expect(css).toMatch(/\.chapter \{[^}]*padding-inline:\s*var\(--gutter\)/);
+    expect(css).toMatch(/\.chapter-inner \{[^}]*max-width:\s*1680px/);
+    expect(html.match(/class="chapter-inner"/g) ?? []).toHaveLength(4);
+    expect(html.match(/class="ghost-numeral" aria-hidden="true"/g) ?? []).toHaveLength(4);
+    // One type scale: the same roles across all four chapters.
+    expect(css).toMatch(/\.consequence \{[^}]*font-size:\s*var\(--text-lede\)/);
+    expect(css).toMatch(/\.consequence-lede \{[^}]*font-size:\s*var\(--text-body\)/);
+    expect(css).toMatch(/\.stream-row \.stream-outcome \{[^}]*font-size:\s*var\(--text-outcome\)/);
+    expect(css).toMatch(/\.streak \.pval \{[^}]*font-size:\s*var\(--text-data\)/);
+    expect(css).toMatch(/\.index-row \{[^}]*font-size:\s*var\(--text-body\)/);
+    expect(css).toMatch(/\.stream-row \.stream-texture \{[^}]*font-size:\s*var\(--text-body\)/);
+    expect(css).toMatch(/\.flabel \{[^}]*font-size:\s*var\(--text-data\)/);
+    expect(css).toMatch(/\.debris-coordinate \{[^}]*font-size:\s*var\(--text-data\)/);
+    // The npm evidence figures and the Work band share one display token.
+    expect(css).toMatch(/\.lifetime-figure \{[^}]*font-size:\s*var\(--text-figure\)/);
+    expect(css).toMatch(/\.work-figure \{[^}]*font-size:\s*var\(--text-figure\)/);
+    expect(css).toMatch(/\.work-band \{[^}]*flex-wrap:\s*wrap/);
+    // Contact email uses the display scale, not a lab clamp.
+    expect(css).toMatch(/\.email-link \{[^}]*font-size:\s*clamp\(1\.75rem,\s*6vw,\s*5\.5rem\)/);
+    expect(tokens).toMatch(/--gutter:\s*clamp\(20px,\s*4vw,\s*72px\)/);
+    expect(tokens).toMatch(/--orbit-2:\s*clamp\(96px,\s*13vw,\s*192px\)/);
   });
 
   test("the stats workflow calls a script that exists", () => {
@@ -451,56 +433,55 @@ describe("the content survives the strip", () => {
     expect(script).toContain("DESIGN.md");
     expect(script).toContain("src/content/ledger.ts");
     expect(script).toContain("horizon-poster-desktop.webp");
+    expect(script).toContain("archivo-latin-var.woff2");
+    expect(script).toContain("jetbrains-mono-latin-var.woff2");
+    expect(script).not.toContain("libre-bodoni");
+    expect(script).not.toContain("ibm-plex");
     expect(indexHtml).not.toContain("og-image-2026-11-21-singularity.png");
     expect(indexHtml).toContain("og-image-2026-11-22-singularity.png");
     expect(existsSync(resolve(root, "public/og-image-2026-11-22-singularity.png"))).toBe(true);
   });
 });
 
-describe("the 12-column field law", () => {
-  test("every chapter and both strips share one centred field", () => {
-    expect(html.match(/class="field"/g) ?? []).toHaveLength(7);
-    expect(html).toMatch(/<header class="lab-nav" aria-label="Site"><div class="field">/);
-    expect(html).toMatch(/<footer class="colophon">[\s\S]*?<div class="field">/);
+describe("the orbital field law", () => {
+  test("every chapter shares one centred inner field inside the gutter", () => {
+    expect(html.match(/class="chapter-inner"/g) ?? []).toHaveLength(4);
+    expect(html).toMatch(/<header class="site-rail" aria-label="Site">/);
+    expect(html).toMatch(/<footer class="site-footer">/);
     for (const id of ORDER) {
       const at = html.indexOf(`id="${id}"`);
-      expect(html.slice(at, at + 900)).toContain('class="field"');
+      expect(html.slice(at, at + 900)).toContain('class="chapter-inner"');
     }
+    expect(css).toMatch(/\.chapter-inner \{[^}]*max-width:\s*1680px[^}]*margin-inline:\s*auto/);
+    expect(css).toMatch(/\.chapter \{[^}]*position:\s*relative/);
   });
 
-  test("the chapter field declares twelve tracks and four named lines", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.chapter > \.field \{[^}]*column-gap:\s*var\(--gutter\)/);
-    expect(css).toMatch(/grid-template-columns:\s*\[field-start\]\s*calc\(var\(--index-rail\) - var\(--gutter\)\)\s*\[measure-start\]\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)\s*\[aside-start\]\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)\s*\[band-start\]\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)\s*\[field-end\]/);
+  test("sections carry orbital block padding and contain their bleeds", () => {
+    expect(css).toMatch(/\.chapter \{[^}]*overflow:\s*hidden[^}]*padding-block:\s*var\(--orbit-2\)/);
+    expect(css).toMatch(/\.chapter \{[^}]*overflow:\s*hidden/);
+    expect(css).toMatch(/\.chapter-work \{[^}]*padding-block:\s*var\(--orbit-1\)/);
+    expect(css).toMatch(/\.chapter-contact \{[^}]*padding-block:\s*var\(--orbit-4\)/);
+    expect(css).toMatch(/@media \(min-width: 1600px\)[\s\S]*?\.lifetime-figure \{[^}]*margin-inline-end:\s*calc\(-1 \* var\(--space-64\)\)/);
+    expect(css).toMatch(/\.hero \{[^}]*overflow:\s*hidden/);
   });
 
-  test("head, body and margin ride the same subgrid lines", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.ch-head,\s*\.v-body,\s*\.chapter-margin \{[^}]*display:\s*grid/);
-    expect(css).toMatch(/\.ch-head,\s*\.v-body,\s*\.chapter-margin \{[^}]*grid-template-columns:\s*subgrid/);
-    expect(css).toMatch(/\.ch-head > \* \{[^}]*grid-column:\s*measure-start \/ aside-start/);
-    expect(css).toMatch(/\.v-body > \* \{[^}]*grid-column:\s*measure-start \/ field-end/);
-  });
-
-  test("the orphaned lab blocks are gone and the live islands remain", () => {
-    const css = read("src/styles/ledger.css");
+  test("the retired ledger anatomy is gone and the live islands remain", () => {
     for (const dead of [
-      ".cluster {", ".cluster-corner {", ".section-index {",
-      ".signal-pair {", ".signal-figure {", ".spark-bank {",
-      ".signal-lower {", ".micro-figures {", ".featured-list {",
-      ".featured-row {", ".work-intro {", ".proof-table {",
-      ".proof-row {", ".experience-register {", ".practice-list {",
-      ".spec-grid {", ".data-line {",
+      ".lab-nav", ".ch-coordinate", ".hud-", ".colophon-links",
+      ".zero-seal", ".tier-a", ".tier-b", ".witness-", "nav.spine",
+      ".field {", ".band {", ".ledger {", ".spine {", ".node {",
     ]) {
-      expect(css).not.toContain(dead);
+      expect(css, dead).not.toContain(dead);
     }
     for (const live of [
       ".spark {", ".spark polyline {", ".spark.measure polyline {",
-      ".heatmap {", ".heat-cell {", ".stamp {", ".claim,",
+      ".heatmap {", ".heat-cell {", ".oss-stamp {", ".featured-row {",
+      ".site-rail {", ".phone-dock {", ".ghost-numeral {", ".disc {",
     ]) {
       expect(css).toContain(live);
     }
     expect(css).not.toContain("--spine-rail:");
+    expect(css).not.toContain("--index-rail");
   });
 });
 
@@ -512,29 +493,20 @@ describe("the coordinate and margin lines", () => {
     ["contact", "04", "Contact", "OPEN"],
   ] as const;
 
-  test("each chapter carries one coordinate line with derived values", () => {
+  test("each chapter carries one debris coordinate line with derived values", () => {
     for (const [id, num, label, value] of stamps) {
       const at = html.indexOf(`id="${id}"`);
       const next = html.indexOf('<section id="', at + 8);
       const section = html.slice(at, next === -1 ? undefined : next);
-      expect(section.match(/class="ch-coordinate"/g) ?? []).toHaveLength(1);
-      const head = section.slice(
-        section.indexOf('<span class="ch-coordinate">'),
-        section.indexOf("<h2"),
-      );
-      const text = head.replace(/<[^>]+>/g, "");
+      expect(section.match(/class="debris-coordinate"/g) ?? []).toHaveLength(1);
+      const line = section.match(/<p class="debris-coordinate">([\s\S]*?)<\/p>/)?.[1] ?? "";
+      const text = line.replace(/<[^>]+>/g, "");
       const date = coordinates[id].date;
       expect(text).toBe(
         date
           ? `${num} / ${label.toUpperCase()} / ${value} / ${date}`
           : `${num} / ${label.toUpperCase()} / ${value}`,
       );
-      if (date) {
-        expect(section).toContain('class="coord-date"');
-      } else {
-        expect(text).not.toMatch(/ \/$/);
-        expect(section).not.toContain('class="coord-date"');
-      }
       expect(coordinates[id].value).toBe(value);
       expect(coordinates[id].date).toBe(
         id === "work"
@@ -544,6 +516,7 @@ describe("the coordinate and margin lines", () => {
             : "",
       );
     }
+    expect(html).not.toContain('class="ch-coordinate"');
     expect(html).not.toContain('class="ch-index"');
   });
 
@@ -580,33 +553,29 @@ describe("the coordinate and margin lines", () => {
     );
   });
 
-  test("the coordinate role is mono data, uppercase, with a signal NN", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.ch-coordinate \{[^}]*font-family:\s*var\(--font-data\)/);
-    expect(css).toMatch(/\.ch-coordinate \{[^}]*font-size:\s*var\(--text-data\)/);
-    expect(css).toMatch(/\.ch-coordinate \{[^}]*font-weight:\s*500/);
-    expect(css).toMatch(/\.ch-coordinate \{[^}]*text-transform:\s*uppercase/);
-    expect(css).toMatch(/\.ch-num \{[^}]*color:\s*var\(--color-ink-muted\)/);
-    expect(css).toMatch(/\.ch-num\.is-active \{[^}]*color:\s*var\(--color-signal\)/);
-    expect(html.match(/class="ch-num is-active"/g) ?? []).toHaveLength(1);
-    expect(html.match(/class="coord-tail"/g) ?? []).toHaveLength(4);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?\.coord-tail \{[^}]*display:\s*none/);
+  test("the coordinate role is mono data, uppercase, visible at every width", () => {
+    expect(css).toMatch(/\.debris-coordinate \{[^}]*font-family:\s*var\(--font-data\)/);
+    expect(css).toMatch(/\.debris-coordinate \{[^}]*font-size:\s*var\(--text-data\)/);
+    expect(css).toMatch(/\.debris-coordinate \{[^}]*text-transform:\s*uppercase/);
+    expect(css).toMatch(/\.debris-coordinate \{[^}]*color:\s*var\(--color-ink-muted\)/);
+    expect(css).not.toMatch(/\.debris-coordinate \{[^}]*display:\s*none/);
+    expect(html.match(/class="ghost-numeral" aria-hidden="true"/g) ?? []).toHaveLength(4);
+    expect(css).toMatch(/\.ghost-numeral \{[^}]*color:\s*var\(--color-rule\)/);
   });
 
-  test("one margin note per chapter, with Approach intentionally bare", () => {
-    expect(html.match(/class="chapter-margin"/g) ?? []).toHaveLength(3);
-    for (const [id] of stamps) {
-      const at = html.indexOf(`id="${id}"`);
-      const next = html.indexOf('<section id="', at + 8);
-      const section = html.slice(at, next === -1 ? undefined : next);
-      expect(section.match(/class="chapter-margin"/g) ?? []).toHaveLength(
-        id === "method" ? 0 : 1,
-      );
-      if (id !== "method") expect(section).toContain(coordinates[id].margin);
-    }
-    expect(coordinates.work.margin).toContain("Xentra");
+  test("qualifying notes render in their homes at every width", () => {
+    // Work: short and long margin forms together in the head.
+    expect(html).toContain(`<p class="debris-sub">${coordinates.work.margin} · ${coordinates.work.marginLong}</p>`);
+    // Open Source: coverage caveat + cron in the footnote under the figure.
+    expect(html).toContain('class="coverage-footnote"');
+    expect(html).toContain(coordinates.oss.margin);
+    // Contact: next-step line directly under the email link.
+    expect(html).toContain(`<p class="contact-next-step">${coordinates.contact.margin}</p>`);
+    // Method is intentionally bare of head notes; its facts line carries it.
     expect(coordinates.method.margin).toBe("");
-    expect(read("DESIGN.md")).toContain("intentionally bare");
+    const method = html.slice(html.indexOf('id="method"'), html.indexOf('id="contact"'));
+    expect(method).not.toContain("debris-sub");
+    expect(coordinates.work.margin).toContain("Xentra");
     expect(coordinates.contact.margin).toBe(contactBlock.nextStep);
   });
 
@@ -614,20 +583,16 @@ describe("the coordinate and margin lines", () => {
     expect(coordinates.oss.cron).toBe("0 */6 * * *");
     expect(html).toContain('<span class="cron-value">0 */6 * * *</span>');
     expect(read(".github/workflows/open-source-stats.yml")).toMatch(
-      /cron:\s*'0 \*\/6 \* \* \*'/,
+      /cron:\s*'0 \*\/6 \* \* \*/,
     );
   });
 
-  test("the margin sits beside the head and folds below at 1100", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.chapter-margin \{[^}]*grid-column:\s*aside-start \/ band-start/);
-    expect(css).toMatch(/\.chapter-margin \{[^}]*grid-row:\s*1/);
-    expect(css).toMatch(/\.chapter-margin \{[^}]*max-width:\s*22ch/);
-    expect(css).toMatch(/@media \(max-width: 1100px\)[\s\S]*?\.chapter-margin \{[^}]*grid-column:\s*measure-start \/ field-end/);
-    expect(css).toMatch(/@media \(min-width: 1101px\)[\s\S]*?\.chapter-margin \{[^}]*padding-block-start:\s*var\(--space-64\)/);
-    expect(css).toMatch(/@media \(max-width: 1100px\)[\s\S]*?\.chapter-margin \{[^}]*padding-block-start:\s*0/);
-    expect(css).toMatch(/@media \(max-width: 1100px\)[\s\S]*?\.chapter-margin \{[^}]*display:\s*block[^}]*max-width:\s*none/);
-    expect(css).toMatch(/\.chapter-margin \{[^}]*display:\s*block[^}]*grid-column:\s*measure-start \/ field-end[^}]*max-width:\s*none/);
+  test("notes are in-flow text blocks, never aside furniture", () => {
+    expect(css).toMatch(/\.coverage-footnote \{[^}]*font-family:\s*var\(--font-data\)/);
+    expect(css).toMatch(/\.debris-sub \{[^}]*margin-block-start:\s*var\(--space-4\)/);
+    expect(css).toMatch(/\.contact-next-step \{[^}]*margin-block-start:\s*var\(--space-16\)/);
+    expect(css).not.toContain("chapter-margin");
+    expect(html).not.toContain("chapter-margin");
   });
 });
 
@@ -642,7 +607,7 @@ describe("the Open Source coordinate freshness gate", () => {
     expect(ossCoordinate(measuredAt)).toBe(`${probe.publishedRepos} REPOS`);
     expect(ossCoordinate(measuredAt)).toBe(coordinates.oss.value);
     expect(ossCoordinate(measuredAt)).toMatch(/^\d+ REPOS$/);
-    expect(html).toContain(`<span class="coord-value">${coordinates.oss.value}</span>`);
+    expect(html).toContain(coordinates.oss.value);
   });
 
   test("an aged ledger row renders no number at all", () => {
@@ -728,23 +693,18 @@ describe("the corrected record", () => {
 describe("the data layer", () => {
   test("mono data reads one 12px token and one tracking value", () => {
     const tokens = read("src/styles/tokens.css");
-    const css = read("src/styles/ledger.css");
-    expect(tokens).toMatch(/--text-mono:\s*0\.75rem/);
-    expect(tokens).not.toContain("--text-mono-label");
+    expect(tokens).toMatch(/--text-data:\s*0\.75rem/);
+    expect(tokens).not.toContain("--text-mono");
     expect(css).not.toMatch(/letter-spacing:\s*0(?:\.\d+)?em/);
     expect(css.match(/letter-spacing:\s*var\(--tracking-data\)/g)?.length).toBeGreaterThan(10);
-    expect(css).toMatch(/\.sa \.flabel \{[^}]*width:\s*max-content/);
-    expect(css).toMatch(/\.chapter-margin \{[^}]*line-height:\s*1\.45/);
-    expect(css).toMatch(/\.eyebrow \{[^}]*margin-block-end:\s*clamp\(16px, 1\.2vw, 32px\)/);
-    expect(css).toMatch(/\.zero-seal \.seal-stamp \{[^}]*line-height:\s*1/);
-    // Mono tracking belongs to labels, not the display figures inside a micro.
-    expect(css).toMatch(/\.sa \.micro span:not\(\.count-up\) \{[^}]*font-family:\s*var\(--font-data\)/);
+    expect(css).toMatch(/\.debris-coordinate \{[^}]*line-height:\s*var\(--leading-data\)/);
+    expect(css).toMatch(/\.debris-eyebrow \{[^}]*font-family:\s*var\(--font-data\)/);
+    // Mono tracking belongs to labels, not the display figures.
+    expect(css).toMatch(/\.counter \.count-up \{[^}]*font-family:\s*var\(--font-display\)/);
   });
 
-  test("the Work headline is a larger step than the chapter title", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.pc \.consequence \{[^}]*font-size:\s*clamp\(3\.25rem, 4\.4vw, 5rem\)/);
-    expect(css).toMatch(/@media \(max-width: 430px\)[\s\S]*?\.pc \.consequence \{[^}]*font-size:\s*2\.5rem/);
+  test("the Work headline is a lede step, not a display clamp", () => {
+    expect(css).toMatch(/\.consequence \{[^}]*font-size:\s*var\(--text-lede\)/);
     expect(html).toContain(`<p class="consequence">${consequenceHeadline}</p>`);
   });
 });
@@ -765,7 +725,7 @@ describe("the Work consequence", () => {
       work.indexOf('class="consequence-lede"'),
     );
     expect(work.indexOf('class="consequence-lede"')).toBeLessThan(
-      work.indexOf('class="band"'),
+      work.indexOf('class="work-band"'),
     );
     for (const part of [
       formerRoleLine,
@@ -784,15 +744,14 @@ describe("the Work consequence", () => {
       "tenure 3 yrs 2 mos",
       "systems 3",
     ]);
-    expect(work).toContain(`<div class="facts">${workFacts.join(" · ")}</div>`);
-    expect(work.indexOf('class="spine"')).toBeLessThan(
-      work.indexOf('class="facts"'),
+    expect(work).toContain(`<div class="facts-line">${workFacts.join(" · ")}</div>`);
+    expect(work.indexOf('class="stream"')).toBeLessThan(
+      work.indexOf('class="facts-line"'),
     );
     // The internship keeps its text and date but no longer stands as a peer row.
-    expect(work.match(/<div class="node" data-closing="true">/g) ?? []).toHaveLength(1);
+    expect(work.match(/class="stream-row" data-closing="true"/g) ?? []).toHaveLength(1);
     expect(work).toContain("MAR 2023 – JUN 2023");
     expect(work).toContain("Scoped ASP.NET Core and MySQL fixes");
-    expect(read("src/styles/ledger.css")).toMatch(/\.pc \.node\[data-closing\]/);
   });
 
   test("the stated team size equals the sum of the role breakdown", () => {
@@ -806,116 +765,117 @@ describe("the Work consequence", () => {
   test("the hero role names the work and keeps the status line", () => {
     expect(systemArea).toBe("payment and cash-management services");
     expect(heroRoleLine).toBe("AI Forward Engineer · agentic systems");
-    expect(html).toContain(`<p>${heroRoleLine}</p>`);
+    expect(html).toContain(`<p class="debris-line">${heroRoleLine}</p>`);
     expect(html).not.toContain("Backend systems, then the tools around them.");
     expect(html).toContain(statusLine);
+    expect(html).toContain(`${employer.period}`);
   });
 });
 
-describe("the one-line coordinate", () => {
-  test("the tablet measure gives the coordinate the full field", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/@media \(min-width: 701px\) and \(max-width: 1100px\)[\s\S]*?\.ch-coordinate \{[^}]*grid-column:\s*measure-start \/ field-end/);
-  });
-});
-
-describe("the Work zero seal", () => {
-  test("the band is flush to the field right, with the seal at its end", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.pc \.band \{[^}]*grid-column:\s*band-start \/ field-end/);
+describe("the Work disc successor", () => {
+  test("the band pairs the commit figure with the disc", () => {
     const work = html.slice(html.indexOf('id="work"'), html.indexOf('id="oss"'));
     expect(work).toContain(workBand[0].figure!);
-    expect(work).toContain('class="zero-seal"');
+    expect(work).toContain('class="disc"');
     expect(work.indexOf(workBand[0].figure!)).toBeLessThan(
-      work.indexOf('class="zero-seal"'),
+      work.indexOf('class="disc"'),
     );
+    expect(css).toMatch(/\.work-band \{[^}]*display:\s*flex[^}]*flex-wrap:\s*wrap/);
   });
 
-  test("the zero is the only hollow figure, with its stamp as real text", () => {
-    const css = read("src/styles/ledger.css");
+  test("the disc figure, label and stamp are real text, no role=img", () => {
     const work = html.slice(html.indexOf('id="work"'), html.indexOf('id="oss"'));
-    expect(work).toContain('class="seal-zero"');
-    expect(work).toContain('class="seal-stamp"');
+    expect(work).toContain(`<span class="disc-figure">${workBand[1].figure}</span>`);
+    expect(work).toContain(`<span class="disc-label">${workBand[1].label}</span>`);
     expect(work).toContain(spineStamp("03")!);
-    expect(css).toMatch(/\.seal-zero \{[^}]*font-family:\s*var\(--font-data\)/);
-    expect(css).toMatch(/\.seal-zero \{[^}]*font-size:\s*var\(--text-figure\)/);
-    expect(css).toMatch(/\.seal-zero \{[^}]*color:\s*var\(--color-ink-muted\)/);
-    expect(css).toMatch(/\.seal-zero \{[^}]*-webkit-text-stroke:\s*1px var\(--color-ink-muted\)/);
-    expect(css).toMatch(/@supports \([-a-z]*-webkit-text-stroke/);
-    expect(css.match(/-webkit-text-stroke/g) ?? []).toHaveLength(2);
-    expect(css).toMatch(/\.seal-stamp \{[^}]*font-size:\s*var\(--text-mono\)/);
-    expect(css).toMatch(/\.pc \.band > div > span \{/);
-    expect(css).not.toMatch(/\.pc \.band span \{[^}]*font-size/);
+    expect(work).toContain(`<span class="disc-stamp">${spineStamp("03")}</span>`);
+    expect(work).not.toContain('role="img"');
+    expect(css).toMatch(/\.disc \{[^}]*border-radius:\s*50%/);
+    expect(css).toMatch(/\.disc \.disc-figure \{[^}]*color:\s*var\(--color-signal\)/);
+    expect(css).not.toContain("seal-zero");
+    expect(css).not.toContain("zero-seal");
+  });
+
+  test("both band captions ship in the DOM, swapped by width", () => {
+    expect(workBand[0].label).toContain("commits · ");
+    expect(workBand[0].labelLong).toContain("commits recovered · ");
+    expect(html).toContain(`class="work-caption">${workBand[0].label}</span>`);
+    expect(html).toContain(`class="work-caption-long">${workBand[0].labelLong}</span>`);
+    expect(css).toMatch(/\.work-caption-long \{[^}]*display:\s*none/);
+    expect(css).toMatch(/@media \(min-width: 700px\)[\s\S]*?\.work-caption \{[^}]*display:\s*none/);
+    expect(css).toMatch(/@media \(min-width: 700px\)[\s\S]*?\.work-caption-long \{[^}]*display:\s*block/);
   });
 });
 
 describe("chapter placement on the field", () => {
-  test("Open Source stacks the lifetime figure in the band; the strip is full", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.sa \.top \{[^}]*grid-column:\s*measure-start \/ field-end/);
-    expect(css).toMatch(/\.sa \.top \{[^}]*flex-direction:\s*column/);
-    expect(css).toMatch(/\.sa \.figure \{[^}]*text-align:\s*right/);
-    expect(css).toMatch(/\.sa \.strip \{[^}]*grid-column:\s*measure-start \/ field-end/);
+  test("Open Source stacks the lifetime figure, then the counters, then streaks", () => {
+    expect(css).toMatch(/\.lifetime-block \{[^}]*text-align:\s*end/);
+    expect(css).toMatch(/@media \(max-width: 699px\)[\s\S]*?\.lifetime-block \{[^}]*text-align:\s*start/);
     const ossSection = html.slice(
       html.indexOf('id="oss"'),
       html.indexOf('id="method"'),
     );
-    // The lifetime npm figure stays in-band; the 30-day figure is gone.
-    expect(ossSection.match(/class="count-up figure"/g) ?? []).toHaveLength(1);
-    expect(ossSection.indexOf('class="top"')).toBeLessThan(
-      ossSection.indexOf('class="strip"'),
+    // The lifetime npm figure stays singular; the 30-day figure is gone.
+    expect(ossSection.match(/class="count-up lifetime-figure"/g) ?? []).toHaveLength(1);
+    expect(ossSection.indexOf('class="lifetime-block"')).toBeLessThan(
+      ossSection.indexOf('class="counters-strip"'),
+    );
+    expect(ossSection.indexOf('class="counters-strip"')).toBeLessThan(
+      ossSection.indexOf('class="streaks"'),
     );
   });
 
-  test("Approach puts prose at measure, spec flush right, facts full", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.ma \.prose \{[^}]*grid-column:\s*measure-start \/ aside-start/);
-    expect(css).toMatch(/\.ma \.spec \{[^}]*grid-column:\s*aside-start \/ field-end/);
-    expect(css).toMatch(/\.ma \.facts \{[^}]*grid-column:\s*measure-start \/ field-end/);
-    expect(css).toMatch(/\.ma \.dl \{[^}]*grid-column:\s*measure-start \/ field-end/);
+  test("Approach puts prose first, then facts, spec list and readouts", () => {
     const method = html.slice(html.indexOf('id="method"'), html.indexOf('id="contact"'));
-    const body = method.slice(method.indexOf('<div class="v-body ma">'));
-    expect(body.indexOf('class="prose"')).toBeLessThan(body.indexOf('class="facts"'));
-    expect(body).toMatch(/<\/div><div class="facts">/);
+    expect(method.indexOf('class="method-prose"')).toBeLessThan(method.indexOf('class="facts-line"'));
+    expect(method.indexOf('class="facts-line"')).toBeLessThan(method.indexOf('class="spec-list"'));
+    expect(method.indexOf('class="spec-list"')).toBeLessThan(method.indexOf('class="readouts"'));
+    expect(css).toMatch(/\.spec-list \{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\) minmax\(0,\s*2fr\)/);
   });
 
-  test("Contact asks and mails at measure; the aside carries the next step", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.ca \.line \{[^}]*grid-column:\s*measure-start \/ aside-start/);
-    expect(css).toMatch(/\.ca \.mail \{[^}]*grid-column:\s*measure-start \/ aside-start/);
-    const contact = html.slice(html.indexOf('id="contact"'));
+  test("Contact asks and mails full-width; the next step follows the email", () => {
+    const contact = html.slice(html.indexOf('id="contact"'), html.indexOf('<footer class="site-footer">'));
     expect(contact).not.toContain('class="next"');
-    expect(contact).toMatch(/<p class="chapter-margin">The address opens a message in your mail app\.<\/p>/);
+    expect(contact).toMatch(/<p class="contact-next-step">The address opens a message in your mail app\.<\/p>/);
+    expect(css).toMatch(/\.email-link \{[^}]*overflow-wrap:\s*anywhere/);
   });
 
-  test("the narrow field keeps both bands inside the field", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?\.sa \.top \{[^}]*grid-column:\s*measure-start \/ field-end/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?\.pc \.band \{[^}]*grid-column:\s*measure-start \/ field-end/);
-    expect(css).toContain(".ch-head > *,");
-    expect(css).toMatch(/\.ca \.line,[\s\S]*?grid-column:\s*measure-start \/ field-end/);
-    expect(css).toMatch(/\.chapter-margin \{[^}]*max-width:\s*none/);
+  test("the narrow field keeps headlines readable and the indent at zero", () => {
+    expect(css).toMatch(/@media \(max-width: 699px\)[\s\S]*?\.consequence,\s*\.consequence-lede \{[^}]*max-width:\s*none/);
+    expect(css).toMatch(/@media \(max-width: 699px\)[\s\S]*?\.chapter \{[^}]*padding-inline:\s*var\(--space-16\)/);
+    expect(css).toMatch(/@media \(max-width: 699px\)[\s\S]*?\.index-list \{[^}]*columns:\s*1/);
   });
 });
 
 describe("one-time motion", () => {
-  test("the cold read is armed after mount and reveals once", () => {
+  test("the cold read arms at 0.35, reveals on any sliver, and always lands", () => {
     const src = read("src/components/LedgerPage.tsx");
     expect(src).toContain('classList.add("is-armed")');
     expect(src).toContain('classList.add("is-shown")');
     expect(src).toContain("observer.disconnect()");
     expect(src).toContain("prefers-reduced-motion: reduce");
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.cold-read\.is-armed p \{[^}]*opacity:\s*0/);
-    expect(css).toMatch(/translateY\(8px\)/);
-    expect(css).toMatch(/\.cold-read\.is-armed\.is-shown p \{[^}]*transition:/);
-    expect(css).toMatch(/\.ch-coordinate \{[^}]*transition:\s*opacity var\(--motion-quick\)/);
-    expect(css).not.toMatch(/\.ch-coordinate \{[^}]*opacity:\s*0\.6/);
-    expect(css).toMatch(/\.chapter\.is-active \.ch-coordinate \{[^}]*opacity:\s*1/);
-    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.cold-read p,[\s\S]*?transition:\s*none/);
+    expect(src).toMatch(/threshold:\s*0[^}]*rootMargin:\s*"-10% 0px -10% 0px"/s);
+    expect(src).toContain("setTimeout(show, 1500)");
+    expect(src).toContain("0.95 * window.innerHeight");
+    expect(css).toMatch(/\.cold-read\.is-armed \{[^}]*opacity:\s*0\.35/);
+    expect(css).toMatch(/\.cold-read\.is-armed \{[^}]*transform:\s*translateY\(24px\) scale\(1\.03\)[^}]*transition:[^}]*var\(--motion-infall\)/);
+    expect(css).toMatch(/\.cold-read\.is-armed\.is-shown \{[^}]*opacity:\s*1[^}]*transform:\s*none/);
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.cold-read\.is-armed \{[^}]*opacity:\s*1[^}]*transform:\s*none/);
+    // Never fully invisible while armed: no opacity-0 armed state exists.
+    expect(css).not.toMatch(/\.cold-read\.is-armed \{[^}]*opacity:\s*0(?![\d.])/);
     // The prerendered DOM bakes `is-armed`; with scripting off the noscript
-    // override keeps the About beat in the static document.
-    expect(indexHtml).toContain(".cold-read.is-armed p{opacity:1!important;transform:none!important}");
+    // override keeps the beat in the static document.
+    expect(indexHtml).toContain(".cold-read.is-armed{opacity:1!important;transform:none!important}");
+  });
+
+  // W5b repair: the armed scale(1.03) on full-bleed chapters pushed
+  // their boxes past the viewport at every width (scrollWidth >
+  // innerWidth); the settle is translateY only now.
+  test("chapters settle once with the infall token, never per-frame loops", () => {
+    expect(css).toMatch(/\.chapter\.is-armed \{[^}]*transform:\s*translateY\(24px\)[^}]*transition:\s*transform var\(--motion-infall\)/);
+    expect(css).not.toMatch(/\.chapter\.is-armed \{[^}]*scale\(/);
+    expect(css).toMatch(/\.chapter\.is-armed\.is-settled \{[^}]*transform:\s*none/);
+    expect(css).not.toMatch(/@keyframes/);
   });
 });
 
@@ -923,227 +883,205 @@ describe("the space law", () => {
   test("DESIGN.md declares one scale and the proximity rules", () => {
     const design = read("DESIGN.md");
     expect(design).toContain("### Space law");
-    expect(design).toMatch(/4 \/ 8 \/ 12 \/ 16 \/ 24 \/ 32 \/ 48 \/ 64 \/ 96/);
-    expect(design).toContain("No gap above 96px inside a chapter");
+    expect(design).toMatch(/4 \/ 8 \/ 12 \/ 16 \/ 24 \/ 32 \/ 48 \/ 64 \/ 96 \/ 128 \//);
+    expect(design).toContain("orbital block padding");
   });
 
   test("chapter and group spacing comes from tokens", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.ch-head \{[^}]*padding-block:\s*var\(--space-64\) var\(--space-16\)/);
-    expect(css).toMatch(/\.v-body \{[^}]*padding-block:\s*var\(--space-32\) var\(--space-48\)/);
-    expect(css).toMatch(/\.wc \.tier-a \{[^}]*min-height:\s*48px[^}]*padding-block:\s*var\(--space-12\)/);
-    expect(css).toMatch(/\.pc \.node \+ \.node \{[^}]*margin-block-start:\s*var\(--space-24\)/);
-    expect(css).toMatch(/\.ca \.mail \{[^}]*margin-block-start:\s*var\(--space-24\)/);
+    expect(css).toMatch(/\.chapter \{[^}]*padding-block:\s*var\(--orbit-2\)/);
+    expect(css).toMatch(/\.chapter-head \{[^}]*margin-block-end:\s*var\(--space-48\)/);
+    expect(css).toMatch(/\.featured-row \{[^}]*padding-block:\s*var\(--space-24\)/);
+    expect(css).toMatch(/\.stream \{[^}]*gap:\s*var\(--space-48\)/);
+    expect(css).toMatch(/\.email-link \{[^}]*margin-block-start:\s*var\(--space-32\)/);
   });
 });
 
-describe("the quadrant pass", () => {
-  test("Work's head holds the outcome and the figure pair", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.pc \.ch-head > \.band \{[^}]*grid-column:\s*band-start \/ field-end/);
-    expect(css).toMatch(/\.pc \.ch-head > \.band \{[^}]*grid-row:\s*3 \/ span 2/);
-    const work = html.slice(html.indexOf('id="work"'), html.indexOf('class="v-body pc"'));
+describe("work placement", () => {
+  test("Work's head holds outcome, lede, then the figure pair", () => {
+    const work = html.slice(html.indexOf('id="work"'), html.indexOf('id="oss"'));
     expect(work).toContain('class="consequence"');
-    expect(work).toContain('class="band"');
+    expect(work).toContain('class="work-band"');
+    expect(work.indexOf('class="chapter-head"')).toBeLessThan(work.indexOf('class="consequence"'));
+    expect(css).toMatch(/\.consequence \{[^}]*max-width:\s*62%/);
   });
 
-  test("Open Source sets the two figures on one row at measure", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.sa \.top \{[^}]*grid-column:\s*aside-start \/ field-end[^}]*flex-direction:\s*row/);
-    expect(css).toMatch(/\.sa \.figure,\s*\.sa \.flabel \{[^}]*text-align:\s*left/);
+  test("Open Source sets the lifetime figure end-aligned above the streaks", () => {
+    expect(css).toMatch(/\.lifetime-figure \{[^}]*font-size:\s*var\(--text-figure\)/);
+    expect(css).toMatch(/\.lifetime-block \{[^}]*text-align:\s*end/);
   });
 
-  test("Approach spreads its three facts on one baseline", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.dl \{[^}]*justify-content:\s*space-between/);
-    expect(css).toMatch(/\.ma \.v-body \{[^}]*padding-block-end:\s*var\(--space-48\)/);
+  test("Approach spreads its three readouts on one baseline", () => {
+    expect(css).toMatch(/\.readouts \{[^}]*display:\s*flex[^}]*flex-wrap:\s*wrap/);
+    expect(css).toMatch(/\.credentials-list a \{[^}]*min-height:\s*44px/);
   });
 
   test("the phone band stacks and the dock is opaque", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/nav\.spine \{[^}]*background-color:\s*var\(--color-ground\)/);
-    expect(css).toMatch(/nav\.spine \{[^}]*border-block-start:\s*1px solid var\(--color-rule-strong\)/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?\.pc \.band \{[^}]*flex-direction:\s*column/);
-    expect(css).toMatch(/\.pc \.zero-seal \.seal-label \{[^}]*text-align:\s*left/);
+    expect(css).toMatch(/\.phone-dock \{[^}]*background-color:\s*var\(--color-ground\)[^}]*border-block-start:\s*1px solid var\(--color-rule-strong\)/);
+    expect(css).toMatch(/\.work-band \{[^}]*flex-wrap:\s*wrap/);
+    expect(css).toMatch(/\.disc \.disc-label \{[^}]*text-align:\s*center|\.disc \{[^}]*text-align:\s*center/);
   });
 });
 
-describe("the clear masthead and readable notes", () => {
-  test("the hero pays for the masthead without losing the fold", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.beat-one \{[^}]*min-height:\s*calc\(100vh - var\(--nav-height\)\)[^}]*padding-block-start:\s*var\(--nav-height\)/);
-    expect(css).toMatch(/\.beat-one \.hero-hud \{[^}]*min-height:\s*calc\(100vh - var\(--nav-height\) - var\(--nav-height\)\)/);
+describe("the clear rail and readable notes", () => {
+  test("the hero fills the viewport without losing the fold", () => {
+    expect(css).toMatch(/\.hero-stage \{[^}]*min-height:\s*100svh/);
+    expect(css).toMatch(/\.hero-plate \{[^}]*background-color:\s*var\(--plate\)/);
+    const tokens = read("src/styles/tokens.css");
+    expect(tokens).toContain("--plate: rgb(0 0 0 / 0.85)");
   });
 
-  test("notes read as blocks and can reach past the aside", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.chapter-margin \{[^}]*display:\s*block/);
-    expect(css).toMatch(/@media \(min-width: 1101px\)[\s\S]*?#oss \.chapter-margin,\s*#contact \.chapter-margin \{[^}]*width:\s*46ch/);
-    expect(css).not.toMatch(/#oss \.chapter-margin,\s*#contact \.chapter-margin \{[^}]*width:\s*\d+px/);
+  test("notes read as blocks in flow at every width", () => {
+    expect(css).toMatch(/\.coverage-footnote \{[^}]*font-family:\s*var\(--font-data\)/);
+    expect(css).not.toMatch(/\.coverage-footnote \{[^}]*display:\s*none/);
+    expect(css).not.toMatch(/\.debris-coordinate \{[^}]*display:\s*none/);
   });
 });
 
-describe("the restored nav and band pair", () => {
-  test("the masthead sits on the content axis with a word gap", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.lab-nav \.field \{[^}]*padding-inline-start:\s*calc\(var\(--gutter\) \+ var\(--index-rail\)\)/);
-    expect(css).toMatch(/@media \(min-width: 701px\)[\s\S]*?\.lab-nav \.links a \{\s*gap:\s*0\.4em/);
-    expect(css).toMatch(/\.lab-nav \.links a \{[^}]*min-height:\s*44px/);
+describe("the restored rail and band pair", () => {
+  test("the rail sits on the content axis with 44px targets", () => {
+    expect(css).toMatch(/\.site-rail \{[^}]*inset-inline-start:\s*0[^}]*width:\s*11rem/);
+    expect(css).toMatch(/\.rail-link \{[^}]*min-height:\s*44px/);
+    expect(css).toMatch(/@media \(min-width: 1100px\)[\s\S]*?main,\s*\.site-footer \{[^}]*margin-inline-start:\s*11rem/);
   });
 
-  test("the figure and seal are a pair at the field right", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/@media \(min-width: 1100px\) and \(max-width: 1600px\)[\s\S]*?\.pc \.band \{[^}]*grid-column:\s*band-start \/ field-end/);
-    expect(css).toMatch(/@media \(min-width: 1100px\) and \(max-width: 1600px\)[\s\S]*?\.pc \.band b \{[^}]*font-size:\s*clamp\(2rem, calc\(13\.2vw - 114px\), 7rem\)/);
+  test("the figure and disc are a pair in the band", () => {
+    expect(css).toMatch(/\.work-band \{[^}]*align-items:\s*center[^}]*gap:\s*var\(--space-48\)/);
+    expect(css).toMatch(/\.disc \{[^}]*width:\s*13rem[^}]*height:\s*13rem/);
   });
 
-  test("the tablet caption stays with the figure, not the band", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/@media \(max-width: 1099px\)[\s\S]*?\.pc \.band > div \{\s*display:\s*block/);
-    expect(css).toMatch(/@media \(max-width: 1099px\)[\s\S]*?\.pc \.band > div > span \{[^}]*white-space:\s*normal/);
+  test("captions stay with the figure at every width", () => {
+    expect(css).toMatch(/\.work-caption \{[^}]*display:\s*block/);
+    expect(css).toMatch(/\.work-figure \{[^}]*font-size:\s*var\(--text-figure\)/);
   });
 });
 
 describe("the breathing band", () => {
-  test("the desktop band gives the seal room inside the field", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/@media \(min-width: 1100px\) and \(max-width: 1600px\)[\s\S]*?\.pc \.zero-seal \{[^}]*min-width:\s*150px/);
+  test("the desktop band gives the disc room inside the field", () => {
+    expect(css).toMatch(/\.disc \{[^}]*width:\s*13rem[^}]*height:\s*13rem[^}]*padding:\s*var\(--space-24\)/);
+    expect(css).toMatch(/\.work-band \{[^}]*gap:\s*var\(--space-48\)/);
   });
 
-  test("the caption keeps the recovered form only on the native canvas", () => {
-    const css = read("src/styles/ledger.css");
-    expect(workBand[0].label).toContain("commits · ");
-    expect(workBand[0].labelLong).toContain("commits recovered · ");
-    expect(html).toContain(`class="band-caption">${workBand[0].label}</span>`);
-    expect(html).toContain(`class="band-caption-long">${workBand[0].labelLong}</span>`);
-    expect(css).toMatch(/\.pc \.band-caption-long \{\s*display:\s*none/);
-    expect(css).toMatch(/@media \(min-width: 2200px\)[\s\S]*?\.pc \.band-caption-long \{\s*display:\s*inline/);
-  });
-
-  test("the Work margin note is the short range by default", () => {
+  test("the Work margin renders short and long forms together", () => {
     expect(coordinates.work.margin).toBe("Xentra · 2023 – 2026");
     expect(coordinates.work.marginLong).toBe("Xentra · MAR 2023 – MAY 2026");
-    expect(html).toContain('class="margin-short">Xentra · 2023 – 2026');
-    expect(html).toContain('class="margin-long">Xentra · MAR 2023 – MAY 2026');
-    expect(read("src/styles/ledger.css")).toMatch(/#work \.chapter-margin \{[^}]*display:\s*block[^}]*max-width:\s*34ch/);
+    expect(html).toContain(`class="debris-sub">Xentra · 2023 – 2026 · Xentra · MAR 2023 – MAY 2026</p>`);
   });
 
   test("the phone dock has an end-of-document reserve", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?\.colophon \{[^}]*padding-block-end:\s*calc\(44px \+ env\(safe-area-inset-bottom\) \+ 5vh \+ var\(--space-16\)\)/);
+    expect(css).toMatch(/@media \(max-width: 699px\)[\s\S]*?\.site-footer \{[^}]*padding-block-end:\s*calc\(var\(--space-64\) \+ env\(safe-area-inset-bottom, 0px\)\)/);
   });
 });
 
 describe("the held navigation", () => {
-  test("the masthead sticks above the chapters and anchors clear it", () => {
-    const css = read("src/styles/ledger.css");
+  test("the rail is fixed clear of the chapters and anchors land clear", () => {
+    expect(css).toMatch(/\.site-rail \{[^}]*position:\s*fixed[^}]*z-index:\s*50/);
+    expect(css).toMatch(/\.site-rail \{[^}]*background-color:\s*var\(--color-ground\)/);
+    expect(css).toMatch(/\.chapter \{[^}]*scroll-margin-block-start:\s*var\(--space-64\)/);
     const tokens = read("src/styles/tokens.css");
-    expect(css).toMatch(/\.lab-nav \{[^}]*position:\s*sticky/);
-    expect(css).toMatch(/\.lab-nav \{[^}]*z-index:\s*20/);
-    expect(css).toMatch(/\.lab-nav \{[^}]*background-color:\s*var\(--color-ground\)/);
-    expect(css).toMatch(/\.chapter \{[^}]*scroll-margin-block-start:\s*calc\(var\(--nav-height\) \+ var\(--space-4\)\)/);
-    expect(tokens).toMatch(/--nav-height:\s*2\.75rem/);
+    expect(tokens).not.toContain("--nav-height");
   });
 
   test("both navigations hold 44px targets and the dock names its chapter", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.lab-nav \.links a \{[^}]*min-height:\s*44px/);
-    expect(css).toMatch(/nav\.spine a \{[^}]*min-width:\s*44px/);
-    expect(css).toMatch(/padding-block-end:\s*env\(safe-area-inset-bottom\)/);
-    expect(css).toMatch(/aria-current="true"\] span \{[^}]*text-decoration:\s*underline/);
-    expect(css).toMatch(/@media \(max-width: 359px\)[\s\S]*?\.lab-nav \.links a \{[^}]*font-size:\s*0\.625rem/);
-    const spine = html.match(/<nav class="spine"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    expect(css).toMatch(/\.rail-link \{[^}]*min-height:\s*44px/);
+    expect(css).toMatch(/\.dock-link \{[^}]*min-height:\s*44px/);
+    expect(css).toMatch(/\.phone-dock \{[^}]*padding-block-end:\s*env\(safe-area-inset-bottom, 0px\)/);
+    const dock = html.match(/<nav class="phone-dock"[\s\S]*?<\/nav>/)?.[0] ?? "";
     for (const [id, num, label] of [
       ["work", "01", "Work"], ["oss", "02", "Open Source"],
       ["method", "03", "Approach"], ["contact", "04", "Contact"],
     ]) {
-      expect(spine).toContain(`href="#${id}"`);
-      expect(spine).toContain(`aria-label="${num} — ${label}"`);
+      expect(dock).toContain(`href="#${id}"`);
+      expect(dock).toContain(`aria-label="${num} — ${label}"`);
+      // Visible NN + label targets, never dots-only.
+      expect(dock).toContain(`<span aria-hidden="true">${num}</span>`);
     }
+    expect(dock).toContain("Method");
   });
 });
 
-describe("the phone spine", () => {
-  test("one fixed spine carries 01-04 with a single active item", () => {
-    expect(html.match(/<nav class="spine" aria-label="Chapters, phone">/g) ?? []).toHaveLength(1);
-    const spine = html.match(/<nav class="spine"[\s\S]*?<\/nav>/)?.[0] ?? "";
-    expect(spine.match(/href="#[a-z]+"/g) ?? []).toHaveLength(4);
-    expect(spine.match(/aria-current="true"/g) ?? []).toHaveLength(1);
+describe("the phone dock", () => {
+  // W5b repair: the dock gained a "00 Top" -> #horizon return link
+  // (the rail brand is hidden on phone), and no item is current at
+  // the horizon, so the count is 5 hrefs and 0 aria-current.
+  test("one fixed dock carries 00 top plus 01-04 with no active item at the horizon", () => {
+    expect(html.match(/<nav class="phone-dock" aria-label="Chapters, phone">/g) ?? []).toHaveLength(1);
+    const dock = html.match(/<nav class="phone-dock"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    expect(dock.match(/href="#[a-z]+"/g) ?? []).toHaveLength(5);
+    expect(dock).toContain('href="#horizon"');
+    expect(dock.match(/aria-current="true"/g) ?? []).toHaveLength(0);
     for (const [id, num] of [
       ["work", "01"], ["oss", "02"],
       ["method", "03"], ["contact", "04"],
     ]) {
-      expect(spine).toContain(`href="#${id}"`);
-      expect(spine).toContain(`<span>${num}</span>`);
+      expect(dock).toContain(`href="#${id}"`);
+      expect(dock).toContain(`<span aria-hidden="true">${num}</span>`);
     }
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/nav\.spine \{[^}]*display:\s*none/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?nav\.spine \{[^}]*position:\s*fixed/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?nav\.spine \{[^}]*flex-direction:\s*row/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?nav\.spine \{[^}]*left:\s*0/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?nav\.spine \{[^}]*right:\s*0/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?nav\.spine \{[^}]*bottom:\s*0/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?nav\.spine \{[^}]*justify-content:\s*center/);
-    expect(css).not.toMatch(/nav\.spine \{[^}]*translateX\(-50%\)/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?nav\.spine \{[^}]*top:\s*auto/);
-    expect(css).toMatch(/nav\.spine a \{[^}]*width:\s*44px/);
-    expect(css).toMatch(/nav\.spine a \{[^}]*height:\s*44px/);
-    expect(css).toMatch(/\.spine a \{[^}]*transition:\s*color var\(--motion-quick\)/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?--index-rail:\s*12vw/);
-    expect(css).toMatch(/\.hero-hud \{[^}]*padding-inline-start:\s*calc\(var\(--gutter\) \+ var\(--index-rail\)\)/);
-    expect(css).toMatch(/\.lab-nav \.links a span\s*\{[^}]*display:\s*none/);
+    expect(css).toMatch(/\.phone-dock \{[^}]*display:\s*none/);
+    expect(css).toMatch(/@media \(max-width: 699px\)[\s\S]*?\.phone-dock \{[^}]*display:\s*block/);
+    expect(css).toMatch(/\.phone-dock \{[^}]*inset-inline:\s*0[^}]*inset-block-end:\s*0/);
+    expect(css).toMatch(/\.dock-link \{[^}]*min-height:\s*44px[^}]*transition:\s*color var\(--motion-hover\)/);
+    expect(css).toMatch(/\.phone-dock \.dock-links \{[^}]*display:\s*flex/);
   });
 });
 
 describe("the stripped floor", () => {
-  test("index.html preloads the three shipped cuts and carries no theme law", () => {
+  test("index.html preloads the one Archivo cut and carries no theme law", () => {
     expect(indexHtml).not.toContain("data-theme");
-    expect(indexHtml).toContain('<meta name="theme-color" content="#0E100E" />');
-    expect(indexHtml.match(/rel="preload"/g) ?? []).toHaveLength(3);
-    expect(indexHtml).toContain('href="/fonts/libre-bodoni-latin-var.woff2"');
-    expect(indexHtml).toContain('href="/fonts/newsreader-latin-var.woff2"');
+    expect(indexHtml).toContain('<meta name="theme-color" content="#000000" />');
+    expect(indexHtml.match(/rel="preload"/g) ?? []).toHaveLength(1);
+    expect(indexHtml).toContain('href="/fonts/archivo-latin-var.woff2"');
+    expect(indexHtml).not.toContain('href="/fonts/newsreader-latin-var.woff2"');
+    expect(indexHtml).not.toContain('href="/fonts/libre-bodoni-latin-var.woff2"');
     expect(indexHtml).toContain('as="font"');
     expect(indexHtml).toContain("crossorigin");
     expect(indexHtml).toContain("<title>Nathaniel Nikolai Ladero — AI Forward Engineer</title>");
   });
 
-  test("tokens carry the committed palette, space scale and motion", () => {
+  test("tokens carry the committed Event Horizon palette, space scale and motion", () => {
     const tokens = read("src/styles/tokens.css");
     for (const [name, hex] of Object.entries({
-      ground: "#0E100E", ink: "#EDE8DC", "ink-muted": "#AAA294",
-      signal: "#D98A5B", "on-signal": "#1C140E", measure: "#8FA98F",
-      selection: "#D98A5B28",
+      ground: "#000000", ink: "#F2EFE9", "ink-muted": "#B8B2A7",
+      signal: "#FFB37A", "on-signal": "#000000", measure: "#7FB8E8",
+      "photon-bright": "#FFD9B0", rule: "#59595F", "rule-strong": "#6B6B72",
     })) {
       expect(tokens).toContain(`--color-${name}: ${hex}`);
     }
+    expect(tokens).not.toContain("--color-selection");
+    expect(tokens).not.toContain("--color-witness");
     expect(tokens).toContain("@theme static");
-    for (const step of [0, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128]) {
+    for (const step of [0, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192]) {
       expect(tokens).toContain(`--space-${step}:`);
     }
-    expect(tokens).toContain("--motion-quick: 140ms");
-    expect(tokens).toContain("--motion-base: 280ms");
-    expect(tokens).toContain("--radius-none: 0px");
+    expect(tokens).toContain("--motion-infall: 480ms cubic-bezier(0.22, 1, 0.36, 1)");
+    expect(tokens).toContain("--motion-hover: 180ms ease-out");
+    expect(tokens).not.toContain("--motion-quick");
+    expect(tokens).not.toContain("--motion-base");
+    expect(tokens).not.toContain("--radius-none");
     expect(tokens).not.toMatch(/color-scheme\s*:/);
+    // Radius law lives in the components: 0 default, disc/dot 50%, heat 2px.
+    expect(css).toMatch(/\.disc \{[^}]*border-radius:\s*50%/);
+    expect(css).toMatch(/\.rail-link::before \{[^}]*border-radius:\s*50%/);
+    expect(css).toMatch(/\.heat-cell \{[^}]*border-radius:\s*2px/);
   });
 
-  test("the base ground reads tokens and writes no color literal", () => {
+  test("the base ground reads tokens; focus and selection carry the dual ring", () => {
     const base = read("src/styles/base.css");
     expect(base).toContain("background-color: var(--color-ground)");
     expect(base).toContain("font-family: var(--font-text)");
     expect(base).toContain(":focus-visible");
-    expect(base).toContain("color-mix(in srgb, var(--color-ink-muted)");
+    expect(base).toMatch(/box-shadow:\s*0 0 0 5px var\(--color-photon-bright\),\s*0 0 0 7px #000000/);
+    expect(base).toMatch(/@media \(forced-colors: active\)[\s\S]*?outline:\s*3px solid Highlight/);
     expect(base).toContain("::selection");
-    expect(base).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+    expect(base).toMatch(/::selection \{[^}]*color-mix\(in srgb, var\(--color-signal\) 28%/);
+    expect(base).toMatch(/::selection \{[^}]*color:\s*var\(--color-photon-bright\)/);
   });
 
   test("display, text and data fonts ship with their licences", () => {
     const dir = resolve(root, "public/fonts");
     const faces = [
-      "libre-bodoni-latin-var.woff2",
-      "newsreader-latin-var.woff2",
-      "ibm-plex-mono-400-latin.woff2",
-      "ibm-plex-mono-500-latin.woff2",
-      "ibm-plex-mono-600-latin.woff2",
+      "archivo-latin-var.woff2",
+      "source-serif-4-latin-var.woff2",
+      "jetbrains-mono-latin-var.woff2",
     ];
     for (const face of faces) {
       const file = readFileSync(resolve(dir, face));
@@ -1151,13 +1089,24 @@ describe("the stripped floor", () => {
       expect(file.length, face).toBeGreaterThan(1000);
     }
     for (const licence of [
+      "OFL-Archivo.txt",
+      "OFL-SourceSerif4.txt",
+      "OFL-JetBrainsMono.txt",
+    ]) {
+      expect(readFileSync(resolve(dir, licence), "utf8")).toContain(
+        "SIL Open Font License",
+      );
+    }
+    // The retired faces and licences are gone, not carried alongside.
+    for (const gone of [
+      "libre-bodoni-latin-var.woff2",
+      "newsreader-latin-var.woff2",
+      "ibm-plex-mono-400-latin.woff2",
       "OFL-Libre-Bodoni.txt",
       "OFL-Newsreader.txt",
       "OFL-IBM-Plex-Mono.txt",
     ]) {
-      expect(readFileSync(resolve(dir, licence), "utf8")).toContain(
-        "SIL OPEN FONT LICENSE",
-      );
+      expect(existsSync(resolve(dir, gone)), gone).toBe(false);
     }
     expect(existsSync(resolve(root, "public/horizon-a-desktop.mp4"))).toBe(false);
     expect(existsSync(resolve(root, "src/lib/blackhole/renderer.ts"))).toBe(true);
@@ -1165,32 +1114,33 @@ describe("the stripped floor", () => {
     expect(existsSync(resolve(root, "src/components/HorizonVideo.tsx"))).toBe(true);
   });
 
-  test("the hero is still-first and the video is opt-in", () => {
-    expect(html.match(/class="horizon-media horizon-still/g) ?? []).toHaveLength(2);
+  test("the hero is still-first with one responsive poster; the video is opt-in", () => {
+    expect(html.match(/class="horizon-media horizon-still"/g) ?? []).toHaveLength(1);
     expect(html).toContain('src="/horizon-poster-desktop.webp"');
-    expect(html).toContain('src="/horizon-poster-phone.webp"');
-    expect(html.match(/loading="eager"/g) ?? []).toHaveLength(2);
-    // React hoists two matching image preloads, so two stills emit four marks.
-    expect(html.match(/fetchPriority="high"/g) ?? []).toHaveLength(4);
-    expect(html.match(/<img[^>]*fetchPriority="high"/g) ?? []).toHaveLength(2);
+    expect(html).toContain("/horizon-poster-phone.webp 1080w");
+    expect(html).toContain('sizes="100vw"');
+    expect(html).toContain('width="2560" height="1440"');
+    expect(html).not.toContain('width="1080" height="1920"');
+    expect(html.match(/loading="eager"/g) ?? []).toHaveLength(1);
+    // React hoists the matching image preload, so one still emits two marks.
+    expect(html.match(/<img[^>]*fetchPriority="high"/g) ?? []).toHaveLength(1);
+    expect(html.match(/fetchPriority="high"/g) ?? []).toHaveLength(2);
     expect(html).toContain("<video");
     expect(html).toContain("/horizon-desktop.webm");
     expect(html).toContain("/horizon-desktop.mp4");
-    expect(html).toContain("/horizon-phone.webm");
-    expect(html.match(/preload="none"/g) ?? []).toHaveLength(2);
-    expect(html.match(/<video[^>]*tabindex="-1"/g) ?? []).toHaveLength(2);
-    expect(html).toContain('width="2560" height="1440"');
-    expect(html).toContain('width="1080" height="1920"');
+    expect(html).not.toContain("/horizon-phone.webm");
+    expect(html).not.toContain("/horizon-phone.mp4");
+    expect(html.match(/preload="none"/g) ?? []).toHaveLength(1);
+    expect(html.match(/<video[^>]*tabindex="-1"/g) ?? []).toHaveLength(1);
     const posterAlts = [...html.matchAll(/horizon-still[^>]*alt="([^"]*)"/g)].map(
       (match) => match[1],
     );
-    expect(posterAlts).toHaveLength(2);
+    expect(posterAlts).toHaveLength(1);
     expect(posterAlts[0]).not.toBe("");
-    expect(posterAlts[1]).toBe(posterAlts[0]);
     expect(html).not.toMatch(/<video[^>]*\bposter=/);
     const media = read("src/components/HorizonVideo.tsx");
     expect(html).not.toMatch(/<video[^>]*\bautoPlay\b/);
-    expect(media).toContain("inactive?.pause()");
+    expect(media).toContain("active.pause()");
     for (const token of [
       "(pointer: fine)", "(min-width: 1100px)",
       "(prefers-reduced-motion: no-preference)", "saveData",
@@ -1198,19 +1148,13 @@ describe("the stripped floor", () => {
     ]) {
       expect(media).toContain(token);
     }
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.horizon-still \{[^}]*display:\s*block/);
-    // At 1440 the phone still must stay hidden: its display:none rule has to
-    // come after the still rule, since the phone <img> carries both classes.
-    expect(css.indexOf(".horizon-still {")).toBeLessThan(
-      css.indexOf(".horizon-phone {"),
-    );
-    expect(css).toMatch(/video\.horizon-media \{[^}]*opacity:\s*0/);
-    expect(css).toMatch(/video\.horizon-media\.is-playing \{[^}]*opacity:\s*1/);
-    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?video\.horizon-media \{[^}]*display:\s*none/);
+    expect(css).toMatch(/\.horizon-media \{[^}]*position:\s*absolute[^}]*inset:\s*0/);
+    expect(css).toMatch(/\.horizon-video \{[^}]*opacity:\s*0[^}]*transition:\s*opacity var\(--motion-infall\)/);
+    expect(css).toMatch(/\.horizon-video\.is-playing \{[^}]*opacity:\s*1/);
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.horizon-video \{[^}]*display:\s*none/);
     for (const asset of [
-      "horizon-desktop.webm", "horizon-desktop.mp4", "horizon-phone.webm",
-      "horizon-phone.mp4", "horizon-poster-desktop.webp", "horizon-poster-phone.webp",
+      "horizon-desktop.webm", "horizon-desktop.mp4",
+      "horizon-poster-desktop.webp", "horizon-poster-phone.webp",
     ]) {
       expect(existsSync(resolve(root, `public/${asset}`))).toBe(true);
     }
@@ -1230,9 +1174,11 @@ describe("the stripped floor", () => {
     expect(indexHtml).toContain('href="/favicon.ico"');
   });
 
-  test("the hero has two beats and one stacked name block", () => {
-    expect(html).toContain('class="beat beat-one"');
-    expect(html).toContain('class="beat beat-cold"');
+  test("the hero has a plate stage and one stacked name block", () => {
+    expect(html).toContain('class="hero-stage"');
+    expect(html).toContain('class="hero-plate"');
+    expect(html).toContain('class="cold-beat"');
+    expect(html).toContain("Event horizon / portfolio / 2026");
     for (const line of coldRead) expect(html).toContain(line);
     expect(html.match(/class="name-line"/g) ?? []).toHaveLength(2);
     expect(html).toContain('<span class="name-line">Nathaniel</span>');
@@ -1240,12 +1186,14 @@ describe("the stripped floor", () => {
     expect(html).not.toContain('class="name-first"');
     expect(html).not.toContain('class="name-last"');
     expect(html).not.toContain("Nathaniel Nikolai</span>");
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.hero-hud \{[^}]*padding-inline-start:\s*calc\(var\(--gutter\) \+ var\(--index-rail\)\)/);
-    expect(css).toMatch(/\.hud-role > p \{[^}]*margin-inline-start:\s*auto/);
-    expect(css).toMatch(/#hero-name \.name-line \{[^}]*display:\s*block/);
+    // W5b repair: 62ch (at body size) was far narrower than the
+    // display name at --text-display, wrapping it mid-word above
+    // the hero; the plate now sizes to the name line capped by the
+    // gutter pair.
+    expect(css).toMatch(/\.hero-plate \{[^}]*inset-inline-start:\s*var\(--gutter\)[^}]*max-width:\s*min\(70rem/);
+    expect(css).toMatch(/\.hero-name \.name-line \{[^}]*display:\s*block/);
     expect(css).not.toMatch(/\.name-last/);
-    expect(css).not.toMatch(/left:\s*53%/);
+    expect(css).toMatch(/\.debris-data \{[^}]*font-family:\s*var\(--font-data\)/);
   });
 
   test("only the hero display shortens; the legal name stays everywhere else", () => {
@@ -1255,11 +1203,13 @@ describe("the stripped floor", () => {
     for (const meta of [
       'property="og:title" content="Nathaniel Nikolai Ladero',
       'name="twitter:title" content="Nathaniel Nikolai Ladero',
-      'property="og:image:alt" content="Deep Field Ledger card for Nathaniel Nikolai Ladero',
-      'name="twitter:image:alt" content="Deep Field Ledger card for Nathaniel Nikolai Ladero',
+      'property="og:image:alt" content="Event-horizon card for Nathaniel Nikolai Ladero',
+      'name="twitter:image:alt" content="Event-horizon card for Nathaniel Nikolai Ladero',
     ]) {
       expect(indexHtml).toContain(meta);
     }
+    expect(indexHtml).not.toContain("Deep Field Ledger");
+    expect(indexHtml).not.toContain("Bodoni");
     const ld = JSON.parse(indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
     expect(ld.name).toBe("Nathaniel Nikolai Ladero");
     expect(ld.email).toMatch(/^mailto:/);
@@ -1268,62 +1218,57 @@ describe("the stripped floor", () => {
     expect(src).toMatch(/document\.title =\s*`\$\{name\}/);
   });
 
-  test("only the witness rotates; there is no runtime field loop", () => {
+  test("nothing rotates; there is no runtime field loop", () => {
     const sources = [
       "src/components/LedgerPage.tsx",
       "src/components/Instruments.tsx",
       "src/styles/base.css",
-      "src/styles/ledger.css",
+      "src/styles/horizon.css",
+      "src/styles/chapters.css",
       "src/styles/tokens.css",
     ];
-    const css = read("src/styles/ledger.css");
-    expect(css.match(/@keyframes/g) ?? []).toHaveLength(2);
-    expect(css.replace(/@keyframes witness-(spin|spin-reverse)/g, "")).not.toMatch(/@keyframes/);
+    expect(css.match(/@keyframes/g) ?? []).toHaveLength(0);
+    expect(css).not.toContain("240s");
+    expect(css).not.toContain("witness");
     for (const source of sources) {
       const text = read(source);
-      expect(text).not.toMatch(/data-reveal|data-motion|requestAnimationFrame/);
+      expect(text, source).not.toMatch(/data-reveal|data-motion/);
     }
     expect(existsSync(resolve(root, "src/components/PointField.tsx"))).toBe(false);
+    expect(existsSync(resolve(root, "src/components/WitnessMark.tsx"))).toBe(false);
     expect(existsSync(resolve(root, "src/content/field.ts"))).toBe(false);
+    expect(html).not.toContain("witness");
   });
 
-  test("the witness mark is the one stilled ornament", () => {
-    expect(html.match(/class="witness /g) ?? []).toHaveLength(4);
-    expect(html).toContain('class="witness witness-hero"');
-    expect(html).toContain('class="witness witness-cold"');
-    expect(html).toContain('class="witness witness-contact"');
-    expect(html).toContain('class="witness witness-footer"');
-    expect(html.match(/<circle /g) ?? []).toHaveLength(20);
-    expect(html.match(/class="witness-outer"/g) ?? []).toHaveLength(4);
-    expect(html.match(/class="witness-inner"/g) ?? []).toHaveLength(4);
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/\.witness circle \{[^}]*stroke:\s*currentColor/);
-    expect(css).toMatch(/\.witness \{[^}]*color:\s*var\(--color-witness\)/);
-    expect(css).toMatch(/\.witness-outer \{[^}]*witness-spin 240s linear infinite/);
-    expect(css).toMatch(/\.witness-inner \{[^}]*witness-spin-reverse 240s linear infinite/);
-    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.witness-outer,[\s\S]*?animation:\s*none/);
+  test("the proof rows survive as stream data, not ornament", () => {
+    // Every proof figure renders as real text: stream stamps + disc.
+    for (const row of proofRows) {
+      expect(html).toContain(row.figure);
+    }
+    expect(html).toContain(`<span class="disc-figure">${workBand[1].figure}</span>`);
+    expect(html).toContain(`<span class="disc-label">${workBand[1].label}</span>`);
+    expect(html).not.toContain('class="witness ');
+    expect(css).not.toContain("--color-witness");
   });
 });
 
 describe("the lead's pixel-pass residuals", () => {
-  test("stacked tier-B rows keep the inline separator", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/@media \(max-width: 1099px\)[\s\S]*?\.wc \.b-meta::before \{[^}]*content:\s*" · "/);
+  test("index rows keep the inline separator in the main text", () => {
+    expect(html).toContain(` · ${indexRows[0]!.claim}`);
+    expect(css).toMatch(/\.index-row \.index-meta \{[^}]*white-space:\s*nowrap/);
   });
 
-  test("the stacked Work node fills the field", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/@media \(max-width: 1099px\)[\s\S]*?\.pc \.tex \{\s*max-width:\s*none/);
+  test("the stacked Work headline fills the field on phone", () => {
+    expect(css).toMatch(/@media \(max-width: 699px\)[\s\S]*?\.consequence,\s*\.consequence-lede \{[^}]*max-width:\s*none/);
   });
 
-  test("the Work commit label stays on one line at native", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/@media \(min-width: 2200px\)[\s\S]*?\.pc \.band > div > span \{[^}]*white-space:\s*nowrap/);
+  test("package values stay on one line at every width", () => {
+    expect(css).toMatch(/\.streak \.pval \{[^}]*white-space:\s*nowrap/);
   });
 
   test("the Open Source margin keeps the measured date whole and names the coverage gap", () => {
     expect(coordinates.oss.date).toBe(probe.measuredAt);
-    expect(coordinates.oss.margin).toContain(`measured ${probe.measuredAt.replace(/-/g, "\u2011")}`);
+    expect(coordinates.oss.margin).toContain(`measured ${probe.measuredAt.replace(/-/g, "‑")}`);
     expect(coordinates.oss.margin).not.toContain(probe.measuredAt);
     expect(coordinates.oss.margin).toContain(
       `${probe.publishedRepos} published, ${featuredRows.length + indexRows.length} shown`,
@@ -1336,45 +1281,35 @@ describe("the lead's pixel-pass residuals", () => {
     expect(html).toContain(signal.snapshotDate);
   });
 
-  test("the phone hero keeps the field gutter on its right edge", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).not.toMatch(/\.hero-hud \{[^}]*padding-inline-end:/);
+  test("the phone hero plate keeps the field gutter on its edges", () => {
+    expect(css).toMatch(/@media \(max-width: 699px\)[\s\S]*?\.hero-plate \{[^}]*inset-inline:\s*var\(--space-16\)[^}]*max-width:\s*none/);
   });
 });
 
 describe("the lead's hand-pass tablet faults", () => {
-  test("the tablet band spans the measure and its children can shrink", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/@media \(max-width: 1099px\)[\s\S]*?\.pc \.band \{[^}]*grid-column:\s*measure-start \/ field-end/);
-    expect(css).toMatch(/@media \(max-width: 1099px\)[\s\S]*?\.pc \.band > \* \{[^}]*min-width:\s*0/);
-    expect(css).toMatch(/@media \(max-width: 1099px\)[\s\S]*?\.pc \.band b,\s*\.zero-seal \.seal-zero \{[^}]*font-size:\s*clamp\(/);
+  test("tablet grids can shrink instead of overflowing", () => {
+    expect(css).toMatch(/\.streak \{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\) minmax\(0,\s*2fr\) auto/);
+    expect(css).toMatch(/\.spec-list \{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\) minmax\(0,\s*2fr\)/);
+    expect(css).toMatch(/\.work-band \{[^}]*flex-wrap:\s*wrap/);
   });
 
-  test("coordinate value and date are indivisible tokens", () => {
-    const css = read("src/styles/ledger.css");
-    expect(html.match(/class="coord-value"/g) ?? []).toHaveLength(4);
+  test("coordinate lines are single derived strings, dated only where sourced", () => {
+    expect(html.match(/class="debris-coordinate"/g) ?? []).toHaveLength(4);
     const dated = ORDER.filter((id) => coordinates[id].date !== "");
     expect(dated).toEqual(["work", "oss"]);
-    expect(html.match(/class="coord-date"/g) ?? []).toHaveLength(dated.length);
     for (const id of ORDER) {
       if (coordinates[id].date) continue;
       const at = html.indexOf(`id="${id}"`);
       const next = html.indexOf('<section id="', at + 8);
       const section = html.slice(at, next === -1 ? undefined : next);
-      const head = section.slice(
-        section.indexOf('<span class="ch-coordinate">'),
-        section.indexOf("<h2"),
-      );
-      expect(head.replace(/<[^>]+>/g, "")).not.toMatch(/ \/$/);
-      expect(section).not.toContain('class="coord-date"');
+      const line = section.match(/<p class="debris-coordinate">([\s\S]*?)<\/p>/)?.[1] ?? "";
+      expect(line.replace(/<[^>]+>/g, "")).not.toMatch(/ \/$/);
     }
-    expect(css).toMatch(/\.coord-value,\s*\.coord-date \{[^}]*white-space:\s*nowrap/);
   });
 
-  test("the phone role block runs to the field right and stays left-aligned", () => {
-    const css = read("src/styles/ledger.css");
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?\.hud-role \{[^}]*justify-self:\s*stretch/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?\.hud-role > p \{[^}]*margin-inline-start:\s*0[^}]*max-width:\s*none/);
-    expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*?\.hud-role,[\s\S]*?text-align:\s*left/);
+  test("the phone debris stack runs full-width inside the plate", () => {
+    expect(css).toMatch(/@media \(max-width: 699px\)[\s\S]*?\.hero-plate \{[^}]*inset-inline:\s*var\(--space-16\)/);
+    expect(css).toMatch(/\.debris-stack \{[^}]*display:\s*grid/);
+    expect(css).toMatch(/\.hero-name \{[^}]*font-stretch:\s*125%/);
   });
 });
