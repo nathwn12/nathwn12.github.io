@@ -136,9 +136,10 @@
     --ground:#000; --ink:#F2EFE9; --muted:#B8B2A7; --signal:#FFB37A; --measure:#7FB8E8;
     --rule:#59595F; --strong:#8A8A91; --bw:2px solid var(--ink); --bw3:3px solid var(--ink);
     --disp:"Archivo",sans-serif; --serif:"Source Serif 4",serif; --mono:"JetBrains Mono",monospace;
+    --nav-h:34px;
   }
   * { box-sizing:border-box; border-radius:0 !important; }
-  html { color-scheme:dark; scrollbar-gutter:stable; scroll-behavior:smooth; scroll-padding-block-start:76px; }
+  html { color-scheme:dark; scrollbar-gutter:stable; scroll-behavior:smooth; scroll-padding-block-start:var(--nav-h); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
   body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--serif); font-size:1.0625rem; line-height:1.5; -webkit-font-smoothing:antialiased; }
   ::selection { background:var(--signal); color:#000; }
@@ -150,35 +151,36 @@
   #progress { position:fixed; inset-block-start:0; inset-inline-start:0; z-index:60; inline-size:100%; block-size:4px; background:var(--signal); transform:scaleX(0); transform-origin:0 50%; }
 
   /* Top bar: flush cells */
-  .topbar { position:sticky; top:4px; z-index:50; display:flex; align-items:stretch; background:var(--ground); border-block-end:var(--bw3); }
-  .brand { display:flex; align-items:center; padding:10px 20px; border-inline-end:var(--bw); font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:1.75rem; line-height:1; text-decoration:none; }
+  .topbar { position:sticky; top:0; z-index:50; display:flex; align-items:stretch; height:var(--nav-h); background:var(--ground); border-block-end:var(--bw3); }
+  .brand { display:flex; align-items:center; padding:0 14px; border-inline-end:var(--bw); font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:1.15rem; line-height:1; text-decoration:none; }
   .brand:hover { background:var(--ink); color:#000; }
   .brand i { font-style:normal; color:var(--signal); }
   .brand:hover i { color:#000; }
   nav.chapters { display:flex; flex:1; min-width:0; }
-  nav.chapters a { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:14px 8px; border-inline-start:1px solid var(--strong); text-decoration:none; font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; text-align:center; }
+  nav.chapters a { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:7px; min-height:0; height:100%; padding:0 8px; border-inline-start:1px solid var(--strong); text-decoration:none; font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; text-align:center; }
   nav.chapters a b { color:var(--signal); font-weight:600; }
   nav.chapters a:hover b { color:#000; }
   nav.chapters a[aria-current="true"] { background:var(--signal); color:#000; }
   nav.chapters a[aria-current="true"] b { color:#000; }
 
   /* Hero */
-  .hero-strip { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; padding:10px 20px; border-block-end:1px solid var(--strong); color:var(--signal); }
-  .hero-pic { display:block; }
-  .hero-img { display:block; inline-size:100%; block-size:52svh; object-fit:cover; object-position:center 38%; border-block-end:var(--bw3); }
-  .hero-name { margin:0; padding:20px 20px 14px; font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:clamp(1.8rem,9vw,8.5rem); line-height:.92; letter-spacing:-.03em; text-transform:uppercase; border-block-end:var(--bw); overflow-wrap:break-word; }
+  .frontpage { display:flex; flex-direction:column; height:calc(100vh - var(--nav-h)); height:calc(100dvh - var(--nav-h)); overflow:hidden; border-block-end:var(--bw3); }
+  .hero-strip { display:flex; flex:none; flex-wrap:wrap; justify-content:space-between; gap:16px; padding:6px 20px; border-block-end:1px solid var(--strong); color:var(--signal); }
+  .hero-pic { display:block; flex:1 1 auto; min-height:0; overflow:hidden; }
+  .hero-img { display:block; inline-size:100%; block-size:100%; object-fit:cover; object-position:center 38%; border-block-end:var(--bw3); }
+  .hero-name { flex:none; margin:0; padding:12px 20px 8px; font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:min(clamp(1.8rem,9vw,8.5rem),13vh); font-size:min(clamp(1.8rem,9vw,8.5rem),13dvh); line-height:.92; letter-spacing:-.03em; text-transform:uppercase; border-block-end:var(--bw); overflow-wrap:break-word; }
   @supports (-webkit-text-stroke: 1px transparent) {
     .hero-name .out { color:transparent; -webkit-text-stroke:2.5px var(--ink); }
     .cold-head .out { color:transparent; -webkit-text-stroke:2px var(--signal); }
   }
   .hero-name .dot { color:var(--signal); -webkit-text-stroke:0; }
-  .hero-cells { display:grid; grid-template-columns:1.2fr .8fr 1.4fr; }
-  .hero-cells > * { padding:14px 20px; border-inline-end:1px solid var(--strong); margin:0; }
+  .hero-cells { display:grid; flex:none; grid-template-columns:1.2fr .8fr 1.4fr; }
+  .hero-cells > * { padding:10px 20px; border-inline-end:1px solid var(--strong); margin:0; }
   .hero-cells > *:last-child { border-inline-end:0; }
   .hero-cells .role { font-family:var(--disp); font-stretch:125%; font-weight:800; font-size:1.15rem; text-transform:uppercase; letter-spacing:-.01em; }
   .hero-cells .avail { font-size:1.0625rem; }
 
-  section.module { border-block-end:var(--bw3); scroll-margin-block-start:76px; }
+  section.module { border-block-end:var(--bw3); scroll-margin-block-start:var(--nav-h); }
   section.module:last-of-type { border-block-end:0; }
   .mod-head { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:stretch; border-block-end:var(--bw); }
   .mod-head .idx { padding:14px 20px; border-inline-end:var(--bw); font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:clamp(1.8rem,4vw,3rem); line-height:1; }
@@ -262,12 +264,12 @@
   .foot-note { padding:12px 20px; color:var(--muted); }
 
   @media (max-width:699px) {
-    nav.chapters a { font-size:.8rem; letter-spacing:.08em; padding:12px 4px; }
+    nav.chapters a { font-size:.72rem; letter-spacing:.08em; padding:0 4px; }
     nav.chapters a b { display:none; }
     .hero-cells, .figrow, .counters, .reads { grid-template-columns:1fr; }
     .hero-cells > *, .figrow > *, .counters > *, .reads > * { border-inline-end:0; border-block-end:1px solid var(--strong); }
     .hero-pic { overflow:hidden; }
-    .hero-img { block-size:32svh; object-position:center 57%; transform:scale(1.4); transform-origin:center 58%; }
+    .hero-img { block-size:100%; object-position:center 57%; transform:scale(1.4); transform-origin:center 58%; }
     .cold { grid-template-columns:3px 1fr; }
     .cold-head { grid-column:2; }
     .cold-spine { grid-row:1; }
@@ -289,11 +291,13 @@
     .mod-head .coord { display:none; }
   }
   @media (max-width:480px) {
-    html { scroll-padding-block-start:116px; }
-    section.module { scroll-margin-block-start:116px; }
+    :root { --nav-h:59px; }
+    html { scroll-padding-block-start:var(--nav-h); }
+    section.module { scroll-margin-block-start:var(--nav-h); }
     .topbar { flex-wrap:wrap; }
-    .brand { flex:1 1 100%; padding:8px 16px; font-size:1.4rem; border-inline-end:0; border-block-end:var(--bw); }
+    .brand { flex:1 1 100%; height:28px; padding:0 16px; font-size:1.05rem; border-inline-end:0; border-block-end:var(--bw); }
     nav.chapters { flex:1 1 100%; }
+    nav.chapters a { height:28px; }
   }
   @media (max-width:400px) {
     .email { font-size:clamp(1.05rem,5.4vw,1.35rem); }
@@ -313,6 +317,7 @@
   </nav>
 </header>
 <main id="top">
+<div class="frontpage">
   <div class="hero-strip mono"><span>Event horizon / Portfolio / 2026</span><span>March 2023 to May 2026</span></div>
   <picture class="hero-pic">
     <source media="(max-width:699px)" srcset="/horizon-poster-phone.webp" />
@@ -324,6 +329,7 @@
     <p class="mono">Philippines · Remote<br />Agentic systems</p>
     <p class="avail">Open to AI engineering and forward-deployed roles — remote.</p>
   </div>
+</div>
 
   <section class="cold-wrap" aria-label="The record">
     <p class="cold-kicker mono">The record / Cold read</p>
