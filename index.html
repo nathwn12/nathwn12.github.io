@@ -140,7 +140,7 @@
   }
   * { box-sizing:border-box; border-radius:0 !important; }
   html { color-scheme:dark; scrollbar-gutter:stable; scroll-behavior:smooth; scroll-padding-block-start:var(--nav-h); }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .hero-img, .hero-pic::after { animation:none; } }
   body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--serif); font-size:1.0625rem; line-height:1.5; -webkit-font-smoothing:antialiased; }
   ::selection { background:var(--signal); color:#000; }
   a { color:inherit; }
@@ -166,8 +166,12 @@
   /* Hero */
   .frontpage { display:flex; flex-direction:column; height:calc(100vh - var(--nav-h)); height:calc(100dvh - var(--nav-h)); overflow:hidden; border-block-end:var(--bw3); }
   .hero-strip { display:flex; flex:none; flex-wrap:wrap; justify-content:space-between; gap:16px; padding:6px 20px; border-block-end:1px solid var(--strong); color:var(--signal); }
-  .hero-pic { display:block; flex:1 1 auto; min-height:0; overflow:hidden; }
-  .hero-img { display:block; inline-size:100%; block-size:100%; object-fit:cover; object-position:center 38%; border-block-end:var(--bw3); }
+  .hero-pic { position:relative; display:block; flex:1 1 auto; min-height:0; overflow:hidden; }
+  .hero-img { display:block; inline-size:100%; block-size:100%; object-fit:cover; object-position:center 38%; border-block-end:var(--bw3); animation:heroDrift 26s ease-in-out infinite alternate; }
+  .hero-pic::after { content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; background:conic-gradient(from var(--spin,0deg) at 50% 44%, transparent 0deg, rgba(255,196,140,.20) 26deg, transparent 74deg, transparent 168deg, rgba(255,214,170,.12) 198deg, transparent 252deg); -webkit-mask-image:radial-gradient(ellipse 36% 24% at 50% 44%, black 25%, transparent 70%); mask-image:radial-gradient(ellipse 36% 24% at 50% 44%, black 25%, transparent 70%); animation:diskSpin 48s linear infinite; }
+  @property --spin { syntax:"<angle>"; initial-value:0deg; inherits:false; }
+  @keyframes heroDrift { from { scale:1.02; translate:0 0; } to { scale:1.09; translate:-0.7% -0.5%; } }
+  @keyframes diskSpin { to { --spin:360deg; } }
   .hero-name { flex:none; margin:0; padding:12px 20px 8px; font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:min(clamp(1.8rem,9vw,8.5rem),13vh); font-size:min(clamp(1.8rem,9vw,8.5rem),13dvh); line-height:.92; letter-spacing:-.03em; text-transform:uppercase; border-block-end:var(--bw); overflow-wrap:break-word; }
   @supports (-webkit-text-stroke: 1px transparent) {
     .hero-name .out { color:transparent; -webkit-text-stroke:2.5px var(--ink); }
