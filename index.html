@@ -168,6 +168,7 @@
   .hero-strip { display:flex; flex:none; flex-wrap:wrap; justify-content:space-between; gap:16px; padding:6px 20px; border-block-end:1px solid var(--strong); color:var(--signal); }
   .hero-pic { position:relative; display:block; flex:1 1 auto; min-height:0; overflow:hidden; }
   .hero-img { display:block; inline-size:100%; block-size:100%; object-fit:cover; object-position:center 38%; border-block-end:var(--bw3); animation:heroDrift 26s ease-in-out infinite alternate; }
+  .bh-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
   .hero-pic::after { content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; background:conic-gradient(from var(--spin,0deg) at 50% 44%, transparent 0deg, rgba(255,196,140,.20) 26deg, transparent 74deg, transparent 168deg, rgba(255,214,170,.12) 198deg, transparent 252deg); -webkit-mask-image:radial-gradient(ellipse 36% 24% at 50% 44%, black 25%, transparent 70%); mask-image:radial-gradient(ellipse 36% 24% at 50% 44%, black 25%, transparent 70%); animation:diskSpin 48s linear infinite; }
   @property --spin { syntax:"<angle>"; initial-value:0deg; inherits:false; }
   @keyframes heroDrift { from { scale:1.02; translate:0 0; } to { scale:1.09; translate:-0.7% -0.5%; } }
@@ -326,6 +327,7 @@
   <picture class="hero-pic">
     <source media="(max-width:699px)" srcset="/horizon-poster-phone.webp" />
     <img class="hero-img" src="/horizon-poster-desktop.webp" alt="Black hole with a glowing accretion disc" width="1600" height="900" />
+    <canvas class="bh-canvas" aria-hidden="true"></canvas>
   </picture>
   <h1 class="hero-name">Nathaniel <span class="out">Ladero</span><span class="dot">.</span></h1>
   <div class="hero-cells">
@@ -509,6 +511,67 @@
       '<span class="val">' + row[1].toLocaleString("en-US") + '</span>';
     wrap.appendChild(div);
   });
+
+  /* Black-hole accretion motion over the poster (paused offscreen / reduced-motion). */
+  var bhCanvas = document.querySelector(".bh-canvas");
+  var bhPic = document.querySelector(".hero-pic");
+  if (bhCanvas && bhPic && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var bctx = bhCanvas.getContext("2d");
+    var BW = 0, BH = 0, parts = [], bhVisible = true, px = 0, py = 0, tx = 0, ty = 0;
+    function bhSize() {
+      var r = bhPic.getBoundingClientRect();
+      var dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      BW = Math.max(1, Math.round(r.width)); BH = Math.max(1, Math.round(r.height));
+      bhCanvas.width = Math.round(BW * dpr); bhCanvas.height = Math.round(BH * dpr);
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function bhSeed() {
+      parts = [];
+      for (var i = 0; i < 240; i++) {
+        var rr = 0.30 + Math.pow(Math.random(), 0.7) * 0.70;
+        parts.push({ r: rr, a: Math.random() * Math.PI * 2, s: 0.25 + Math.random() * 0.75, sz: 0.8 + Math.random() * 1.7, warm: Math.random() });
+      }
+    }
+    bhSize(); bhSeed();
+    addEventListener("resize", bhSize);
+    bhPic.addEventListener("pointermove", function (e) {
+      var r = bhPic.getBoundingClientRect();
+      tx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+      ty = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { bhVisible = es[0].isIntersecting; }, { rootMargin: "120px" }).observe(bhPic);
+    }
+    var bhT = 0;
+    function bhFrame(ts) {
+      requestAnimationFrame(bhFrame);
+      if (!bhVisible || document.hidden) return;
+      bhT = ts * 0.001;
+      window.__bhFrames = (window.__bhFrames || 0) + 1;
+      px += (tx - px) * 0.04; py += (ty - py) * 0.04;
+      bctx.clearRect(0, 0, BW, BH);
+      var cx = BW * 0.5 + px * 14, cy = BH * 0.44 + py * 10;
+      var RX = BW * 0.335, RY = RX * 0.42;
+      bctx.save();
+      bctx.globalCompositeOperation = "lighter";
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.a -= (0.0035 * p.s) / (0.35 + p.r);
+        var x1 = cx + Math.cos(p.a) * RX * p.r, y1 = cy + Math.sin(p.a) * RY * p.r;
+        var x0 = cx + Math.cos(p.a + 0.012 * p.s / (0.35 + p.r)) * RX * p.r, y0 = cy + Math.sin(p.a + 0.012 * p.s / (0.35 + p.r)) * RY * p.r;
+        var dop = 0.55 + 0.45 * Math.cos(p.a);
+        var al = (0.10 + 0.5 * (1 - p.r)) * dop * p.s;
+        bctx.strokeStyle = "rgba(255," + (190 + Math.round(p.warm * 40)) + "," + (130 + Math.round(p.warm * 60)) + "," + al.toFixed(3) + ")";
+        bctx.lineWidth = p.sz;
+        bctx.beginPath(); bctx.moveTo(x0, y0); bctx.lineTo(x1, y1); bctx.stroke();
+      }
+      bctx.strokeStyle = "rgba(255,220,180," + (0.05 + 0.03 * Math.sin(bhT * 0.9)).toFixed(3) + ")";
+      bctx.lineWidth = 1.4;
+      bctx.beginPath(); bctx.ellipse(cx, cy, RX * 0.34, RY * 0.34, 0, 0, Math.PI * 2); bctx.stroke();
+      bctx.restore();
+    }
+    requestAnimationFrame(bhFrame);
+  }
 
 })();
 </script>
