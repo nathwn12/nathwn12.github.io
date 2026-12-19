@@ -473,31 +473,48 @@
 (function () {
   var bar = document.getElementById("progress");
   var links = document.querySelectorAll("nav.chapters a");
+  var currentId = null;
   function setCurrent(id) {
+    if (id === currentId) return;
+    currentId = id;
     links.forEach(function (a) {
       if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
       else a.removeAttribute("aria-current");
     });
   }
-  function atBottom() {
-    return scrollY >= Math.max(1, document.documentElement.scrollHeight - innerHeight) - 2;
-  }
   var sections = ["work", "oss", "method", "contact"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var tops = [];
+  var scrollMax = 1;
+  function measure() {
+    tops = sections.map(function (el) { return el.getBoundingClientRect().top + scrollY; });
+    scrollMax = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  }
+  function atBottom() {
+    return scrollY >= scrollMax - 2;
+  }
   function currentAt() {
     if (atBottom()) return "contact";
     var y = scrollY + innerHeight * 0.42;
     var cur = null;
-    sections.forEach(function (el) {
-      if (el.getBoundingClientRect().top + scrollY <= y) cur = el.id;
+    sections.forEach(function (el, i) {
+      if (tops[i] <= y) cur = el.id;
     });
     return cur;
   }
+  var rafPending = false;
   function onScroll() {
-    var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, scrollY / max)) + ")";
-    setCurrent(currentAt());
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(function () {
+      rafPending = false;
+      bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, scrollY / scrollMax)) + ")";
+      setCurrent(currentAt());
+    });
   }
+  measure();
   addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", function () { measure(); onScroll(); });
+  addEventListener("load", function () { measure(); onScroll(); });
   onScroll();
 
   var data = [
