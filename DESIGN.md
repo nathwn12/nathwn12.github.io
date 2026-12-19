@@ -279,3 +279,15 @@ committed in the same change:
 - The Work disc gains a dashed orbit ring turned by WAAPI (parked under reduced motion and offscreen) while figure/label/stamp stay real text. Ghost numerals render outline-only where `text-stroke` is supported.
 - `chapter-inner` is a container-query context so streaks/spec adapt to field width, plus counter/readout hairline ticks, spec row rules, email photon sweep bar, plate corner ticks, rail active-dot pill, descend-cue photon hover, stable scrollbar gutter and thin dark scrollbar.
 - The stylesheet still carries no keyframes and no time-based loops. Palette/type tokens, content truth, ids and navigation contracts above are unchanged.
+
+## Gate
+
+```gate
+ignore: R09 span.out
+```
+
+- R09 on `span.out`: the outlined hero words are a text-stroke
+  design — the stroke renders in full ink and stays legible in the
+  rendered hero. Where `-webkit-text-stroke` is unsupported the
+  `@supports` block does not apply and the words fall back to solid
+  fill. The probe reads the transparent fill, not the stroke.
