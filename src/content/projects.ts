@@ -5,38 +5,6 @@ export const OMITTED_FROM_CARDS = ["my-monkey-scripts"] as const;
 
 export type Token = "accent" | "accent-2" | "accent-3" | "accent-4";
 
-const COUNT_WORDS: Record<number, string> = {
-  0: "zero",
-  1: "one",
-  2: "two",
-  3: "three",
-  4: "four",
-  5: "five",
-  6: "six",
-  7: "seven",
-  8: "eight",
-  9: "nine",
-  10: "ten",
-  11: "eleven",
-  12: "twelve",
-  13: "thirteen",
-  14: "fourteen",
-  15: "fifteen",
-  16: "sixteen",
-  17: "seventeen",
-  18: "eighteen",
-  19: "nineteen",
-  20: "twenty",
-};
-
-export function countWords(n: number): string {
-  return COUNT_WORDS[n] ?? String(n);
-}
-
-function cap(word: string): string {
-  return word.charAt(0).toUpperCase() + word.slice(1);
-}
-
 export interface ProjectLore {
   id: string;
   name: string;
@@ -318,41 +286,6 @@ export const projects: ProjectLore[] = [
     ],
   },
 ];
-
-export interface MetaRepo {
-  name: string;
-  dir: string;
-  url: string;
-  note: string;
-}
-
-export const metaRepos: MetaRepo[] = [
-  {
-    name: "Profile README",
-    dir: "nathwn12",
-    url: "https://github.com/nathwn12/nathwn12",
-    note: "The account's front page; the work is linked from it.",
-  },
-  {
-    name: "This site",
-    dir: "nathwn12.github.io",
-    url: "https://github.com/nathwn12/nathwn12.github.io",
-    note: "The portfolio you are reading, built with Vite and React.",
-  },
-];
-
-
-export const projectsLede = `${cap(countWords(projects.length))} projects published under github.com/nathwn12 — featured work first, then the supporting tools, forks last.`;
-
-export const projectsSupport =
-  "I like building, using, and maintaining open-source software. This list stays with repositories I own and forks I maintain solo; each fork names its upstream. Contributions elsewhere are separate from the projects listed here.";
-
-export const workTeaserLede =
-  "A first look at the current work — each title opens its full case notes.";
-
-export const projectsMarginalia = "Built and maintained solo";
-
-export const allProjectsLabel = `All ${countWords(projects.length)} projects`;
 
 const projectsProjection = projects.map((project) => ({
   id: project.id,

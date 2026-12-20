@@ -10,8 +10,6 @@ const root = process.env.LEDGER_ROOT
   : resolve(import.meta.dirname, "..");
 export const OUT = resolve(root, "src", "content", "ai-summaries.json");
 const REPOS = resolve(root, "src", "content", "repos.probe.json");
-const RAW = (repo) =>
-  `https://raw.githubusercontent.com/nathwn12/${repo}/HEAD/ai/llms.txt`;
 
 export const frontMatterSchema = z.object({
   project: z.string().min(1),
@@ -73,29 +71,8 @@ export function computeStale(updated, pushedAt) {
   return updated < pushedAt;
 }
 
-export async function defaultFetchText(repo) {
-  if (process.env.LEDGER_PROBE_OFFLINE === "1") {
-    throw new Error("offline: fetch is disabled for this refresh");
-  }
-  const response = await fetch(RAW(repo), {
-    headers: { "user-agent": "nathwn12-portfolio-summary-probe" },
-  });
-  if (response.status === 404) return { status: 404, text: "" };
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return { status: 200, text: await response.text() };
-}
-
 export function isoDate(today = new Date()) {
   return today.toISOString().slice(0, 10);
-}
-
-export function normalizeRow(row) {
-  return {
-    ...row,
-    pushedAt: row.pushedAt ?? "",
-    vanished: row.vanished ?? false,
-    lastSeen: row.lastSeen ?? null,
-  };
 }
 
 function keepLast(row, today) {

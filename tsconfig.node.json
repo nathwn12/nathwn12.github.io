@@ -10,6 +10,10 @@
     "isolatedModules": true,
     "noEmit": true,
     "composite": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
     "types": ["node"]
   },
   "include": ["vite.config.ts"]

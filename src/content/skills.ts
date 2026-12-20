@@ -1,5 +1,4 @@
 import { SkillCategorySchema } from "../types/models";
-import { countWords } from "./projects";
 
 
 export type Tier = "DAILY" | "PROD" | "WORKING";
@@ -18,26 +17,6 @@ export interface RepoGroup {
   label: string;
   packages: PackageInfo[];
 }
-
-export const TIER_WORDS: Record<Tier, string> = {
-  DAILY: "Daily driver",
-  PROD: "Production shipped",
-  WORKING: "Working knowledge",
-};
-
-export const GROUP_NOTES: Record<string, string> = {
-  "Backend & Languages":
-    "Service contracts, transports, and the backend runtime they run on.",
-  "Data & Messaging":
-    "Persistence, caching, messaging, and query performance.",
-  "Cloud/DevOps": "Cloud infrastructure, containers, and release automation.",
-  "Security & Auth":
-    "Identity, access policy, dependency safety, and transport security.",
-  "AI & Agentic Systems":
-    "Agents, MCP, retrieval, and the local-model workflow.",
-  "Testing & Tools":
-    "Testing, documentation, version control, and operational review.",
-};
 
 export const repos: RepoGroup[] = [
   {
@@ -171,16 +150,6 @@ export const repos: RepoGroup[] = [
     ],
   },
 ];
-
-const groupCountWord =
-  countWords(repos.length).charAt(0).toUpperCase() +
-  countWords(repos.length).slice(1);
-
-export const skillsLede = `${groupCountWord} groups, ordered by how often I reach for them — every package with its version and its tier in words.`;
-
-export function groupSizeNote(count: number): string {
-  return `${countWords(count)} packages`;
-}
 
 const TIER_LEVEL: Record<Tier, number> = {
   DAILY: 95,
