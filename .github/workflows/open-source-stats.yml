@@ -15,6 +15,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: open-source-stats
@@ -78,7 +79,19 @@ jobs:
           git add src/content/npm-downloads.json src/content/open-source-stats.json src/content/npm-packages.json src/content/signal-ledger.json
           git commit -m "chore: refresh the open-source stats snapshots"
           git push --set-upstream origin "$branch"
-          gh pr create --base main --head "$branch" \
-            --title "chore: refresh the open-source stats snapshots" \
-            --body "Automated snapshot refresh from the open-source-stats workflow. Native auto-merge waits for the required checks (build, checkup, docs-report) before merging."
-          gh pr merge --auto --squash "$branch"
+          existing_pr=$(gh pr list --head "$branch" --state open --json url --jq '.[0].url // empty')
+          if [ -n "$existing_pr" ]; then
+            echo "Reusing existing open PR: $existing_pr"
+            pr_url="$existing_pr"
+          else
+            pr_url=$(gh pr create --base main --head "$branch" \
+              --title "chore: refresh the open-source stats snapshots" \
+              --body "Automated snapshot refresh from the open-source-stats workflow. Native auto-merge waits for the required checks (build, checkup, docs-report) before merging.")
+          fi
+          # A PR opened with GITHUB_TOKEN does not trigger pull_request
+          # workflows, so the required checks would never report. Dispatch
+          # them on the branch explicitly; dispatch events do run.
+          gh workflow run ci.yml --ref "$branch"
+          gh workflow run docs-report.yml --ref "$branch"
+          gh workflow run checkup.yml --ref "$branch"
+          gh pr merge --auto --squash "$pr_url"

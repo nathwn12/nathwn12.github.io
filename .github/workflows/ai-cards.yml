@@ -15,6 +15,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: ai-cards
@@ -55,7 +56,19 @@ jobs:
           git add ai/*.json ai/*.md ai/llms.txt
           git commit -m "chore: refresh the per-repository ai cards"
           git push --set-upstream origin "$branch"
-          gh pr create --base main --head "$branch" \
-            --title "chore: refresh the per-repository ai cards" \
-            --body "Automated ai card refresh from the ai-cards workflow. Native auto-merge waits for the required checks (build, checkup, docs-report) before merging."
-          gh pr merge --auto --squash "$branch"
+          existing_pr=$(gh pr list --head "$branch" --state open --json url --jq '.[0].url // empty')
+          if [ -n "$existing_pr" ]; then
+            echo "Reusing existing open PR: $existing_pr"
+            pr_url="$existing_pr"
+          else
+            pr_url=$(gh pr create --base main --head "$branch" \
+              --title "chore: refresh the per-repository ai cards" \
+              --body "Automated ai card refresh from the ai-cards workflow. Native auto-merge waits for the required checks (build, checkup, docs-report) before merging.")
+          fi
+          # A PR opened with GITHUB_TOKEN does not trigger pull_request
+          # workflows, so the required checks would never report. Dispatch
+          # them on the branch explicitly; dispatch events do run.
+          gh workflow run ci.yml --ref "$branch"
+          gh workflow run docs-report.yml --ref "$branch"
+          gh workflow run checkup.yml --ref "$branch"
+          gh pr merge --auto --squash "$pr_url"
