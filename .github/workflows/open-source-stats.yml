@@ -1,9 +1,11 @@
 name: open-source-stats
 
 # Committed-snapshot cron on a six-hour floor, mirroring the profile repo's
-# stats.yml. Test first,
-# measure, commit only when a measured number changed. The default GITHUB_TOKEN
-# is enough: this writes snapshots in this public solo-owned repo.
+# stats.yml. Test first, measure, commit only when a measured number
+# changed. Snapshots land through a token branch and an auto-merge PR,
+# the same mechanism as dependabot-auto-merge: main is protected by the
+# required build/checkup/docs-report checks, so a direct push is
+# rejected (GH006) and native auto-merge gates the merge instead.
 
 on:
   schedule:
@@ -12,6 +14,8 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
+  actions: write
 
 concurrency:
   group: open-source-stats
@@ -23,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # This job commits and pushes the measured snapshots; git needs the token.
+          # This job commits the measured snapshots to a branch; git needs the token.
           persist-credentials: true
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -59,7 +63,10 @@ jobs:
       - name: Assert freshness after measuring
         run: bun run check
 
-      - name: Commit the snapshots when they changed
+      - name: Open an auto-merge PR with the snapshots when they changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           if git diff --quiet -- src/content/npm-downloads.json src/content/open-source-stats.json src/content/npm-packages.json src/content/signal-ledger.json; then
             echo "open-source snapshots unchanged, nothing to commit"
@@ -67,6 +74,24 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="chore/stats-snapshot-$(date -u +%Y%m%d%H%M%S)"
+          git checkout -b "$branch"
           git add src/content/npm-downloads.json src/content/open-source-stats.json src/content/npm-packages.json src/content/signal-ledger.json
           git commit -m "chore: refresh the open-source stats snapshots"
-          git push
+          git push --set-upstream origin "$branch"
+          existing_pr=$(gh pr list --head "$branch" --state open --json url --jq '.[0].url // empty')
+          if [ -n "$existing_pr" ]; then
+            echo "Reusing existing open PR: $existing_pr"
+            pr_url="$existing_pr"
+          else
+            pr_url=$(gh pr create --base main --head "$branch" \
+              --title "chore: refresh the open-source stats snapshots" \
+              --body "Automated snapshot refresh from the open-source-stats workflow. Native auto-merge waits for the required checks (build, checkup, docs-report) before merging.")
+          fi
+          # A PR opened with GITHUB_TOKEN does not trigger pull_request
+          # workflows, so the required checks would never report. Dispatch
+          # them on the branch explicitly; dispatch events do run.
+          gh workflow run ci.yml --ref "$branch"
+          gh workflow run docs-report.yml --ref "$branch"
+          gh workflow run checkup.yml --ref "$branch"
+          gh pr merge --auto --squash "$pr_url"
