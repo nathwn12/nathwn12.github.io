@@ -1,28 +1,32 @@
+import { z } from "zod";
 import ledgerJson from "../content/signal-ledger.json";
 
-export type LedgerStatus = "fresh" | "stale" | "unavailable" | "provisional";
+const LedgerStatusSchema = z.enum(["fresh", "stale", "unavailable", "provisional"]);
+export type LedgerStatus = z.infer<typeof LedgerStatusSchema>;
 
-export interface LedgerRow {
-  id: string;
-  label: string;
-  sourceFile: string;
-  sourceField: string;
-  sourceUrl: string | null;
-  sourceCommand: string | null;
-  sourceDate: string | null;
-  period: string | null;
-  status: LedgerStatus;
-  value: number | null;
-  rendered: string;
-}
+const LedgerRowSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  sourceFile: z.string(),
+  sourceField: z.string(),
+  sourceUrl: z.string().nullable(),
+  sourceCommand: z.string().nullable(),
+  sourceDate: z.string().nullable(),
+  period: z.string().nullable(),
+  status: LedgerStatusSchema,
+  value: z.number().nullable(),
+  rendered: z.string(),
+});
+export type LedgerRow = z.infer<typeof LedgerRowSchema>;
 
-export interface SignalLedger {
-  schemaVersion: number;
-  generatedFrom: string[];
-  rows: LedgerRow[];
-}
+const SignalLedgerSchema = z.object({
+  schemaVersion: z.number(),
+  generatedFrom: z.array(z.string()),
+  rows: z.array(LedgerRowSchema),
+});
+export type SignalLedger = z.infer<typeof SignalLedgerSchema>;
 
-export const signalLedger = ledgerJson as unknown as SignalLedger;
+export const signalLedger: SignalLedger = SignalLedgerSchema.parse(ledgerJson);
 export const UNAVAILABLE = "unavailable";
 
 export const MAX_LEDGER_AGE_DAYS = 10;

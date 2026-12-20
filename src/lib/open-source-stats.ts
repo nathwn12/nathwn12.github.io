@@ -130,8 +130,6 @@ export function activityCells(value: unknown): ActivityCell[] {
   return days.map((day) => ({ ...day, level: level(day.value) }));
 }
 
-export const MAX_GITHUB_FRESH_DAYS = 10;
-
 export function githubSnapshotAgeDays(value: unknown, now = new Date()): number | null {
   if (!value || typeof value !== "object") return null;
   const snapshotDate = (value as Partial<OpenSourceStatsSnapshot>).snapshotDate;

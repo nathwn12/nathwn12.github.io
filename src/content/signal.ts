@@ -10,7 +10,6 @@ import {
 } from "../lib/open-source-stats";
 import { publishedRepoCount, publicRepoCount } from "../lib/repo-probe";
 import {
-  figureFor,
   isRenderable,
   rowById,
   statusOfId,
@@ -23,7 +22,6 @@ export const fmt = (value: number): string => value.toLocaleString("en-US");
 
 export const statusOf = (id: string): LedgerStatus => statusOfId(id);
 export const renderable = (id: string): boolean => isRenderable(statusOfId(id));
-export const ledgerFigure = (id: string): string => figureFor(id);
 
 const required = (id: string): number => {
   const value = valueFor(id);
