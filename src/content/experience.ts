@@ -101,16 +101,7 @@ export function spineDate(date: string): string {
     .join(" – ");
 }
 
-export const tenureEnd = employer.period.split(" to ")[1] ?? employer.period;
-
 export const tenureSpan = employer.period.replace(" to ", " – ");
-
-export const latestRecordDate = experience[0]?.date ?? "";
-
-export const experienceLede =
-  "Three roles, with the work attached to the period it belongs to.";
-
-export const experienceMarginalia = "Every figure traced to the delivered record";
 
 const experienceProjection = experience.map((entry) => ({
   id: entry.id,

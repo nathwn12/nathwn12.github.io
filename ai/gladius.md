@@ -2,27 +2,27 @@
 project: gladius
 repo: gladius
 url: https://github.com/nathwn12/gladius
-one_line: Give your AI agent a real headless browser to test, screenshot, and check layout.
+one_line: Give agents a headless browser over MCP/CDP to test, screenshot, and check layout — no Node or Playwright in the runtime.
 stack: [Rust]
 topics: [Rust, CDP, WebSocket, MCP, chrome-headless-shell]
 language: Rust
-status: draft
-since: 2026-10
+status: active
+since: 2026-10-11
 capabilities: []
 limits: []
-updated: 2026-11-22
-draft: true
-measured: 2026-12-15
-stale: true
+updated: 2026-12-13
+draft: false
+measured: 2026-12-16
+stale: false
 vanished: false
 ---
 
 # gladius
 
-Give your AI agent a real headless browser to test, screenshot, and check layout.
+Give agents a headless browser over MCP/CDP to test, screenshot, and check layout — no Node or Playwright in the runtime.
 
 GitHub description: Give agents a headless browser over MCP/CDP to test, screenshot, and check layout — no Node or Playwright in the runtime.
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-15 · summaries 2026-12-15 · stats 2026-12-11. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-16 · summaries 2026-12-16 · stats 2026-12-15. Schema nathwn12/ai-card/1.

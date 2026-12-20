@@ -7,13 +7,12 @@ import {
 } from "./experience";
 import { projects } from "./projects";
 import { repos } from "./skills";
-import { availability, recordOpener } from "./hero";
+import { availability } from "./hero";
 
 
 const payments = experience.find((entry) => entry.id === "03");
 const dataAccess = experience.find((entry) => entry.id === "02");
 const auth = experience.find((entry) => entry.id === "03");
-const contracts = payments;
 
 export function percentIn(sentence: string): string | null {
   const match = sentence.match(/(?:over\s+)?\d[\d,]*(?:\.\d+)?%/i);
@@ -98,12 +97,6 @@ const times = payments ? queryTimes(payments.description) : {
   after: null,
 };
 
-export const queryFigure = {
-  before: times.before,
-  after: times.after ? "<1 s" : null,
-  afterLong: times.after,
-} as const;
-
 export const figures = {
   paymentsPercent: payments ? percentIn(payments.metric ?? "") : null,
   queryBefore: times.before,
@@ -150,26 +143,6 @@ export const workFacts = [
 ].filter((fact): fact is string => Boolean(fact));
 
 export const locatedIn = "Philippines";
-
-export const contractLine = formerRoleLine;
-
-export const measurement = {
-  label: "Worst-case payment query",
-  beforeName: "MySql.Data",
-  afterName: "MySqlConnector on AWS",
-  beforeNote: "before the provider change",
-  afterNote: "after the provider change",
-  provenance: contracts
-    ? "The provider change and its before/after timings are on the experience page."
-    : "",
-};
-
-export const measurementSwitch = {
-  groupLabel: "Show the payment query before or after the provider change",
-  before: "Before",
-  after: "After",
-} as const;
-
 
 export interface RecordRow {
   claim: string;
@@ -277,45 +250,6 @@ export const consequenceLede = (() => {
   return `${formerRoleLine}, I built ${areas} with a team of ${team} on ${list}.`;
 })();
 
-export interface WorkRow {
-  name: string;
-  line: string;
-  url: string;
-}
-
-const WORK_LINES: Readonly<Record<string, string>> = {
-  hand:
-    "Two engines in one Rust binary: a browser driven over CDP and a desktop driver that never moves the pointer or steals focus.",
-  puppet:
-    "An agent that needs the real Windows screen gets seven tools, including diff, and a target lock re-checked before every call.",
-  gladius:
-    "Browser automation served from one native binary: 25 tools over CDP, with no Node.js or Playwright in the path.",
-  "oc-collections":
-    "Ten installable packages plus the index — seven plugins, one MCP server and two CLIs — developed as one npm-workspaces monorepo.",
-};
-
-export function countWord(n: number): string {
-  const word = COUNT_WORDS[n];
-  if (!word) return String(n);
-  return word.charAt(0).toUpperCase() + word.slice(1);
-}
-
-export const workRows: WorkRow[] = projects.slice(0, 3).map((project) => ({
-  name: project.name,
-  line: WORK_LINES[project.dir] ?? project.description,
-  url: project.url,
-}));
-
-export const workLede = `${countWord(projects.length)} tools under one account; three are worth opening first. The rest sit on the projects page with their case notes.`;
-
-
-export const atlasLede = `${repos.length} groups, ${figures.packageCount} named packages — the whole list, not a selection.`;
-
-
-export const forwardLede =
-  "The tools are the other half of the record. Every one below is public.";
-
-
 export const aiPractice = {
   heading: "Agentic practice",
   sentences: [
@@ -333,24 +267,5 @@ export const contactBlock = {
   nextStep: "The address opens a message in your mail app.",
   directLabel: "Or write to the address directly",
 } as const;
-
-export const CONTACT_CTA = "Email me";
-
-export const homeSentences: string[] = [
-  recordOpener,
-  standfirst,
-  consequenceLede,
-  measurement.label,
-  measurement.provenance,
-  workLede,
-  atlasLede,
-  aiPractice.heading,
-  ...aiPractice.sentences,
-  forwardLede,
-  contactBlock.line,
-  contactBlock.nextStep,
-  ...proofRows.flatMap((row) => [row.claim, row.detail]),
-  ...workRows.map((row) => row.line),
-];
 
 export const statusLine = availability;

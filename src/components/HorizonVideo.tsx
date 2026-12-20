@@ -4,7 +4,6 @@ type SaveDataNavigator = Navigator & { connection?: { saveData?: boolean } };
 
 export default function HorizonVideo() {
   const desktopRef = useRef<HTMLVideoElement>(null);
-  const phoneRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
@@ -16,9 +15,7 @@ export default function HorizonVideo() {
     if (!eligible) return;
 
     const active = desktopRef.current;
-    const inactive = phoneRef.current;
     if (!active) return;
-    inactive?.pause();
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
     active.addEventListener("play", onPlay);
@@ -45,33 +42,25 @@ export default function HorizonVideo() {
       active.removeEventListener("play", onPlay);
       active.removeEventListener("pause", onPause);
       active.pause();
-      inactive?.pause();
     };
   }, []);
 
   return (
     <>
       <img
-        className="horizon-media horizon-still horizon-desktop"
+        className="horizon-media horizon-still"
         src="/horizon-poster-desktop.webp"
+        srcSet="/horizon-poster-desktop.webp 2560w, /horizon-poster-phone.webp 1080w"
+        sizes="100vw"
         alt="A stellar singularity on true black, with a thin photon ring and a resolved accretion disc"
         width={2560}
         height={1440}
         loading="eager"
         fetchPriority="high"
       />
-      <img
-        className="horizon-media horizon-still horizon-phone"
-        src="/horizon-poster-phone.webp"
-        alt="A stellar singularity on true black, with a thin photon ring and a resolved accretion disc"
-        width={1080}
-        height={1920}
-        loading="eager"
-        fetchPriority="high"
-      />
       <video
         ref={desktopRef}
-        className={`horizon-media horizon-desktop${playing ? " is-playing" : ""}`}
+        className={`horizon-media horizon-video${playing ? " is-playing" : ""}`}
         muted
         loop
         playsInline
@@ -81,19 +70,6 @@ export default function HorizonVideo() {
       >
         <source src="/horizon-desktop.webm" type="video/webm; codecs=av1" />
         <source src="/horizon-desktop.mp4" type="video/mp4; codecs=avc1.42E01E" />
-      </video>
-      <video
-        ref={phoneRef}
-        className="horizon-media horizon-phone"
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-hidden="true"
-        tabIndex={-1}
-      >
-        <source src="/horizon-phone.webm" type="video/webm; codecs=av1" />
-        <source src="/horizon-phone.mp4" type="video/mp4; codecs=avc1.42E01E" />
       </video>
     </>
   );

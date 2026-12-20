@@ -50,13 +50,28 @@ describe("DESIGN.md contrast floors from live tokens", () => {
   test("signal holds 4.5:1 on the ground", () =>
     holds(color("signal"), ground, 4.5));
 
-  // DESIGN.md says "on-signal ≥ 4.5:1 against ground", but on-signal is defined
-  // as ink ON a signal fill. Against ground it is 1.03:1; against its actual
-  // fill it is 6.49:1. The real pairing is asserted here; the wording is
-  // reported as a contract conflict, not silently followed.
+  // on-signal is ink ON a signal fill, so its pairing is against signal,
+  // not against the ground (against ground it is 1:1 by construction —
+  // both are #000000 in the Event Horizon palette).
   test("on-signal holds 4.5:1 on its signal fill", () =>
     holds(color("on-signal"), color("signal"), 4.5));
 
   test("measure holds 3:1 on the ground", () =>
     holds(color("measure"), ground, 3));
+
+  // Non-text separators (W2 §2): rule is decorative-only at 3.02:1 (thin
+  // margin by design — ghost-numeral fill); rule-strong carries structure
+  // at 3.97:1. Both floor at the 3:1 non-text minimum.
+  test("rule holds 3:1 on the ground", () => holds(color("rule"), ground, 3));
+
+  test("rule-strong holds 3:1 on the ground", () =>
+    holds(color("rule-strong"), ground, 3));
+
+  // photon-bright pairings, stated explicitly (W2 §2/§7): 15.80:1 vs the
+  // #000 ground (focus core ring edge) and 9.05:1 as selection text on the
+  // signal-at-28% composite #473222. The token-mechanism floor asserts the
+  // ground pairing at 7:1; the composite figure is recorded here because
+  // the composite is derived in base.css, not a token.
+  test("photon-bright holds 7:1 on the ground", () =>
+    holds(color("photon-bright"), ground, 7));
 });

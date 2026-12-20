@@ -1,0 +1,714 @@
+/* Hero stage + plate + debris stack, orbital rail, phone dock,
+   cold-read beat (W2 §6/§7). Breakpoints: phone <=699px,
+   tablet 700-1099px, desktop >=1100px, ultra >=1600px. */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.horizon-stack {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.horizon-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.horizon-video {
+  opacity: 0;
+  transition: opacity var(--motion-infall);
+}
+
+.horizon-video.is-playing {
+  opacity: 1;
+}
+
+/* Live singularity layer (redesign): paints above poster + recorded
+   loop once its first frame lands; tilt is CSS-only (the shader
+   optics stay pinned) and oversized so rotation never bares an edge
+   inside the hero's overflow clip. */
+.horizon-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  transition: opacity var(--motion-infall);
+  transform:
+    perspective(1400px)
+    rotateX(var(--tilt-y, 0deg))
+    rotateY(var(--tilt-x, 0deg))
+    scale(1.07);
+  will-change: transform;
+}
+
+.horizon-canvas.is-live {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horizon-canvas {
+    display: none;
+  }
+}
+
+/* Fixed infall-progress hairline (redesign): scaleX driven by the
+   LedgerPage scroll handler; decorative only, hidden with no JS. */
+.infall-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 60;
+  inline-size: 100%;
+  block-size: var(--progress-size);
+  background-color: var(--color-signal);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.hero-stage {
+  position: relative;
+  min-height: 100svh;
+}
+
+/* The one translucent surface on the page (W2 §2 plate, alpha 0.85).
+   Wraps the hero name + debris stack as one solid block. */
+.hero-plate {
+  position: absolute;
+  inset-inline-start: var(--gutter);
+  inset-block-end: var(--space-48);
+  max-width: min(70rem, calc(100% - 2 * var(--gutter)));
+  padding: var(--space-24);
+  background-color: var(--plate);
+  color: var(--color-ink);
+  border-block-start: 2px solid var(--color-signal);
+}
+
+/* Plate corner ticks (redesign): two photon brackets frame the name
+   block without any panel fill beyond the plate itself. */
+.hero-plate::before,
+.hero-plate::after {
+  content: "";
+  position: absolute;
+  inline-size: var(--space-32);
+  block-size: var(--space-32);
+  pointer-events: none;
+}
+
+.hero-plate::before {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border-block-start: 2px solid var(--color-signal);
+  border-inline-start: 2px solid var(--color-signal);
+}
+
+.hero-plate::after {
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  border-block-end: 2px solid var(--color-signal);
+  border-inline-end: 2px solid var(--color-signal);
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.hero-name .name-line {
+  display: block;
+}
+
+.debris-stack {
+  display: grid;
+  gap: var(--space-8);
+  margin-block-start: var(--space-16);
+  font-family: var(--font-text);
+}
+
+.debris-eyebrow {
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-signal);
+}
+
+.debris-line {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.debris-data {
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+/* Descend cue: rotated onto the recorded tilt axis (12.4deg),
+   >=44px hit area, href #work. */
+.descend-cue {
+  position: absolute;
+  inset-inline-end: var(--gutter);
+  inset-block-end: var(--space-48);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding: var(--space-12) var(--space-16);
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-ink);
+  background-color: var(--plate);
+  transform: rotate(-12.4deg);
+  transform-origin: center;
+}
+
+/* Descend cue answers in photon solid (redesign): ink flips to the
+   signal fill on hover/focus, colour-only timing from the hover token. */
+.descend-cue {
+  border: 1px solid var(--color-rule-strong);
+  transition:
+    color var(--motion-hover),
+    background-color var(--motion-hover),
+    border-color var(--motion-hover);
+}
+
+.descend-cue:hover,
+.descend-cue:focus-visible {
+  background-color: var(--color-signal);
+  color: var(--color-on-signal);
+  border-color: var(--color-signal);
+}
+
+/* Rail dot morph (redesign): the active dot stretches into a pill and
+   carries the page's single restrained glow; inactive dots stay flat. */
+.rail-link::before {
+  transition:
+    inline-size var(--motion-hover),
+    box-shadow var(--motion-hover);
+}
+
+.rail-link[aria-current="true"]::before {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-signal) 55%, transparent);
+}
+
+/* Cold-read beat below the fold. Armed state is opacity 0.35, never 0
+   (W2 §7 graft): content is never fully invisible while armed. */
+.cold-beat {
+  padding-block: var(--orbit-1);
+}
+
+.cold-read {
+  max-width: 36ch;
+  margin-inline-start: var(--gutter);
+  font-size: var(--text-lede);
+  line-height: var(--leading-lede);
+}
+
+.cold-read p + p {
+  margin-block-start: var(--space-16);
+}
+
+.cold-read.is-armed {
+  opacity: 0.35;
+  transform: translateY(24px) scale(1.03);
+  transition: opacity var(--motion-infall), transform var(--motion-infall);
+}
+
+.cold-read.is-armed.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cold-read.is-armed {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Fixed left orbital rail (desktop). Top bar dies. */
+.site-rail {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-32);
+  width: 11rem;
+  padding: var(--space-24) var(--space-16);
+  background-color: var(--color-ground);
+  border-inline-end: 1px solid var(--color-rule-strong);
+}
+
+.site-rail .brand-mark {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.site-rail .brand-mark img {
+  width: 4.5rem;
+  height: auto;
+}
+
+.rail-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  border-inline-start: 1px solid var(--color-rule-strong);
+  padding-inline-start: var(--space-16);
+}
+
+.rail-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-ink-muted);
+  transition: color var(--motion-hover);
+}
+
+.rail-link::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-rule-strong);
+  flex: none;
+}
+
+.rail-link:hover,
+.rail-link:focus-visible {
+  color: var(--color-photon-bright);
+}
+
+.rail-link[aria-current="true"] {
+  color: var(--color-signal);
+}
+
+.rail-link[aria-current="true"]::before {
+  width: 14px;
+  height: 14px;
+  background-color: var(--color-signal);
+}
+
+/* Labels beside dots: visible for the active item always; other
+   labels appear on hover/focus of the link itself. */
+.rail-link .rail-label {
+  opacity: 0;
+  transition: opacity var(--motion-hover);
+}
+
+.rail-link:hover .rail-label,
+.rail-link:focus-visible .rail-label,
+.rail-link[aria-current="true"] .rail-label {
+  opacity: 1;
+}
+
+/* Phone dock (grafted): fixed bottom bar, safe-area inset, four
+   targets >=44px each showing a visible NN numeral + short label.
+   Dot-only phone nav is banned (W2 §0.1/§6). */
+.phone-dock {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 50;
+  display: none;
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  background-color: var(--color-ground);
+  border-block-start: 1px solid var(--color-rule-strong);
+}
+
+.phone-dock .dock-links {
+  display: flex;
+}
+
+.dock-link {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding-block: var(--space-12);
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-ink-muted);
+  transition: color var(--motion-hover);
+}
+
+.dock-link:hover {
+  color: var(--color-photon-bright);
+}
+
+.dock-link[aria-current="true"] {
+  color: var(--color-signal);
+}
+
+/* Phone (<=699px): single column, plate full width, dock shows,
+   rail hidden. */
+@media (max-width: 699px) {
+  .phone-dock {
+    display: block;
+  }
+
+  /* Phone hero in flow (not absolute): plate above the cue with a
+     real gap, so clearance holds however tall the plate grows.
+     Padding-bottom lifts the rotated cue's bounding box clear of
+     the fixed phone dock (+ safe area): the +24px absorbs the
+     -12.4deg rotation extending ~23px below the cue's layout box.
+     The plate stays static (its inset-inline token remains inert)
+     but gains a transform stacking context so it paints above the
+     absolute hero media — plain static painted it underneath the
+     poster and the name was invisible on phone. */
+  .hero-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--space-32);
+    padding-block-start: var(--space-64);
+    padding-inline: var(--space-16);
+    padding-block-end: calc(var(--space-16) + var(--space-24) + 44px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero-plate {
+    position: static;
+    transform: translateZ(0);
+    inset-inline: var(--space-16);
+    inset-block-end: auto;
+    max-width: none;
+    padding: var(--space-16);
+  }
+
+  /* Five dock links share the phone width; tighten tracking/gap so
+     the longest label ("03 Method") keeps visible air from its
+     neighbours instead of sitting ~2px from the next numeral. */
+  .phone-dock .dock-link {
+    gap: var(--space-4);
+    letter-spacing: calc(var(--tracking-data) / 2);
+  }
+
+  .descend-cue {
+    position: static;
+    inset-inline-end: auto;
+    inset-block-end: auto;
+    translate: none;
+    align-self: center;
+  }
+
+  .cold-read {
+    margin-inline-start: var(--space-16);
+    margin-inline-end: var(--space-16);
+  }
+}
+
+/* Narrow phone (<=400px): stack numeral over label so "03 Method"
+   keeps air from its neighbours at 320px instead of jammed cells. */
+@media (max-width: 400px) {
+  .phone-dock .dock-link {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}
+
+/* Tablet (700-1099px): rail collapses to a top strip. */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .site-rail {
+    display: flex;
+    inset-block-end: auto;
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--color-rule-strong);
+  }
+
+  .rail-links {
+    flex-direction: row;
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    gap: var(--space-24);
+  }
+
+  .rail-link .rail-label {
+    opacity: 1;
+  }
+}
+
+/* Desktop (>=1100px, also the hero-video gate): fixed left rail,
+   page content offset by the rail width. */
+@media (min-width: 1100px) {
+  .site-rail {
+    display: flex;
+  }
+
+  main,
+  .site-footer {
+    margin-inline-start: 11rem;
+  }
+}
+
+/* Reduced motion: hero video hidden, poster static (W2 §5.3). */
+@media (prefers-reduced-motion: reduce) {
+  .horizon-video {
+    display: none;
+  }
+}
+
+/* === CHURN PASS 1 (UI/UX Pro Max: brutalist/editorial, variance 10) ===
+   Late-cascade mutations over the pinned first blocks above (which
+   stay textually intact for the contract tests). Desktop rail becomes
+   a floating top pill; the hero name goes two-tone and the plate
+   tilts; the cold read becomes a centered display statement. */
+@media (min-width: 1100px) {
+  .site-rail {
+    inset-block-end: auto;
+    inset-block-start: var(--space-16);
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-32);
+    inline-size: auto;
+    padding: var(--space-8) var(--space-24);
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 999px;
+  }
+
+  .site-rail .brand-mark img {
+    inline-size: 2rem;
+  }
+
+  .rail-links {
+    flex-direction: row;
+    align-items: center;
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    gap: var(--space-32);
+  }
+
+  .rail-link .rail-label {
+    opacity: 1;
+  }
+
+  main,
+  .site-footer {
+    margin-inline-start: 0;
+  }
+
+  .chapter {
+    scroll-margin-block-start: var(--space-96);
+  }
+
+  .hero-plate {
+    transform: rotate(-2deg);
+  }
+}
+
+@supports (-webkit-text-stroke: 1px transparent) {
+  .hero-name .name-line:last-child {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-ink);
+  }
+}
+
+.cold-read {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: clamp(1.75rem, 4.5vw, 3.5rem);
+  line-height: 1.05;
+  max-width: 24ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* === CHURN PASS 2 (UI/UX Pro Max: vertical rhythm + gated smooth
+   scroll) === Hero plate becomes a full-bleed bottom bar with the
+   name on one line; the descend cue rides under the pill nav;
+   anchor travel smooths only when reduced motion is off. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (min-width: 1100px) {
+  .hero-plate {
+    inset-inline: 0;
+    max-width: none;
+    transform: none;
+    padding-inline: var(--gutter);
+  }
+
+  .hero-name {
+    font-size: clamp(2.75rem, 6.5vw, 6.5rem);
+  }
+
+  .hero-name .name-line {
+    display: inline;
+  }
+
+  .hero-name .name-line:last-child {
+    margin-inline-start: 0.3em;
+  }
+
+  .debris-stack {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-8) var(--space-32);
+  }
+
+  .descend-cue {
+    inset-block-start: calc(var(--space-96) + var(--space-64));
+    inset-block-end: auto;
+  }
+}
+
+/* === COLD SPLIT — Option A “Split Reel” (selected prototype) ===
+   The cold beat splits: opener as a giant two-tone-able headline
+   (kept as one text node so the record stays verbatim), a photon
+   spine, and the remaining lines as indexed ruled columns over a
+   faint poster echo. The armed/shown infall above is untouched. */
+.cold-beat {
+  position: relative;
+  overflow: hidden;
+  padding-inline: var(--gutter);
+}
+
+.cold-beat::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 52%;
+  background-image: url("/horizon-poster-phone.webp");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.cold-kicker {
+  position: relative;
+  z-index: 1;
+  max-width: 1680px;
+  margin-inline: auto;
+  margin-block-end: var(--space-24);
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  line-height: var(--leading-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-signal);
+}
+
+.cold-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1px 1fr;
+  gap: clamp(32px, 4vw, 56px);
+  max-width: 1680px;
+  margin-inline: auto;
+  align-items: start;
+  text-align: start;
+  position: relative;
+  z-index: 1;
+}
+
+.cold-headline {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.cold-spine {
+  background-color: var(--color-signal);
+  block-size: 100%;
+  min-block-size: 280px;
+}
+
+.cold-col section {
+  border-block-start: 1px solid var(--color-rule-strong);
+  padding-block-start: var(--space-24);
+}
+
+.cold-col section + section {
+  margin-block-start: var(--space-48);
+}
+
+.cold-col p {
+  font-family: var(--font-text);
+  font-size: var(--text-outcome);
+  line-height: 1.6;
+  color: var(--color-ink);
+  max-width: 36ch;
+  margin: 0;
+}
+
+.cold-col .cold-note {
+  font-family: var(--font-data);
+  font-size: var(--text-data);
+  letter-spacing: var(--tracking-data);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-block-end: var(--space-12);
+}
+
+@media (max-width: 699px) {
+  .cold-beat {
+    padding-inline: var(--space-16);
+  }
+
+  .cold-beat::before {
+    inline-size: 100%;
+    opacity: 0.14;
+  }
+
+  .cold-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cold-spine {
+    display: none;
+  }
+}
+

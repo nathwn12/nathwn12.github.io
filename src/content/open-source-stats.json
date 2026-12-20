@@ -1,118 +1,86 @@
 {
   "source": "npm download-count API and GitHub GraphQL, measured by scripts/open-source-stats.mjs",
-  "generatedAt": "2026-12-12T21:48:21.471Z",
-  "snapshotDate": "2026-12-11",
-  "npmMonth": 31866,
-  "npmAllTime": 66371,
+  "generatedAt": "2026-12-20T04:10:21.526Z",
+  "snapshotDate": "2026-12-18",
+  "npmMonth": 42228,
+  "npmAllTime": 80028,
   "packages": [
     {
-      "name": "@nathwn12/janua",
-      "month": 1884,
-      "allTime": 4298
+      "name": "oc-flight-deck",
+      "month": 5292,
+      "allTime": 14724
     },
     {
       "name": "@nathwn12/oc-bifrost",
-      "month": 1880,
-      "allTime": 8576
-    },
-    {
-      "name": "gladius-mcp",
-      "month": 1766,
-      "allTime": 5062
-    },
-    {
-      "name": "hand-mcp",
-      "month": 5438,
-      "allTime": 5438
-    },
-    {
-      "name": "oc-discord-rpc",
-      "month": 2421,
-      "allTime": 2421
-    },
-    {
-      "name": "oc-flight-deck",
-      "month": 4155,
-      "allTime": 12847
-    },
-    {
-      "name": "oc-harness-setup",
-      "month": 1306,
-      "allTime": 4928
-    },
-    {
-      "name": "oc-phone-link",
-      "month": 1896,
-      "allTime": 1896
-    },
-    {
-      "name": "oc-plugin-view",
-      "month": 766,
-      "allTime": 1451
-    },
-    {
-      "name": "oc-talk",
-      "month": 3649,
-      "allTime": 6207
-    },
-    {
-      "name": "oc-title",
-      "month": 2299,
-      "allTime": 2299
+      "month": 2815,
+      "allTime": 9601
     },
     {
       "name": "puppet-mcp",
-      "month": 2627,
-      "allTime": 6957
+      "month": 3057,
+      "allTime": 7716
+    },
+    {
+      "name": "hand-mcp",
+      "month": 7393,
+      "allTime": 7658
+    },
+    {
+      "name": "oc-talk",
+      "month": 3596,
+      "allTime": 7312
+    },
+    {
+      "name": "oc-harness-setup",
+      "month": 2064,
+      "allTime": 5745
+    },
+    {
+      "name": "gladius-mcp",
+      "month": 1817,
+      "allTime": 5394
+    },
+    {
+      "name": "@nathwn12/janua",
+      "month": 2501,
+      "allTime": 5164
     },
     {
       "name": "rea-shim",
-      "month": 1779,
-      "allTime": 3991
+      "month": 2724,
+      "allTime": 5007
+    },
+    {
+      "name": "oc-title",
+      "month": 3292,
+      "allTime": 3292
+    },
+    {
+      "name": "oc-discord-rpc",
+      "month": 3214,
+      "allTime": 3214
+    },
+    {
+      "name": "oc-phone-link",
+      "month": 2850,
+      "allTime": 2850
+    },
+    {
+      "name": "oc-plugin-view",
+      "month": 1613,
+      "allTime": 2351
     }
   ],
   "github": {
-    "contributions": 6353,
-    "commits": 3938,
-    "pullRequests": 919,
+    "contributions": 6787,
+    "commits": 4198,
+    "pullRequests": 997,
     "calendarRange": [
-      "2025-12-07",
-      "2026-12-12"
+      "2025-12-21",
+      "2026-12-20"
     ]
   },
   "activity": [
-    {
-      "date": "2026-11-13",
-      "value": 250
-    },
-    {
-      "date": "2026-11-14",
-      "value": 65
-    },
-    {
-      "date": "2026-11-15",
-      "value": 3
-    },
-    {
-      "date": "2026-11-16",
-      "value": 26
-    },
-    {
-      "date": "2026-11-17",
-      "value": 240
-    },
-    {
-      "date": "2026-11-18",
-      "value": 432
-    },
-    {
-      "date": "2026-11-19",
-      "value": 199
-    },
-    {
-      "date": "2026-11-20",
-      "value": 264
-    },
     {
       "date": "2026-11-21",
       "value": 227
@@ -199,7 +167,39 @@
     },
     {
       "date": "2026-12-12",
-      "value": 47
+      "value": 48
+    },
+    {
+      "date": "2026-12-13",
+      "value": 125
+    },
+    {
+      "date": "2026-12-14",
+      "value": 24
+    },
+    {
+      "date": "2026-12-15",
+      "value": 69
+    },
+    {
+      "date": "2026-12-16",
+      "value": 43
+    },
+    {
+      "date": "2026-12-17",
+      "value": 82
+    },
+    {
+      "date": "2026-12-18",
+      "value": 25
+    },
+    {
+      "date": "2026-12-19",
+      "value": 12
+    },
+    {
+      "date": "2026-12-20",
+      "value": 53
     }
   ]
 }

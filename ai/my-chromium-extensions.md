@@ -6,14 +6,14 @@ one_line: Normalize per-site loudness, slow playback with reverb, and report Cru
 stack: [JavaScript]
 topics: [JavaScript, Chrome Extensions, Web Audio API, Native messaging, Discord IPC]
 language: JavaScript
-status: draft
-since: 2026-11
+status: active
+since: 2026-11-02
 capabilities: []
 limits: []
-updated: 2026-12-06
-draft: true
-measured: 2026-12-15
-stale: true
+updated: 2026-12-15
+draft: false
+measured: 2026-12-16
+stale: false
 vanished: false
 ---
 
@@ -25,4 +25,4 @@ GitHub description: Normalize per-site loudness, slow playback with reverb, and 
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-15 · summaries 2026-12-15 · stats 2026-12-11. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-16 · summaries 2026-12-16 · stats 2026-12-15. Schema nathwn12/ai-card/1.

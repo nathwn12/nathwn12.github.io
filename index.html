@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#000000" />
     <link rel="canonical" href="https://nathwn12.github.io/" />
     <meta name="description" content="AI Forward Engineer building MCP servers, browser and desktop agents, and RAG tooling. Three years of .NET backend. Remote from the Philippines." />
     <meta property="og:title" content="Nathaniel Nikolai Ladero — AI Forward Engineer" />
@@ -13,20 +14,18 @@
     <meta property="og:image" content="https://nathwn12.github.io/og-image-2026-11-22-singularity.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Deep Field Ledger card for Nathaniel Nikolai Ladero: a recorded stellar singularity on true black with the name in Bodoni and one burnt-orange accent." />
+    <meta property="og:image:alt" content="Event-horizon card for Nathaniel Nikolai Ladero: a recorded stellar singularity with the name in Archivo and one photon accent." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Nathaniel Nikolai Ladero — AI Forward Engineer" />
     <meta name="twitter:description" content="AI Forward Engineer building MCP servers, browser and desktop agents, and RAG tooling. Three years of .NET backend. Remote from the Philippines." />
     <meta name="twitter:image" content="https://nathwn12.github.io/og-image-2026-11-22-singularity.png" />
-    <meta name="twitter:image:alt" content="Deep Field Ledger card for Nathaniel Nikolai Ladero: a recorded stellar singularity on true black with the name in Bodoni and one burnt-orange accent." />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="twitter:image:alt" content="Event-horizon card for Nathaniel Nikolai Ladero: a recorded stellar singularity with the name in Archivo and one photon accent." />
+<link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
-    <link rel="preload" href="/fonts/libre-bodoni-latin-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/newsreader-latin-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <title>Nathaniel Nikolai Ladero — AI Forward Engineer</title>
-    <noscript><style>.cold-read.is-armed p{opacity:1!important;transform:none!important}</style></noscript>
-    <script type="application/ld+json">
+<link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+<title>Nathaniel Nikolai Ladero — AI Forward Engineer</title>
+<noscript><style>.cold-read.is-armed{opacity:1!important;transform:none!important}.cold-read.is-armed p{opacity:1!important;transform:none!important}</style></noscript>
+<script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
@@ -129,9 +128,931 @@
         ]
       }
     </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<style>
+  @font-face { font-family:"Archivo"; font-weight:100 900; font-stretch:62% 125%; font-display:swap; src:url("/fonts/archivo-latin-var.woff2") format("woff2"); }
+  @font-face { font-family:"Source Serif 4"; font-weight:200 900; font-display:swap; src:url("/fonts/source-serif-4-latin-var.woff2") format("woff2"); }
+  @font-face { font-family:"JetBrains Mono"; font-weight:100 800; font-display:swap; src:url("/fonts/jetbrains-mono-latin-var.woff2") format("woff2"); }
+  :root {
+    --ground:#000; --ink:#F2EFE9; --muted:#B8B2A7; --signal:#FFB37A; --measure:#7FB8E8;
+    --rule:#59595F; --strong:#8A8A91; --bw:2px solid var(--ink); --bw3:3px solid var(--ink);
+    --disp:"Archivo",sans-serif; --serif:"Source Serif 4",serif; --mono:"JetBrains Mono",monospace;
+    --nav-h:34px;
+  }
+  * { box-sizing:border-box; border-radius:0 !important; }
+  html { color-scheme:dark; scrollbar-gutter:stable; scroll-behavior:smooth; scroll-padding-block-start:var(--nav-h); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--serif); font-size:1.0625rem; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  ::selection { background:var(--signal); color:#000; }
+  a { color:inherit; }
+  a:hover { background:var(--ink); color:#000; }
+  a:focus-visible, button:focus-visible { outline:3px solid var(--signal); outline-offset:2px; }
+  .mono { font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; }
+  .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  #progress { position:fixed; inset-block-start:0; inset-inline-start:0; z-index:60; inline-size:100%; block-size:4px; background:var(--signal); transform:scaleX(0); transform-origin:0 50%; }
+
+  /* Top bar: flush cells */
+  .topbar { position:sticky; top:0; z-index:50; display:flex; align-items:stretch; height:var(--nav-h); background:var(--ground); border-block-end:var(--bw3); }
+  .brand { display:flex; align-items:center; padding:0 14px; border-inline-end:var(--bw); font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:1.15rem; line-height:1; text-decoration:none; }
+  .brand:hover { background:var(--ink); color:#000; }
+  .brand i { font-style:normal; color:var(--signal); }
+  .brand:hover i { color:#000; }
+  nav.chapters { display:flex; flex:1; min-width:0; }
+  nav.chapters a { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:7px; min-height:0; height:100%; padding:0 8px; border-inline-start:1px solid var(--strong); text-decoration:none; font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; text-align:center; }
+  nav.chapters a b { color:var(--signal); font-weight:600; }
+  nav.chapters a:hover b { color:#000; }
+  nav.chapters a[aria-current="true"] { background:var(--signal); color:#000; }
+  nav.chapters a[aria-current="true"] b { color:#000; }
+
+  /* Hero */
+  .frontpage { display:flex; flex-direction:column; height:calc(100vh - var(--nav-h)); height:calc(100dvh - var(--nav-h)); overflow:hidden; border-block-end:var(--bw3); }
+  .hero-strip { display:flex; flex:none; flex-wrap:wrap; justify-content:space-between; gap:16px; padding:6px 20px; border-block-end:1px solid var(--strong); color:var(--signal); }
+  .hero-pic { position:relative; display:block; flex:1 1 auto; min-height:0; overflow:hidden; }
+  .hero-img { display:block; inline-size:100%; block-size:100%; object-fit:cover; object-position:center 38%; border-block-end:var(--bw3); transform:scale(var(--bh-zoom,1.3)); transform-origin:50% 45%; }
+  .horizon-video, .horizon-canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 38%; opacity:0; transition:opacity .3s ease; transform:scale(var(--bh-zoom,1.3)); transform-origin:50% 45%; }
+  .horizon-video.is-playing, .horizon-canvas.is-live { opacity:1; }
+  .horizon-canvas { display:block; transform:rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) scale(calc(1.07 * var(--bh-zoom,1.3))); transform-origin:50% 45%; will-change:transform; }
+
+  .hero-name { flex:none; margin:0; padding:12px 20px 8px; font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:min(clamp(1.8rem,9vw,8.5rem),13vh); font-size:min(clamp(1.8rem,9vw,8.5rem),13dvh); line-height:.92; letter-spacing:-.03em; text-transform:uppercase; border-block-end:var(--bw); overflow-wrap:break-word; }
+  @supports (-webkit-text-stroke: 1px transparent) {
+    .hero-name .out { color:transparent; -webkit-text-stroke:2.5px var(--ink); }
+    .cold-head .out { color:transparent; -webkit-text-stroke:2px var(--signal); }
+  }
+  .hero-name .dot { color:var(--signal); -webkit-text-stroke:0; }
+  .hero-cells { display:grid; flex:none; grid-template-columns:1.2fr .8fr 1.4fr; }
+  .hero-cells > * { padding:10px 20px; border-inline-end:1px solid var(--strong); margin:0; }
+  .hero-cells > *:last-child { border-inline-end:0; }
+  .hero-cells .role { font-family:var(--disp); font-stretch:125%; font-weight:800; font-size:1.15rem; text-transform:uppercase; letter-spacing:-.01em; }
+  .hero-cells .avail { font-size:1.0625rem; }
+
+  section.module { border-block-end:var(--bw3); scroll-margin-block-start:var(--nav-h); }
+  section.module:last-of-type { border-block-end:0; }
+  .mod-head { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:stretch; border-block-end:var(--bw); }
+  .mod-head .idx { padding:14px 20px; border-inline-end:var(--bw); font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:clamp(1.8rem,4vw,3rem); line-height:1; }
+  .mod-head .idx i { font-style:normal; color:var(--signal); }
+  .mod-head h2 { margin:0; align-self:center; padding:10px 20px; min-width:0; overflow-wrap:anywhere; font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:clamp(2rem,5.5vw,4.5rem); line-height:.95; letter-spacing:-.02em; text-transform:uppercase; }
+  .mod-head .coord { align-self:center; padding:10px 20px; text-align:end; color:var(--muted); border-inline-start:1px solid var(--strong); }
+
+  /* Cold split (Option A, brutalist skin) */
+  .cold-wrap { border-block-end:var(--bw3); }
+  .cold-kicker { padding:10px 20px; border-block-end:1px solid var(--strong); color:var(--signal); }
+  .cold { display:grid; grid-template-columns:1.15fr 3px 1fr; }
+  .cold > * { padding:28px 20px; }
+  .cold-head { font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:clamp(2.2rem,4.5vw,4rem); line-height:.95; letter-spacing:-.02em; text-transform:uppercase; margin:0; }
+  .cold-spine { background:var(--signal); padding:0 !important; }
+  .cold section { border-block-start:var(--bw); padding-block-start:16px; }
+  .cold section:first-child { border-block-start:0; padding-block-start:0; }
+  .cold section + section { margin-block-start:32px; }
+  .cold .note { font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 12px; }
+  .cold p { margin:0; max-width:38ch; }
+
+  /* Work */
+  .cons { margin:0; padding:24px 20px; font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:clamp(1.9rem,5vw,4.2rem); line-height:.98; letter-spacing:-.02em; text-transform:uppercase; border-block-end:1px solid var(--strong); }
+  .cons .arr { color:var(--signal); }
+  .work-prose { margin:0; padding:20px; max-width:64ch; font-size:1.125rem; border-block-end:1px solid var(--strong); }
+  .figrow { display:grid; grid-template-columns:1fr 1fr 1fr; border-block-end:var(--bw); }
+  .figrow > * { padding:20px; border-inline-end:1px solid var(--strong); }
+  .figrow > *:last-child { border-inline-end:0; }
+  .figrow b { display:block; font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:clamp(2rem,4.5vw,3.8rem); line-height:1; font-variant-numeric:tabular-nums; }
+  .figrow b.sig { color:var(--signal); }
+  .figrow span { display:block; margin-block-start:10px; }
+  .srow { display:grid; grid-template-columns:220px 1fr auto; border-block-end:1px solid var(--strong); }
+  .srow:last-child { border-block-end:0; }
+  .srow > * { padding:18px 20px; }
+  .srow .date { border-inline-end:1px solid var(--strong); color:var(--muted); align-self:stretch; }
+  .srow h3 { margin:0 0 8px; font-family:var(--disp); font-stretch:125%; font-weight:800; font-size:1.35rem; letter-spacing:-.01em; text-transform:uppercase; }
+  .srow .out-line { margin:0; color:var(--muted); max-width:62ch; }
+  .srow .metric { font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:1.7rem; color:var(--signal); text-align:end; white-space:nowrap; }
+
+  /* Open source */
+  .life { display:grid; grid-template-columns:auto 1fr auto; align-items:center; border-block-end:var(--bw); }
+  .life > * { padding:20px; }
+  .life .fig { font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:clamp(3rem,8vw,6.5rem); line-height:1; font-variant-numeric:tabular-nums; border-inline-end:var(--bw); }
+  .life .stamp { color:var(--muted); text-align:end; border-inline-start:1px solid var(--strong); align-self:stretch; display:flex; align-items:center; }
+  .counters { display:grid; grid-template-columns:repeat(4,1fr); border-block-end:1px solid var(--strong); }
+  .counters > * { padding:16px 20px; border-inline-end:1px solid var(--strong); }
+  .counters > *:last-child { border-inline-end:0; }
+  .counters b { display:block; font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:clamp(1.6rem,3vw,2.4rem); line-height:1; font-variant-numeric:tabular-nums; }
+  .counters span { display:block; margin-block-start:8px; color:var(--muted); }
+  .streak { display:grid; grid-template-columns:52px 1fr auto; align-items:center; border-block-end:1px solid var(--strong); }
+  .streak > * { padding:14px 20px; min-width:0; }
+  .streak .rk { color:var(--muted); border-inline-end:1px solid var(--strong); align-self:stretch; display:flex; align-items:center; }
+  .streak .nm { font-family:var(--disp); font-stretch:125%; font-weight:800; font-size:1.15rem; text-transform:uppercase; letter-spacing:-.01em; overflow-wrap:anywhere; }
+  .streak .val { font-family:var(--mono); font-size:1.05rem; font-variant-numeric:tabular-nums; text-align:end; overflow-wrap:anywhere; }
+  .feat { display:grid; grid-template-columns:repeat(3,1fr); border-block-end:var(--bw); }
+  .feat > a { display:block; padding:20px; border-inline-end:1px solid var(--strong); text-decoration:none; }
+  .feat > a:last-child { border-inline-end:0; }
+  .feat h3 { margin:0 0 6px; font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:1.55rem; text-transform:uppercase; letter-spacing:-.01em; }
+  .feat .dl { font-family:var(--mono); font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; color:var(--signal); margin:0 0 14px; }
+  .feat > a:hover .dl { color:#000; }
+  .feat p { margin:0; color:var(--muted); }
+  .feat > a:hover p { color:#000; }
+  .idxrow { display:flex; justify-content:space-between; gap:20px; padding:12px 20px; border-block-end:1px solid var(--strong); text-decoration:none; }
+  .idxrow .n { font-family:var(--disp); font-stretch:125%; font-weight:700; text-transform:uppercase; min-width:0; overflow-wrap:anywhere; }
+  .idxrow .m { font-family:var(--mono); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); text-align:end; overflow-wrap:anywhere; }
+  .idxrow:hover .m { color:#000; }
+
+  /* Method + contact + footer */
+  .method-prose { margin:0; padding:24px 20px; max-width:68ch; font-size:1.2rem; border-block-end:1px solid var(--strong); }
+  .specrow { display:grid; grid-template-columns:240px 1fr; border-block-end:1px solid var(--strong); }
+  .specrow .k { padding:16px 20px; border-inline-end:1px solid var(--strong); font-family:var(--disp); font-stretch:125%; font-weight:800; font-size:1.15rem; text-transform:uppercase; }
+  .specrow .v { padding:16px 20px; font-size:1.125rem; }
+  .reads { display:grid; grid-template-columns:repeat(3,1fr); }
+  .reads > * { padding:16px 20px; border-inline-end:1px solid var(--strong); }
+  .reads > *:last-child { border-inline-end:0; }
+  .reads b { display:block; font-family:var(--disp); font-stretch:125%; font-weight:800; font-size:1.2rem; text-transform:uppercase; }
+  .reads span { display:block; margin-block-start:6px; color:var(--muted); }
+  .email { display:block; padding:28px 20px; border-block-end:var(--bw); font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:clamp(1.125rem,5.2vw,3.4rem); letter-spacing:-.02em; text-transform:uppercase; text-decoration:none; overflow-wrap:break-word; }
+  .next { margin:0; padding:16px 20px; color:var(--muted); border-block-end:1px solid var(--strong); }
+  .foot-links { display:flex; flex-wrap:wrap; border-block-start:var(--bw); }
+  .foot-links a { padding:14px 20px; border-inline-end:1px solid var(--strong); text-decoration:none; font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; }
+  .foot-note { padding:12px 20px; color:var(--muted); }
+
+  @media (max-width:699px) {
+    nav.chapters a { font-size:.72rem; letter-spacing:.08em; padding:0 4px; }
+    nav.chapters a b { display:none; }
+    .hero-cells, .figrow, .counters, .reads { grid-template-columns:1fr; }
+    .hero-cells > *, .figrow > *, .counters > *, .reads > * { border-inline-end:0; border-block-end:1px solid var(--strong); }
+    .hero-pic { overflow:hidden; }
+    .hero-img { block-size:100%; object-position:center 57%; transform:scale(1.4); transform-origin:center 58%; }
+    .horizon-video, .horizon-canvas { object-position:center 57%; transform:scale(1.4); transform-origin:center 58%; }
+    .cold { grid-template-columns:3px 1fr; }
+    .cold-head { grid-column:2; }
+    .cold-spine { grid-row:1; }
+    .cold > div:last-child { grid-column:2; }
+    .srow { grid-template-columns:1fr; }
+    .srow .date { border-inline-end:0; }
+    .srow .metric { text-align:start; }
+    .feat { grid-template-columns:1fr; }
+    .feat > a { border-inline-end:0; border-block-end:1px solid var(--strong); }
+    .streak { grid-template-columns:40px 1fr auto; }
+    .specrow { grid-template-columns:1fr; }
+    .specrow .k { border-inline-end:0; padding-block-end:0; }
+    .life { grid-template-columns:1fr; }
+    .life .fig { border-inline-end:0; }
+    .life .stamp { border-inline-start:0; text-align:start; }
+    .mod-head { grid-template-columns:auto minmax(0,1fr); }
+    .mod-head .idx { font-size:1.5rem; padding:14px 16px; }
+    .mod-head h2 { font-size:clamp(1.65rem,8.5vw,2.6rem); padding:10px 16px; }
+    .mod-head .coord { display:none; }
+  }
+  @media (max-width:480px) {
+    :root { --nav-h:59px; }
+    html { scroll-padding-block-start:var(--nav-h); }
+    section.module { scroll-margin-block-start:var(--nav-h); }
+    .topbar { flex-wrap:wrap; }
+    .brand { flex:1 1 100%; height:28px; padding:0 16px; font-size:1.05rem; border-inline-end:0; border-block-end:var(--bw); }
+    nav.chapters { flex:1 1 100%; }
+    nav.chapters a { height:28px; }
+  }
+  @media (max-width:400px) {
+    .email { font-size:clamp(1.05rem,5.4vw,1.35rem); }
+    .email .seg { display:block; }
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Back to top">N<i>.</i></a>
+  <nav class="chapters" aria-label="Chapters">
+    <a href="#work"><b>01</b> Work</a>
+    <a href="#oss"><b>02</b> Open Source</a>
+    <a href="#method"><b>03</b> Approach</a>
+    <a href="#contact"><b>04</b> Contact</a>
+  </nav>
+</header>
+<main id="top">
+<div class="frontpage">
+  <div class="hero-strip mono"><span>Event horizon / Portfolio / 2026</span><span>March 2023 to May 2026</span></div>
+  <picture class="hero-pic">
+    <source media="(max-width:699px)" srcset="/horizon-poster-phone.webp" />
+    <img class="hero-img" src="/horizon-poster-desktop.webp" alt="Black hole with a glowing accretion disc" width="1600" height="900" />
+    <video class="horizon-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+      <source src="/horizon-desktop.webm" type="video/webm; codecs=av1" />
+      <source src="/horizon-desktop.mp4" type="video/mp4; codecs=avc1.42E01E" />
+    </video>
+    <canvas class="horizon-canvas" aria-hidden="true"></canvas>
+  </picture>
+  <h1 class="hero-name">Nathaniel <span class="out">Ladero</span><span class="dot">.</span></h1>
+  <div class="hero-cells">
+    <p class="role">AI Forward Engineer</p>
+    <p class="mono">Philippines · Remote<br />Agentic systems</p>
+    <p class="avail">Open to AI engineering and forward-deployed roles — remote.</p>
+  </div>
+</div>
+
+  <section class="cold-wrap" aria-label="The record">
+    <p class="cold-kicker mono">The record / Cold read</p>
+    <div class="cold">
+      <p class="cold-head">Agentic systems that hold up in the <span class="out">real</span> world.</p>
+      <div class="cold-spine" aria-hidden="true"></div>
+      <div>
+        <section>
+          <p class="note">01 — The systems</p>
+          <p>Hire a backend engineer who ships production C#/.NET systems: payments, cash management, and access control, built with EF Core, Dapper, and Redis.</p>
+        </section>
+        <section>
+          <p class="note">02 — The record</p>
+          <p>Formerly a backend developer at Xentra (March 2023 to May 2026); the delivered record holds 1,182 commits across 17 repositories; the newest entry measures a worst-case payment query from about 60 seconds to under one second.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="module" id="work" aria-labelledby="work-h">
+    <div class="mod-head">
+      <span class="idx">01<i>.</i></span>
+      <h2 id="work-h">Work</h2>
+      <p class="coord mono">3 engagements<br />Mar 2023 – May 2026</p>
+    </div>
+    <p class="cons">60 seconds <span class="arr">→</span> under 1 second</p>
+    <p class="work-prose">Formerly a Backend Developer at Xentra Infotech Solutions Inc., I built payments, cash management, and access control with a team of eleven on C#/.NET, EF Core, Dapper, and Redis.</p>
+    <div class="figrow">
+      <div><b>1,182</b><span class="mono">Commits recovered · 17 repos · 21 scanned</span></div>
+      <div><b class="sig">0</b><span class="mono">High or critical Snyk findings</span></div>
+      <div><b>11</b><span class="mono">Team — 3 front, 3 back, lead, PM, BA, 2 QA</span></div>
+    </div>
+    <div class="srow">
+      <p class="date mono">June 2024 – May 2026<br />Backend Developer</p>
+      <div><h3>Payments and platform services</h3><p class="out-line">Reduced worst-case payment-query time from about 60 seconds to under one second. Migrated AWS-hosted services from MySql.Data to MySqlConnector and tuned indexes.</p></div>
+      <p class="metric">98%</p>
+    </div>
+    <div class="srow">
+      <p class="date mono">June 2023 – May 2024<br />Junior Backend Developer</p>
+      <div><h3>Payments and cash-management endpoints</h3><p class="out-line">Cut read latency by over 40% with EF Core, Dapper, and Redis. Removed N+1 queries and added missing indexes on reporting endpoints.</p></div>
+      <p class="metric">40%+</p>
+    </div>
+    <div class="srow">
+      <p class="date mono">March 2023 – June 2023<br />Backend Developer Intern</p>
+      <div><h3>Scoped ASP.NET Core and MySQL fixes</h3><p class="out-line">Completed a four-month final-year software-development internship. Isolated defects in assigned modules with endpoint tests.</p></div>
+      <p class="metric">4 mo</p>
+    </div>
+  </section>
+
+  <section class="module" id="oss" aria-labelledby="oss-h">
+    <div class="mod-head">
+      <span class="idx">02<i>.</i></span>
+      <h2 id="oss-h">Open Source</h2>
+      <p class="coord mono">14 repos<br />Measured 2026-12-15</p>
+    </div>
+    <div class="life">
+      <p class="fig">74,197</p>
+      <p class="mono">NPM downloads / lifetime<br />13 packages · ranked live</p>
+      <p class="stamp mono">Measured 2026-12-15<br />Newest day 2026-12-15</p>
+    </div>
+    <div class="counters">
+      <div><b>14</b><span class="mono">Published repos</span></div>
+      <div><b>6,606</b><span class="mono">Contributions</span></div>
+      <div><b>4,081</b><span class="mono">Commits</span></div>
+      <div><b>13</b><span class="mono">NPM packages</span></div>
+    </div>
+    <div id="streaks"></div>
+    <div class="feat">
+      <a href="https://github.com/nathwn12/oc-collections">
+        <h3>oc-collections</h3>
+        <p class="dl">54,618 downloads</p>
+        <p>Install OpenCode plugins, MCP servers, and CLIs one package at a time from a single npm workspace.</p>
+      </a>
+      <a href="https://github.com/nathwn12/puppet">
+        <h3>puppet</h3>
+        <p class="dl">7,518 downloads</p>
+        <p>Drive Windows apps over MCP without stealing focus or moving the pointer: screenshot, windows, input, and cursor.</p>
+      </a>
+      <a href="https://github.com/nathwn12/hand">
+        <h3>hand</h3>
+        <p class="dl">6,798 downloads</p>
+        <p>Give an AI agent one MCP server for headless Chrome and the Windows desktop: 45 tools, one Rust binary, background-first delivery, no pointer steal.</p>
+      </a>
+    </div>
+    <a class="idxrow" href="https://github.com/nathwn12/gladius"><span class="n">gladius</span><span class="m">5,263 downloads</span></a>
+    <a class="idxrow" href="https://github.com/nathwn12/my-chromium-extensions"><span class="n">my-chromium-extensions</span><span class="m">JavaScript</span></a>
+    <a class="idxrow" href="https://github.com/nathwn12/spotify-playlist-to-youtube"><span class="n">spotify-playlist-to-youtube</span><span class="m">Rust</span></a>
+    <a class="idxrow" href="https://github.com/nathwn12/potflix"><span class="n">potflix</span><span class="m">Rust</span></a>
+    <a class="idxrow" href="https://github.com/nathwn12/arc-installer"><span class="n">arc-installer</span><span class="m">Rust</span></a>
+    <a class="idxrow" href="https://github.com/nathwn12/aimp-discord-presence"><span class="n">aimp-discord-presence</span><span class="m">C++</span></a>
+    <a class="idxrow" href="https://github.com/nathwn12/bytefry"><span class="n">bytefry</span><span class="m">JavaScript</span></a>
+    <a class="idxrow" href="https://github.com/nathwn12/vencord-bootstrap"><span class="n">vencord-bootstrap</span><span class="m">PowerShell</span></a>
+  </section>
+
+  <section class="module" id="method" aria-labelledby="method-h">
+    <div class="mod-head">
+      <span class="idx">03<i>.</i></span>
+      <h2 id="method-h">Approach</h2>
+      <p class="coord mono">4 steps<br />Spec · tests · review</p>
+    </div>
+    <p class="method-prose">I build agent tools: MCP servers that give a model a useful, bounded way into a real browser and the Windows desktop, then check what it actually did. OpenCode and Codex sit in the daily loop, with local open-weight models alongside hosted tools. The work runs from a written spec to tests and review, so a change is verifiable before it ships.</p>
+    <div class="specrow"><p class="k">Spec</p><p class="v">Written brief, then tests, then review.</p></div>
+    <div class="specrow"><p class="k">Run</p><p class="v">Local open-weight models beside hosted tools.</p></div>
+    <div class="specrow"><p class="k">Build</p><p class="v">Bounded ways into a real browser.</p></div>
+    <div class="specrow"><p class="k">Verify</p><p class="v">What the model actually did.</p></div>
+    <div class="reads">
+      <div><b>Backend Developer</b><span class="mono">Role · Xentra</span></div>
+      <div><b>Mar 2023 – May 2026</b><span class="mono">Period</span></div>
+      <div><b>Remote</b><span class="mono">Base · Philippines</span></div>
+    </div>
+  </section>
+
+  <section class="module" id="contact" aria-labelledby="contact-h">
+    <div class="mod-head">
+      <span class="idx">04<i>.</i></span>
+      <h2 id="contact-h">Contact</h2>
+      <p class="coord mono">Open<br />Remote</p>
+    </div>
+    <a class="email" href="mailto:nathanielnikolai.ladero@gmail.com"><span class="seg">nathanielnikolai</span><span class="seg"><wbr>.ladero@</span><span class="seg"><wbr>gmail.com</span></a>
+    <p class="next mono">Open to AI engineering and forward-deployed roles — remote.</p>
+    <div class="foot-links">
+      <a href="https://nathwn12.github.io/Nathaniel-Nikolai-Ladero-Resume.pdf">Résumé</a>
+      <a href="https://nathwn12.github.io/Nathaniel-Nikolai-Ladero-CV.pdf">CV</a>
+      <a href="https://nathwn12.github.io/llms.txt">llms.txt</a>
+      <a href="https://github.com/nathwn12">GitHub</a>
+    </div>
+    <p class="foot-note mono">NL / Event horizon / 2026</p>
+  </section>
+</main>
+<script>
+(function () {
+  var bar = document.getElementById("progress");
+  var links = document.querySelectorAll("nav.chapters a");
+  var currentId = null;
+  function setCurrent(id) {
+    if (id === currentId) return;
+    currentId = id;
+    links.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  var sections = ["work", "oss", "method", "contact"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var tops = [];
+  var scrollMax = 1;
+  function measure() {
+    tops = sections.map(function (el) { return el.getBoundingClientRect().top + scrollY; });
+    scrollMax = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  }
+  function atBottom() {
+    return scrollY >= scrollMax - 2;
+  }
+  function currentAt() {
+    if (atBottom()) return "contact";
+    var y = scrollY + innerHeight * 0.42;
+    var cur = null;
+    sections.forEach(function (el, i) {
+      if (tops[i] <= y) cur = el.id;
+    });
+    return cur;
+  }
+  var rafPending = false;
+  function onScroll() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(function () {
+      rafPending = false;
+      bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, scrollY / scrollMax)) + ")";
+      setCurrent(currentAt());
+    });
+  }
+  measure();
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", function () { measure(); onScroll(); });
+  addEventListener("load", function () { measure(); onScroll(); });
+  onScroll();
+
+  var data = [
+    ["oc-flight-deck", 14148], ["@nathwn12/oc-bifrost", 9095], ["puppet-mcp", 7518],
+    ["oc-talk", 6806], ["hand-mcp", 6798], ["gladius-mcp", 5263], ["oc-harness-setup", 5250],
+    ["@nathwn12/janua", 4851], ["rea-shim", 4542], ["oc-title", 2819],
+    ["oc-discord-rpc", 2770], ["oc-phone-link", 2418], ["oc-plugin-view", 1919]
+  ];
+  var wrap = document.getElementById("streaks");
+  data.forEach(function (row, i) {
+    var div = document.createElement("div");
+    div.className = "streak";
+    div.innerHTML = '<span class="rk mono">' + String(i + 1).padStart(2, "0") + '</span>' +
+      '<span class="nm">' + row[0] + '</span>' +
+      '<span class="val">' + row[1].toLocaleString("en-US") + '</span>';
+    wrap.appendChild(div);
+  });
+
+  /* OG horizon stack: recorded loop + live WebGL black hole over the poster. */
+  var horizonVideo = document.querySelector(".horizon-video");
+  var horizonCanvas = document.querySelector(".horizon-canvas");
+  var horizonPic = document.querySelector(".hero-pic");
+try { var bhZoomParam = parseFloat(new URLSearchParams(location.search).get("bh")); if (!isNaN(bhZoomParam) && bhZoomParam >= 1 && bhZoomParam <= 2.4) document.documentElement.style.setProperty("--bh-zoom", String(bhZoomParam)); } catch (e) {}
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var motionOK = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+  if (horizonVideo && motionOK && !saveData && window.matchMedia("(pointer: fine)").matches && window.matchMedia("(min-width: 1100px)").matches) {
+    var hvPlay = function () {
+      if (!document.hidden && horizonVideo.getBoundingClientRect().bottom > 0) { horizonVideo.play().catch(function () {}); }
+      else { horizonVideo.pause(); }
+    };
+    horizonVideo.addEventListener("play", function () { horizonVideo.classList.add("is-playing"); });
+    horizonVideo.addEventListener("pause", function () { horizonVideo.classList.remove("is-playing"); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) hvPlay(); else horizonVideo.pause();
+      }).observe(horizonVideo);
+    }
+    document.addEventListener("visibilitychange", hvPlay);
+    hvPlay();
+  }
+  /* Live WebGL black hole (port of src/lib/blackhole; optics pinned verbatim). */
+  var BH_QUALITY_HEIGHT = { low: 720, medium: 960, high: 1440, ultra: 1920 };
+  var BH_MAX_DPR = 2;
+  var BH_OPTICS = { center: [0.5152, 0.4529], tilt: 0.2157, scale: 27.5, inclination: 0.072, inner: 1.51, loopSeconds: 8 };
+  var BH_VERTEX = `#version 300 es
+precision highp float;
+in vec2 in_pos;
+void main() {
+  gl_Position = vec4(in_pos, 0.0, 1.0);
+}`;
+  var BH_HEADER = `#version 300 es
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+`;
+  var BH_GEOMETRY = BH_HEADER + `
+// GPU-only optical map. Unit Schwarzschild radius; no imported image or LUT.
+uniform vec2 uResolution;
+uniform vec2 uCenter;
+uniform float uTilt;
+uniform float uFov;
+uniform float uScale;
+uniform float uInclination;
+uniform float uInner;
+layout(location = 0) out vec4 map0;
+layout(location = 1) out vec4 map1;
+layout(location = 2) out vec4 map2;
+
+vec3 acceleration(vec3 p, float h2) {
+  float r2 = dot(p, p);
+  return -1.5 * h2 * p / (r2 * r2 * sqrt(r2));
+}
+
+void main() {
+  vec2 p = (gl_FragCoord.xy - uCenter * uResolution) / uResolution.y / uFov;
+  float c = cos(uTilt), s = sin(uTilt);
+  p = mat2(c, -s, s, c) * p * uScale;
+  float b = length(p);
+  float w = smoothstep(0.3, 1.5, -p.y) * (1.0 - smoothstep(5.0, 7.0, b));
+  float critical = 2.598;
+  if (b > critical) p *= (critical + (b - critical) * (1.0 + 0.30 * w)) / b;
+  const float observer = 80.0;
+  vec3 origin = observer * vec3(0.0, sin(uInclination), cos(uInclination));
+  vec3 forward = -normalize(origin);
+  vec3 right = vec3(1.0, 0.0, 0.0);
+  vec3 up = normalize(cross(right, forward));
+  origin += p.x * right + p.y * up;
+  vec3 v = forward;
+  float h2 = dot(cross(origin, v), cross(origin, v));
+  vec3 pos = origin;
+  map0 = vec4(0.0); map1 = vec4(0.0); map2 = vec4(0.0);
+  int hits = 0;
+  for (int i = 0; i < 540; i++) {
+    float r = length(pos);
+    if (r < 1.015) break;
+    if (r > 85.0 && dot(pos, v) > 0.0) break;
+    float dt = clamp(r * 0.052, 0.012, 3.0);
+    vec3 a = acceleration(pos, h2);
+    vec3 halfv = v + a * dt * 0.5;
+    vec3 next = pos + halfv * dt;
+    vec3 nextv = halfv + acceleration(next, h2) * dt * 0.5;
+    if (pos.y * next.y < 0.0) {
+      float f = pos.y / (pos.y - next.y);
+      vec3 hit = mix(pos, next, f);
+      float rr = length(hit.xz);
+      if (rr > uInner && rr < 34.0) {
+        vec4 data = vec4(rr, atan(hit.z, hit.x), abs(nextv.y), 1.0);
+        if (hits == 0) map0 = data;
+        if (hits == 1) map1 = data;
+        if (hits == 2) map2 = data;
+        hits++;
+        if (hits >= 3) break;
+      }
+    }
+    pos = next; v = nextv;
+  }
+}`;
+  var BH_RADIANCE = `
+// Calibrated radial radiance only; no reference-image pixels or texture.
+const int PROFILE_N = 18;
+const float RADII[PROFILE_N] = float[PROFILE_N](
+  1.600000, 1.850000, 2.100000, 2.400000, 2.700000, 3.000000,
+  3.400000, 3.800000, 4.300000, 4.900000, 5.600000, 6.500000,
+  7.600000, 9.000000, 10.700000, 12.800000, 15.500000, 19.000000
+);
+const vec3 UPPER[PROFILE_N] = vec3[PROFILE_N](
+  vec3(0.255777, 0.166983, 0.130913), vec3(0.137799, 0.112648, 0.095081),
+  vec3(0.264506, 0.176011, 0.157152), vec3(0.454691, 0.277004, 0.215472),
+  vec3(0.804536, 0.516623, 0.372846), vec3(1.150769, 0.757494, 0.551068),
+  vec3(1.673280, 1.122596, 0.815232), vec3(1.971796, 1.355241, 0.988191),
+  vec3(1.381316, 0.953994, 0.710846), vec3(1.212427, 0.769973, 0.538510),
+  vec3(0.632655, 0.452315, 0.354578), vec3(0.504023, 0.315987, 0.231414),
+  vec3(0.303187, 0.201846, 0.163637), vec3(0.012821, 0.011026, 0.008847),
+  vec3(0.001271, 0.001093, 0.000877), vec3(0.000438, 0.000377, 0.000303),
+  vec3(0.000001, 0.000000, 0.000000), vec3(0.000000, 0.000000, 0.000000)
+);
+const vec3 LOWER[PROFILE_N] = vec3[PROFILE_N](
+  vec3(0.000000, 0.000000, 0.000000), vec3(0.233461, 0.154232, 0.134631),
+  vec3(0.392270, 0.241803, 0.181831), vec3(0.553336, 0.335322, 0.237910),
+  vec3(0.720745, 0.450136, 0.316339), vec3(0.930359, 0.597947, 0.426111),
+  vec3(1.302152, 0.882694, 0.646073), vec3(1.496130, 1.043103, 0.770311),
+  vec3(1.466698, 1.060739, 0.801137), vec3(1.110652, 0.758425, 0.554937),
+  vec3(0.974833, 0.643935, 0.452933), vec3(0.489304, 0.319002, 0.232886),
+  vec3(0.459541, 0.279972, 0.193965), vec3(0.207503, 0.128341, 0.098463),
+  vec3(0.019420, 0.016701, 0.013400), vec3(0.006035, 0.005190, 0.004164),
+  vec3(0.002372, 0.002040, 0.001636), vec3(0.000000, 0.000000, 0.000000)
+);
+const vec3 GRAZING[PROFILE_N] = vec3[PROFILE_N](
+  vec3(0.501431, 0.383656, 0.323421), vec3(0.594023, 0.435577, 0.352526),
+  vec3(0.444722, 0.360840, 0.306858), vec3(0.530725, 0.417036, 0.366201),
+  vec3(0.889255, 0.628932, 0.505206), vec3(1.389388, 0.980254, 0.755381),
+  vec3(1.798031, 1.323533, 1.027938), vec3(2.046291, 1.551282, 1.215553),
+  vec3(2.129368, 1.670683, 1.322172), vec3(1.976563, 1.561564, 1.261436),
+  vec3(1.794290, 1.370349, 1.106133), vec3(1.308990, 0.979743, 0.789233),
+  vec3(0.924975, 0.641772, 0.498919), vec3(0.479225, 0.351105, 0.285022),
+  vec3(0.200028, 0.149638, 0.130981), vec3(0.054028, 0.046464, 0.037279),
+  vec3(0.011962, 0.010287, 0.008254), vec3(0.000000, 0.000000, 0.000000)
+);
+vec3 fittedRadiance(float radius, float incidence, bool upper) {
+  if (radius < RADII[0] || radius > RADII[PROFILE_N - 1]) return vec3(0.0);
+  int k = 0;
+  for (int i = 0; i < PROFILE_N - 2; i++) if (radius > RADII[i + 1]) k = i + 1;
+  float f = clamp((radius - RADII[k]) / (RADII[k + 1] - RADII[k]), 0.0, 1.0);
+  vec3 a = upper ? mix(UPPER[k], UPPER[k + 1], f) : mix(LOWER[k], LOWER[k + 1], f);
+  vec3 b = mix(GRAZING[k], GRAZING[k + 1], f);
+  float grazing = 1.0 - smoothstep(0.12, 0.32, incidence);
+  return mix(a, b, grazing);
+}
+`;
+  var BH_EMISSION = BH_HEADER + `
+// Procedural plasma. All noise is evaluated algebraically; no image textures.
+uniform vec2 uResolution;
+uniform float uTime;
+uniform vec2 uCenter;
+uniform float uTilt;
+uniform float uFov;
+uniform sampler2D uMap0;
+uniform sampler2D uMap1;
+uniform sampler2D uMap2;
+out vec4 fragColor;
+const float TAU = 6.28318530718;
+
+float hash21(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+float noiseP(vec2 p, float period) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  vec2 i0 = vec2(i.x, mod(i.y, period));
+  vec2 i1 = vec2(i.x, mod(i.y + 1.0, period));
+  return mix(mix(hash21(i0), hash21(i0 + vec2(1, 0)), f.x),
+             mix(hash21(i1), hash21(i1 + vec2(1, 0)), f.x), f.y);
+}
+float fbmP(vec2 p, float period, float footprint) {
+  float n = 0.0, amp = 0.52;
+  for (int i = 0; i < 5; i++) {
+    float aa = 1.0 - smoothstep(0.65, 2.1, footprint);
+    n += amp * mix(0.5, noiseP(p, period), aa);
+    p *= 2.0; period *= 2.0; footprint *= 2.0; amp *= 0.49;
+  }
+  return n;
+}
+` + BH_RADIANCE + `
+vec3 plasma(vec4 data) {
+  float r = data.x;
+  if (r < 0.1) return vec3(0.0);
+  float phi = data.y;
+  float phase = TAU * uTime / 8.0;
+  float a = phi / TAU;
+  float t = phase / TAU;
+  float inner = 1.0 - smoothstep(3.5, 9.0, r);
+  float n0 = noiseP(vec2(r * 1.7, a * 48.0 - t * 12.0), 12.0);
+  float n1 = noiseP(vec2(r * 1.7 + 19.6, a * 48.0 - t * 24.0), 12.0);
+  float swirl = mix(n0, n1, inner * 0.65);
+  float finewarp = noiseP(vec2(r * 5.3, a * 64.0 - t * 32.0 + r * 0.3), 16.0);
+  float rw = r + (swirl - 0.5) * 0.25 + (finewarp - 0.5) * 0.055;
+  float footprint = abs(dFdx(r)) + abs(dFdy(r));
+  float filament = fbmP(vec2(rw * 8.0, a * 60.0 - t * 15.0 + rw * 0.18), 15.0, footprint * 8.0);
+  float filament2 = fbmP(vec2(rw * 2.0 + 72.0, a * 128.0 - t * 64.0), 32.0, footprint * 2.0);
+  float density = pow(0.10 + 1.64 * filament, 2.25);
+  density *= 0.65 + 0.74 * filament2;
+  vec2 pp = (gl_FragCoord.xy - uCenter * uResolution) / uResolution.y / uFov;
+  bool upper = (-sin(uTilt) * pp.x + cos(uTilt) * pp.y) >= 0.0;
+  float front = pow(max(0.0, sin(phi)), 8.0) * (1.0 - smoothstep(0.12, 0.32, data.z));
+  float frontBoost = 1.0 + 1.9 * front * smoothstep(6.0, 9.5, r);
+  float outerFade = 1.0 - smoothstep(11.8, 15.0, r);
+  return fittedRadiance(r, data.z, upper) * (density / 0.84) * frontBoost * outerFade;
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec4 a = texture(uMap0, uv), b = texture(uMap1, uv), c = texture(uMap2, uv);
+  float opacity = 0.72 * exp(-pow((a.x - 13.0) / 5.0, 2.0)) * (1.0 - smoothstep(0.12, 0.32, a.z));
+  float transmission = exp(-opacity);
+  vec3 col = plasma(a) + transmission * (plasma(b) * 0.86 + plasma(c) * 0.55);
+  vec2 p = (gl_FragCoord.xy - uCenter * uResolution) / uResolution.y / uFov;
+  float radius = length(p) * 27.5;
+  vec2 q = mat2(cos(uTilt), -sin(uTilt), sin(uTilt), cos(uTilt)) * p;
+  col *= max(smoothstep(2.61, 2.68, radius), 1.0 - smoothstep(0.040, 0.058, abs(q.y)));
+  float az = atan(q.y, q.x) / TAU;
+  float stream = noiseP(vec2(radius * 2.2, az * 20.0 - uTime / 8.0 * 5.0), 5.0);
+  float silk = fbmP(vec2(radius * 12.0 + (stream - 0.5) * 0.6, az * 32.0 - uTime / 8.0 * 8.0), 8.0, 27.5 / uResolution.y / uFov * 12.0);
+  float arcMask = smoothstep(0.018, 0.055, abs(q.y));
+  col *= mix(1.0, 0.58 + 0.84 * silk, arcMask);
+  float px = 27.5 / uResolution.y / uFov;
+  float d = abs(radius - 2.598);
+  float ring = (1.0 - smoothstep(px * 0.08, px * 0.76, d)) * 0.54;
+  ring += 0.055 * exp(-pow(d / (px * 2.5), 2.0));
+  float upper = smoothstep(-0.01, 0.03, p.y);
+  ring *= mix(0.42, 1.0, upper);
+  col += ring * vec3(1.0, 0.64, 0.46);
+  fragColor = vec4(col, 1.0);
+}`;
+  var BH_BLUR = BH_HEADER + `
+uniform sampler2D uSource;
+uniform vec2 uResolution;
+uniform vec2 uDirection;
+out vec4 fragColor;
+void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec3 c = texture(uSource, uv).rgb * 0.14446445;
+  c += (texture(uSource, uv + uDirection * 1.411765).rgb + texture(uSource, uv - uDirection * 1.411765).rgb) * 0.235176;
+  c += (texture(uSource, uv + uDirection * 3.294118).rgb + texture(uSource, uv - uDirection * 3.294118).rgb) * 0.141176;
+  c += (texture(uSource, uv + uDirection * 5.176471).rgb + texture(uSource, uv - uDirection * 5.176471).rgb) * 0.057647;
+  c += (texture(uSource, uv + uDirection * 7.058824).rgb + texture(uSource, uv - uDirection * 7.058824).rgb) * 0.014117;
+  fragColor = vec4(c, 1.0);
+}`;
+  var BH_COMPOSITE = BH_HEADER + `
+uniform vec2 uResolution;
+uniform vec2 uCenter;
+uniform float uTilt;
+uniform float uFov;
+uniform float uTime;
+uniform sampler2D uEmission;
+uniform sampler2D uBloom0;
+uniform sampler2D uBloom1;
+uniform sampler2D uBloom2;
+uniform sampler2D uBloom3;
+out vec4 fragColor;
+float hash21(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * vec3(.1031, .1030, .0973));
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+vec3 stars(vec2 uv) {
+  vec2 p = uv * 280.0;
+  vec2 id = floor(p), f = fract(p);
+  float h = hash21(id + 37.1);
+  vec2 pos = 0.15 + 0.7 * vec2(hash21(id + 11.1), hash21(id + 89.3));
+  vec2 d = (f - pos) * 960.0 / 280.0;
+  d.x += d.y * 0.28;
+  float light = exp(-dot(d * vec2(1.3, 0.82), d * vec2(1.3, 0.82)) * 2.8);
+  float density = step(0.984, h);
+  float bright = 0.028 + 0.16 * pow(hash21(id + 78.9), 3.0);
+  return light * density * bright * vec3(0.96, 0.93, 0.91);
+}
+void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  vec3 base = texture(uEmission, uv).rgb;
+  vec3 b0 = texture(uBloom0, uv).rgb;
+  vec3 b1 = texture(uBloom1, uv).rgb;
+  vec3 b2 = texture(uBloom2, uv).rgb;
+  vec3 b3 = texture(uBloom3, uv).rgb;
+  vec3 hdr = base * 0.96 + 0.13 * b0 + 0.035 * b1;
+  vec3 col = 1.0 - exp(-hdr * 1.45);
+  vec2 p = (gl_FragCoord.xy - uCenter * uResolution) / uResolution.y / uFov;
+  float co = cos(uTilt), si = sin(uTilt);
+  vec2 q = mat2(co, -si, si, co) * p;
+  float coreFalloff = smoothstep(0.015, 0.19, length(q));
+  float blue = (dot(b2, vec3(0.3, 0.5, 0.2)) * 0.085 +
+                dot(b3, vec3(0.3, 0.5, 0.2)) * 0.18) * coreFalloff;
+  blue += 0.205 * exp(-dot(q / vec2(0.235, 0.16), q / vec2(0.235, 0.16))) * coreFalloff;
+  float planeHaze = 0.35 * exp(-pow(q.x / 0.35, 4.0) - pow(q.y / 0.068, 2.0));
+  planeHaze *= (1.0 - exp(-pow(q.x / 0.14, 2.0))) * (0.7 + 0.4 * tanh(q.x * 6.0));
+  blue += planeHaze;
+  col += vec3(0.26, 0.59, 0.83) * blue * pow(max(0.0, 1.0 - max(col.r, max(col.g, col.b))), 0.8);
+  float holeMask = smoothstep(0.093, 0.102, length(p));
+  col += stars(uv) * holeMask;
+  col *= 1.0 - 0.34 * smoothstep(0.40, 0.76, length(uv - 0.5));
+  float grain = hash21(gl_FragCoord.xy);
+  col += (grain - 0.5) * 0.045;
+  fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}`;
+  function bhCompile(gl, type, source) {
+    var shader = gl.createShader(type);
+    if (!shader) throw new Error("blackhole: cannot create shader");
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      var log = gl.getShaderInfoLog(shader);
+      gl.deleteShader(shader);
+      throw new Error("blackhole: " + (log || "shader compile failed"));
+    }
+    return shader;
+  }
+  function bhMakeProgram(gl, fragmentSource) {
+    var vs = bhCompile(gl, gl.VERTEX_SHADER, BH_VERTEX);
+    var fs = bhCompile(gl, gl.FRAGMENT_SHADER, fragmentSource);
+    var program = gl.createProgram();
+    if (!program) throw new Error("blackhole: cannot create program");
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.bindAttribLocation(program, 0, "in_pos");
+    gl.linkProgram(program);
+    gl.deleteShader(vs);
+    gl.deleteShader(fs);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      var log = gl.getProgramInfoLog(program);
+      gl.deleteProgram(program);
+      throw new Error("blackhole: " + (log || "program link failed"));
+    }
+    return { program: program, uniforms: new Map() };
+  }
+  function createBlackHole(canvas, quality) {
+    var gl = canvas.getContext("webgl2", { alpha: false, depth: false, stencil: false, antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+    if (!gl) throw new Error("blackhole: WebGL2 unavailable");
+    if (!gl.getExtension("EXT_color_buffer_float")) throw new Error("blackhole: float framebuffers unavailable");
+    gl.getExtension("OES_texture_float_linear");
+    var programs = { geometry: bhMakeProgram(gl, BH_GEOMETRY), emission: bhMakeProgram(gl, BH_EMISSION), blur: bhMakeProgram(gl, BH_BLUR), composite: bhMakeProgram(gl, BH_COMPOSITE) };
+    var vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    var buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.disable(gl.DEPTH_TEST);
+    gl.disable(gl.BLEND);
+    var textures = [], framebuffers = [], maps = [], mapFbo = null, hdr = null, blooms = [];
+    var renderW = 0, renderH = 0, fov = 1, geometryDrawn = false;
+    function loc(program, name) {
+      if (!program.uniforms.has(name)) program.uniforms.set(name, gl.getUniformLocation(program.program, name));
+      return program.uniforms.get(name) || null;
+    }
+    function u1(program, name, value) { gl.uniform1f(loc(program, name), value); }
+    function u2(program, name, x, y) { gl.uniform2f(loc(program, name), x, y); }
+    function texU(program, name, unit, texture) {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.uniform1i(loc(program, name), unit);
+    }
+    function drawP(program, fbo, w, h) {
+      gl.useProgram(program.program);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.viewport(0, 0, w, h);
+    }
+    function tri() { gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    function common(program, time) {
+      u2(program, "uResolution", renderW, renderH);
+      u2(program, "uCenter", BH_OPTICS.center[0], BH_OPTICS.center[1]);
+      u1(program, "uTilt", BH_OPTICS.tilt);
+      u1(program, "uFov", fov);
+      u1(program, "uTime", ((time % BH_OPTICS.loopSeconds) + BH_OPTICS.loopSeconds) % BH_OPTICS.loopSeconds);
+    }
+    function makeTexture(w, h, internal, type, linear) {
+      var texture = gl.createTexture();
+      if (!texture) throw new Error("blackhole: cannot create texture");
+      textures.push(texture);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      var filter = linear ? gl.LINEAR : gl.NEAREST;
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, gl.RGBA, type, null);
+      return texture;
+    }
+    function makeFbo(attachments) {
+      var f = gl.createFramebuffer();
+      if (!f) throw new Error("blackhole: cannot create framebuffer");
+      framebuffers.push(f);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+      var draw = [];
+      attachments.forEach(function (texture, i) {
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, texture, 0);
+        draw.push(gl.COLOR_ATTACHMENT0 + i);
+      });
+      gl.drawBuffers(draw);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error("blackhole: incomplete float framebuffer");
+      return f;
+    }
+    function target(w, h) {
+      var texture = makeTexture(w, h, gl.RGBA16F, gl.HALF_FLOAT, true);
+      return { texture: texture, fbo: makeFbo([texture]), w: w, h: h };
+    }
+    function allocate() {
+      var i;
+      for (i = 0; i < textures.length; i++) gl.deleteTexture(textures[i]);
+      for (i = 0; i < framebuffers.length; i++) gl.deleteFramebuffer(framebuffers[i]);
+      textures = []; framebuffers = [];
+      maps = [];
+      for (i = 0; i < 3; i++) maps.push(makeTexture(renderW, renderH, gl.RGBA32F, gl.FLOAT, false));
+      mapFbo = makeFbo(maps);
+      hdr = target(renderW, renderH);
+      blooms = [2, 4, 12, 24].map(function (divisor) {
+        var bw = Math.max(8, Math.floor(renderW / divisor));
+        var bh = Math.max(8, Math.floor(renderH / divisor));
+        return [target(bw, bh), target(bw, bh)];
+      });
+      geometryDrawn = false;
+    }
+    function drawGeometry() {
+      var program = programs.geometry;
+      drawP(program, mapFbo, renderW, renderH);
+      common(program, 0);
+      u1(program, "uScale", BH_OPTICS.scale);
+      u1(program, "uInclination", BH_OPTICS.inclination);
+      u1(program, "uInner", BH_OPTICS.inner);
+      tri();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+    function resize(cssW, cssH, dpr) {
+      if (cssW <= 0 || cssH <= 0) return;
+      var cap = BH_QUALITY_HEIGHT[quality];
+      var h = Math.min(cap, Math.round(cssH * Math.min(dpr, BH_MAX_DPR)));
+      var w = Math.max(2, Math.round(h * (cssW / cssH)));
+      if (w === renderW && h === renderH) return;
+      renderW = w; renderH = h;
+      canvas.width = w; canvas.height = h;
+      allocate();
+    }
+    function render(timeSeconds) {
+      if (!hdr || !mapFbo) return;
+      if (!geometryDrawn) { drawGeometry(); geometryDrawn = true; }
+      var program = programs.emission;
+      drawP(program, hdr.fbo, renderW, renderH);
+      common(program, timeSeconds);
+      maps.forEach(function (texture, i) { texU(program, "uMap" + i, i, texture); });
+      tri();
+      program = programs.blur;
+      var source = hdr.texture;
+      blooms.forEach(function (pair) {
+        drawP(program, pair[0].fbo, pair[0].w, pair[0].h);
+        u2(program, "uResolution", pair[0].w, pair[0].h);
+        u2(program, "uDirection", 1 / pair[0].w, 0);
+        texU(program, "uSource", 0, source);
+        tri();
+        drawP(program, pair[1].fbo, pair[1].w, pair[1].h);
+        u2(program, "uResolution", pair[1].w, pair[1].h);
+        u2(program, "uDirection", 0, 1 / pair[1].h);
+        texU(program, "uSource", 0, pair[0].texture);
+        tri();
+        source = pair[1].texture;
+      });
+      program = programs.composite;
+      drawP(program, null, renderW, renderH);
+      common(program, timeSeconds);
+      texU(program, "uEmission", 0, hdr.texture);
+      blooms.forEach(function (pair, i) { texU(program, "uBloom" + i, i + 1, pair[1].texture); });
+      tri();
+    }
+    return { resize: resize, render: render };
+  }
+  if (horizonCanvas && horizonPic && motionOK && !saveData) {
+    var bhRenderer = null;
+    try { bhRenderer = createBlackHole(horizonCanvas, window.matchMedia("(pointer: coarse)").matches ? "low" : "medium"); } catch (e) { bhRenderer = null; }
+    if (bhRenderer) {
+      var bhRunning = true, bhLive = false, bhStart = performance.now();
+      var tiltX = 0, tiltY = 0, goalX = 0, goalY = 0;
+      var bhResize = function () {
+        var w = horizonCanvas.clientWidth, h = horizonCanvas.clientHeight;
+        if (w > 0 && h > 0) bhRenderer.resize(w, h, window.devicePixelRatio || 1);
+      };
+      bhResize();
+      if ("ResizeObserver" in window && horizonCanvas.parentElement) new ResizeObserver(bhResize).observe(horizonCanvas.parentElement);
+      addEventListener("resize", bhResize);
+      if (window.matchMedia("(pointer: fine)").matches) {
+        horizonPic.addEventListener("pointermove", function (e) {
+          var nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+          var ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+          goalX = nx * 4; goalY = -ny * 3;
+        }, { passive: true });
+      }
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) { bhRunning = es.some(function (en) { return en.isIntersecting; }) && !document.hidden; }).observe(horizonCanvas);
+      }
+      document.addEventListener("visibilitychange", function () { bhRunning = !document.hidden; });
+      var bhTick = function () {
+        requestAnimationFrame(bhTick);
+        if (!bhRunning || document.hidden) return;
+        tiltX += (goalX - tiltX) * 0.08;
+        tiltY += (goalY - tiltY) * 0.08;
+        horizonCanvas.style.setProperty("--tilt-x", tiltX.toFixed(2) + "deg");
+        horizonCanvas.style.setProperty("--tilt-y", tiltY.toFixed(2) + "deg");
+        bhRenderer.render((performance.now() - bhStart) / 1000);
+        window.__bhFrames = (window.__bhFrames || 0) + 1;
+        if (!bhLive) {
+          bhLive = true;
+          horizonCanvas.classList.add("is-live");
+          if (horizonVideo && !horizonVideo.paused) horizonVideo.pause();
+        }
+      };
+      requestAnimationFrame(bhTick);
+    }
+  }
+})();
+</script>
+</body>
 </html>

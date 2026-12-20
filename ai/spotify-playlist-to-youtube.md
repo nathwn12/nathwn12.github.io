@@ -3,17 +3,17 @@ project: spotify-playlist-to-youtube
 repo: spotify-playlist-to-youtube
 url: https://github.com/nathwn12/spotify-playlist-to-youtube
 one_line: Copy a public Spotify playlist into YouTube Music without an API key.
-stack: [Python]
+stack: [Rust]
 topics: [Rust, Python, WebView2, YouTube Music, Spotify]
 language: Rust
-status: draft
-since: 2026-11
+status: active
+since: 2026-11-11
 capabilities: []
 limits: []
-updated: 2026-11-22
-draft: true
-measured: 2026-12-15
-stale: true
+updated: 2026-12-13
+draft: false
+measured: 2026-12-16
+stale: false
 vanished: false
 ---
 
@@ -25,4 +25,4 @@ GitHub description: Copy a public Spotify playlist into YouTube Music without an
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-15 · summaries 2026-12-15 · stats 2026-12-11. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-16 · summaries 2026-12-16 · stats 2026-12-15. Schema nathwn12/ai-card/1.

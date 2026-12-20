@@ -76,38 +76,47 @@ describe("the front-matter boundary", () => {
   });
 });
 
-describe("the measurement", () => {
-  test("a missing repo file is skipped with a named line, not a silent gap", async () => {
+describe("the measurement (central generation)", () => {
+  const fixture = (name, over = {}) => ({
+    name,
+    description: `${name} description.`,
+    primaryLanguage: "Rust",
+    createdAt: "2026-01-15",
+    pushedAt: "2026-11-20",
+    visibility: "PUBLIC",
+    isArchived: false,
+    isFork: false,
+    ...over,
+  });
+
+  test("generates one central row per probe repo without any fetch", async () => {
     const { record, notes } = await measure({
       today: "2026-11-22",
-      fetchText: async (repo) =>
-        repo === "hand" ? { status: 404, text: "" } : { status: 200, text: FRONT },
+      repos: [fixture("hand"), fixture("gladius")],
+      omitted: [],
+      fetchText: async () => {
+        throw new Error("must not be called");
+      },
     });
-    expect(notes).toContain("skip hand: ai/llms.txt not found (404)");
-    expect(record.summaries).toHaveLength(eligibleCount - 1);
-    expect(record.summaries.some((summary) => summary.repo === "hand")).toBe(false);
+    expect(record.summaries.map((row) => row.repo)).toEqual(["gladius", "hand"]);
+    expect(notes).toContain("central hand: generated from probe");
+    const hand = record.summaries.find((row) => row.repo === "hand")!;
+    expect(hand.one_line).toBe("hand description.");
+    expect(hand.stack).toEqual(["Rust"]);
+    expect(hand.since).toBe("2026-01-15");
+    expect(hand.updated).toBe("2026-11-20");
+    expect(hand.draft).toBe(false);
+    expect(hand.stale).toBe(false);
+    expect(hand.vanished).toBe(false);
   });
 
-  test("a malformed remote file is skipped with its reason", async () => {
-    const { notes } = await measure({
+  test("declared omissions are skipped even when the probe lists them", async () => {
+    const { record } = await measure({
       today: "2026-11-22",
-      fetchText: async (repo) => ({
-        status: 200,
-        text: repo === "hand" ? FRONT.replace(/^one_line:.*\n/m, "") : FRONT,
-      }),
+      repos: [fixture("hand"), fixture("my-monkey-scripts")],
+      omitted: ["my-monkey-scripts"],
     });
-    expect(notes.some((note) => note.startsWith("skip hand: ai/llms.txt: invalid front matter"))).toBe(true);
-  });
-
-  test("a failed fetch rejects the measurement so the last snapshot survives", async () => {
-    await expect(
-      measure({
-        today: "2026-11-22",
-        fetchText: async () => {
-          throw new Error("ECONNRESET");
-        },
-      }),
-    ).rejects.toThrow(/fetch failed for .*: ECONNRESET/);
+    expect(record.summaries.map((row) => row.repo)).toEqual(["hand"]);
   });
 });
 

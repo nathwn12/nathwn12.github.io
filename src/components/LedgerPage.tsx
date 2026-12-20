@@ -1,7 +1,7 @@
-import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import HorizonVideo from "./HorizonVideo";
+import HorizonCanvas from "./HorizonCanvas";
 import ZeroSeal from "./ZeroSeal";
-import WitnessMark from "./WitnessMark";
 import { CountUp, Heatmap, Sparkline } from "./Instruments";
 import {
   employer,
@@ -23,7 +23,7 @@ import {
   workBand,
   workFacts,
 } from "../content/ledger";
-import { coldRead, coordinates, type Coordinate, type CoordinateKey } from "../content/coordinates";
+import { coldRead, coordinates, type CoordinateKey } from "../content/coordinates";
 import { fmt, renderable, signal, specLines } from "../content/signal";
 import { formatThrough } from "../lib/open-source-stats";
 import { UNAVAILABLE } from "../lib/signal-ledger";
@@ -34,6 +34,7 @@ import {
   workShelfIntro,
 } from "../content/showcase";
 import { CONTACT_EMAIL, CV_PATH, RESUME_PATH } from "../lib/contact";
+import { credentials } from "../content/credentials";
 
 const SECTIONS = [
   { id: "work", index: "01", label: "Work" },
@@ -41,6 +42,13 @@ const SECTIONS = [
   { id: "method", index: "03", label: "Approach" },
   { id: "contact", index: "04", label: "Contact" },
 ] as const;
+
+const PHONE_LABELS: Record<string, string> = {
+  work: "Work",
+  oss: "OSS",
+  method: "Method",
+  contact: "Contact",
+};
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 
@@ -57,110 +65,213 @@ export const figureOf = (row: {
   return label && day ? `pushed ${Number(day)} ${label}` : `pushed ${row.pushedAt}`;
 };
 
-export function CoordTail({ coord }: { coord: Coordinate }) {
-  return (
-    <span className="coord-tail">
-      {` / `}
-      <span className="coord-value">{coord.value}</span>
-      {coord.date ? (
-        <>
-          {` / `}
-          <span className="coord-date">{coord.date}</span>
-        </>
-      ) : null}
-    </span>
-  );
-}
-
-function Cluster({
+/* Chapter frame (W2 §6): ghost numeral (aria-hidden decoration) behind
+   the h2, plus the mono debris coordinate line under the title.
+   Coordinate value + date render at every width — the old <=700px
+   hiding of CoordTail is fixed here, not carried over. */
+function Chapter({
   id,
   index,
   label,
-  variant,
-  active,
-  ornament,
-  headContent,
   children,
 }: {
   id: CoordinateKey;
   index: string;
   label: string;
-  variant: string;
-  active: string;
-  ornament?: ReactNode;
-  headContent?: ReactNode;
   children: ReactNode;
 }) {
   const coord = coordinates[id];
   return (
     <section
       id={id}
-      className={active === id ? `chapter ${variant} is-active` : `chapter ${variant}`}
+      className={`chapter chapter-${id}`}
       aria-labelledby={`${id}-title`}
     >
-      {ornament}
-      <div className="field">
-        <div className="ch-head">
-          <span className="ch-coordinate">
-            <span className={active === id ? "ch-num is-active" : "ch-num"}>
-              {index}
-            </span>
-            {` / ${label.toUpperCase()}`}
-            <CoordTail coord={coord} />
-          </span>
-          <h2 id={`${id}-title`} className="ch-name">
+      <div className="chapter-inner">
+        <span className="ghost-numeral" aria-hidden="true">
+          {index}
+        </span>
+        <div className="chapter-head">
+          <h2 id={`${id}-title`} className="chapter-name">
             {label}
           </h2>
-          {headContent}
-        </div>
-        <div className={`v-body ${variant}`}>{children}</div>
-        {coord.margin && (
-          <p className="chapter-margin">
-            {coord.marginLong ? (
-              <>
-                <span className="margin-short">{coord.margin}</span>
-                <span className="margin-long">{coord.marginLong}</span>
-              </>
-            ) : (
-              coord.margin
-            )}
-            {coord.cron && <> <span className="cron-value">{coord.cron}</span></>}
+          <p className="debris-coordinate">
+            {`${index} / ${label.toUpperCase()} / ${coord.value}`}
+            {coord.date ? ` / ${coord.date}` : ""}
           </p>
-        )}
+          {id === "work" && coord.margin && (
+            <p className="debris-sub">
+              {coord.margin}
+              {coord.marginLong ? ` · ${coord.marginLong}` : ""}
+            </p>
+          )}
+        </div>
+        {children}
       </div>
     </section>
   );
 }
 
 export default function LedgerPage() {
-  const [active, setActive] = useState<string>("work");
+  /* No chapter is current at #horizon: initial state is none, and
+     the scrollspy observer clears back to none on the horizon. */
+  const [active, setActive] = useState<string | null>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.title = `${name} — AI Forward Engineer`;
   }, []);
 
+  /* Cold-read trap fix (W2 §7, normative): threshold 0 with a -10%
+     rootMargin so any visible sliver reveals; armed opacity is 0.35
+     in CSS, never 0; a height guard at arm time (re-measured after
+     fonts load and on resize) shows immediately when the beat is
+     taller than 0.95x viewport; a 1500ms failsafe from arm time;
+     missing IntersectionObserver shows immediately. */
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cold = document.querySelector<HTMLElement>(".cold-read");
     if (!cold) return;
+    const show = () => cold.classList.add("is-shown");
+    const tooTall = () =>
+      cold.getBoundingClientRect().height > 0.95 * window.innerHeight;
+    if (typeof IntersectionObserver === "undefined") {
+      show();
+      return;
+    }
+    if (tooTall()) {
+      show();
+      return;
+    }
     cold.classList.add("is-armed");
+    const failsafe = window.setTimeout(show, 1500);
+    const remeasure = () => {
+      if (tooTall()) show();
+    };
+    if (document.fonts?.ready) {
+      void document.fonts.ready.then(remeasure).catch(() => undefined);
+    }
+    window.addEventListener("resize", remeasure);
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          cold.classList.add("is-shown");
+          show();
+          window.clearTimeout(failsafe);
           observer.disconnect();
+          window.removeEventListener("resize", remeasure);
         }
       },
-      { threshold: 0.9 },
+      { threshold: 0, rootMargin: "-10% 0px -10% 0px" },
     );
     observer.observe(cold);
+    return () => {
+      window.clearTimeout(failsafe);
+      window.removeEventListener("resize", remeasure);
+      observer.disconnect();
+    };
+  }, []);
+
+  /* Infall settle (W2 §5): arm chapters, then settle each as it
+     crosses the centre band. Transform only; JS-off and reduced
+     motion never arm. */
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof IntersectionObserver === "undefined") return;
+    const chapters = Array.from(
+      document.querySelectorAll<HTMLElement>(".chapter, .stream-row, .featured-row"),
+    );
+    if (chapters.length === 0) return;
+    for (const chapter of chapters) chapter.classList.add("is-armed");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-settled");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0, rootMargin: "-10% 0px -10% 0px" },
+    );
+    for (const chapter of chapters) observer.observe(chapter);
     return () => observer.disconnect();
+  }, []);
+
+  /* Hero parallax (W2 §5): scroll-linked local drift, max 6vh,
+     desktop only, transform only. Never on phone/tablet. */
+  useEffect(() => {
+    const fine = window.matchMedia("(pointer: fine)");
+    const desktop = window.matchMedia("(min-width: 1100px)");
+    const motionOk = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const stack = document.querySelector<HTMLElement>(".horizon-stack");
+    if (!stack || !fine.matches || !desktop.matches || !motionOk.matches) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const drift = Math.min(window.scrollY * 0.06, window.innerHeight * 0.06);
+      const zoom = 1 + Math.min(window.scrollY / Math.max(1, window.innerHeight), 1) * 0.08;
+      stack.style.transform = `translateY(${drift.toFixed(1)}px) scale(${zoom.toFixed(3)})`;
+    };
+    const onScroll = () => {
+      if (frame === 0) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame !== 0) window.cancelAnimationFrame(frame);
+      stack.style.transform = "";
+    };
+  }, []);
+
+  /* Infall progress hairline + ghost-numeral drift (redesign): one rAF
+     scroll handler, transform only, skipped under reduced motion. The
+     progress fill is decorative (aria-hidden); the ghosts are
+     aria-hidden decoration and drift on the block axis only. */
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ghosts = Array.from(
+      document.querySelectorAll<HTMLElement>(".ghost-numeral"),
+    );
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+      for (const ghost of ghosts) {
+        const rect = ghost.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
+        const centre = rect.top + rect.height / 2 - window.innerHeight / 2;
+        const drift = Math.max(-28, Math.min(28, centre * -0.08));
+        ghost.style.transform = `translateY(${drift.toFixed(1)}px)`;
+      }
+    };
+    const onScroll = () => {
+      if (frame === 0) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame !== 0) window.cancelAnimationFrame(frame);
+      for (const ghost of ghosts) ghost.style.transform = "";
+    };
   }, []);
 
   useEffect(() => {
     const sections = SECTIONS.map((section) =>
       document.getElementById(section.id),
     ).filter((node): node is HTMLElement => node !== null);
+    const horizon = document.getElementById("horizon");
+    const observed = [horizon, ...sections].filter(
+      (node): node is HTMLElement => node !== null,
+    );
     const lastId = sections[sections.length - 1]?.id;
     const atEnd = () =>
       window.scrollY + window.innerHeight >=
@@ -172,12 +283,13 @@ export default function LedgerPage() {
           return;
         }
         for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
+          if (!entry.isIntersecting) continue;
+          setActive(entry.target.id === "horizon" ? null : entry.target.id);
         }
       },
       { rootMargin: "-40% 0px -55% 0px" },
     );
-    for (const section of sections) observer.observe(section);
+    for (const section of observed) observer.observe(section);
     const onScroll = () => {
       if (atEnd() && lastId) setActive(lastId);
     };
@@ -193,6 +305,7 @@ export default function LedgerPage() {
   const familyName = displayParts[displayParts.length - 1] ?? "";
   const mailSubject = encodeURIComponent("Role, system, or problem");
   const mailBody = encodeURIComponent(contactBlock.line);
+  const ossCoord = coordinates.oss;
 
   return (
     <>
@@ -200,149 +313,171 @@ export default function LedgerPage() {
         Skip to content
       </a>
 
-      <header className="lab-nav" aria-label="Site">
-        <div className="field">
-          <a className="mark" href="#horizon" aria-label="Back to the top">
-            <img src="/brand/signature-glyph.svg" alt="" width={300} height={252} />
-          </a>
-          <nav className="links" aria-label="Chapters">
-            {SECTIONS.map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                aria-current={active === section.id ? "true" : undefined}
-              >
-                <span aria-hidden="true">{section.index}</span>{" "}
-                {section.label}
-              </a>
-            ))}
-          </nav>
-          <span className="nav-ticker" aria-hidden="true">
-            {signal.ticker.join(" · ")}
-          </span>
-        </div>
+      <div ref={progressRef} className="infall-progress" aria-hidden="true" />
+
+      <header className="site-rail" aria-label="Site">
+        <a className="brand-mark" href="#horizon" aria-label="Back to the top">
+          <img src="/brand/signature-glyph.svg" alt="" width={300} height={252} />
+        </a>
+        <nav className="rail-links" aria-label="Chapters">
+          {SECTIONS.map((section) => (
+            <a
+              key={section.id}
+              className="rail-link"
+              href={`#${section.id}`}
+              aria-current={active === section.id ? "true" : undefined}
+            >
+              <span aria-hidden="true">{section.index}</span>{" "}
+              <span className="rail-label">{section.label}</span>
+            </a>
+          ))}
+        </nav>
       </header>
 
-      <nav className="spine" aria-label="Chapters, phone">
-        {SECTIONS.map((section) => (
+      <nav className="phone-dock" aria-label="Chapters, phone">
+        <div className="dock-links">
           <a
-            key={section.id}
-            href={`#${section.id}`}
-            aria-label={`${section.index} — ${section.label}`}
-            aria-current={active === section.id ? "true" : undefined}
+            className="dock-link"
+            href="#horizon"
+            aria-label="00 — Back to the top"
           >
-            <span>{section.index}</span>
+            <span aria-hidden="true">00</span>{" "}
+            <span aria-hidden="true">Top</span>
           </a>
-        ))}
+          {SECTIONS.map((section) => (
+            <a
+              key={section.id}
+              className="dock-link"
+              href={`#${section.id}`}
+              aria-label={`${section.index} — ${section.label}`}
+              aria-current={active === section.id ? "true" : undefined}
+            >
+              <span aria-hidden="true">{section.index}</span>{" "}
+              <span aria-hidden="true">{PHONE_LABELS[section.id]}</span>
+            </a>
+          ))}
+        </div>
       </nav>
 
       <main id="main" tabIndex={-1}>
         <section id="horizon" className="hero" aria-labelledby="hero-name">
-          <div className="beat beat-one">
-            <WitnessMark className="witness-hero" />
-            <HorizonVideo />
-            <div className="hero-hud">
-            <div className="hud hud-name">
-              <p className="eyebrow data">Event horizon / portfolio / 2026</p>
-              <h1 id="hero-name">
+          <div className="hero-stage">
+            <div className="horizon-stack">
+              <HorizonVideo />
+              <HorizonCanvas />
+            </div>
+            <div className="hero-plate">
+              <p className="debris-eyebrow">Event horizon / portfolio / 2026</p>
+              <h1 id="hero-name" className="hero-name">
                 <span className="name-line">{givenName}</span>
                 <span className="name-line">{familyName}</span>
               </h1>
+              <div className="debris-stack">
+                <p className="debris-line">{heroRoleLine}</p>
+                <p className="debris-data">{locatedIn} · Remote</p>
+                <p className="debris-line">{statusLine}</p>
+                <p className="debris-data">{employer.period}</p>
+              </div>
             </div>
-            <div className="hud hud-role">
-              <p className="eyebrow data">Role</p>
-              <p>{heroRoleLine}</p>
-              <p className="data">{locatedIn} · Remote</p>
-            </div>
-            <div className="hud hud-status">
-              <p className="eyebrow data">Status</p>
-              <p>{statusLine}</p>
-              <p className="data">{employer.period}</p>
-            </div>
-            <a className="hud hud-scroll data" href="#work">
-              <span className="scroll-line" aria-hidden="true" />
+            <a className="descend-cue" href="#work">
               <span>Descend to the record</span>
               <span aria-hidden="true">↓</span>
             </a>
-            </div>
           </div>
-          <div className="beat beat-cold">
-            <WitnessMark className="witness-cold" />
-            <div className="field">
-              <div className="cold-read" data-cold>
-                {coldRead.map((line) => (
-                  <p key={line}>{line}</p>
+          <div className="cold-beat">
+            <p className="cold-kicker">The record / cold read</p>
+            <div className="cold-read cold-grid" data-cold>
+              <p className="cold-headline">{coldRead[0] ?? ""}</p>
+              <span className="cold-spine" aria-hidden="true" />
+              <div className="cold-col">
+                {coldRead.slice(1).map((line, index) => (
+                  <section key={line}>
+                    <p className="cold-note">
+                      {`0${index + 1} — ${index === 0 ? "The systems" : "The record"}`}
+                    </p>
+                    <p>{line}</p>
+                  </section>
                 ))}
               </div>
             </div>
           </div>
         </section>
 
-        <Cluster
-          id="work"
-          index="01"
-          label="Work"
-          variant="pc"
-          active={active}
-          headContent={
-            <>
-              <p className="consequence">{consequenceHeadline}</p>
-              <p className="consequence-lede">{consequenceLede}</p>
-              <div className="band">
-                <div>
-                  <b>{workBand[0].figure}</b>
-                  <span>
-                    <span className="band-caption">{workBand[0].label}</span>
-                    <span className="band-caption-long">{workBand[0].labelLong}</span>
-                  </span>
-                </div>
-                <ZeroSeal figure={workBand[1].figure} label={workBand[1].label} />
-              </div>
-            </>
-          }
-        >
-          <>
-            <div className="spine">
-              {experience.map((entry) => (
-                <div
-                  className="node"
-                  key={entry.id}
-                  data-closing={entry.id === "01" ? "true" : undefined}
-                >
-                  <span className="date">{spineDate(entry.date)}</span>
-                  {spineStamp(entry.id) && (
-                    <span className="stampfig">{spineStamp(entry.id)}</span>
-                  )}
-                  <div className="node-body">
-                    <h3>{entry.name}</h3>
-                    <p className="out">{entry.outcome}</p>
-                    <p className="tex">{entry.texture}</p>
-                  </div>
-                </div>
-              ))}
+        <Chapter id="work" index="01" label="Work">
+          <p className="consequence">{consequenceHeadline}</p>
+          <p className="consequence-lede">{consequenceLede}</p>
+          <div className="work-band">
+            <div>
+              <b className="work-figure">{workBand[0].figure}</b>
+              <span className="work-caption">{workBand[0].label}</span>
+              <span className="work-caption-long">{workBand[0].labelLong}</span>
             </div>
-            <div className="facts">{workFacts.join(" · ")}</div>
-          </>
-        </Cluster>
+            <ZeroSeal figure={workBand[1].figure} label={workBand[1].label} />
+          </div>
+          <div className="stream">
+            {experience.map((entry) => (
+              <div
+                className="stream-row"
+                key={entry.id}
+                data-closing={entry.id === "01" ? "true" : undefined}
+              >
+                <span className="stream-date">{spineDate(entry.date)}</span>
+                {spineStamp(entry.id) && (
+                  <span className="stream-stamp">{spineStamp(entry.id)}</span>
+                )}
+                <h3>{entry.name}</h3>
+                <p className="stream-outcome">{entry.outcome}</p>
+                <p className="stream-texture">{entry.texture}</p>
+              </div>
+            ))}
+          </div>
+          <div className="facts-line">{workFacts.join(" · ")}</div>
+        </Chapter>
 
-        <Cluster id="oss" index="02" label="Open Source" variant="wc sa" active={active}>
-          <p className="intro">{workShelfIntro}</p>
+        <Chapter id="oss" index="02" label="Open Source">
+          <p className="ticker-strip">{signal.ticker.join(" · ")}</p>
+          <p className="oss-intro">{workShelfIntro}</p>
 
-          <div className="top">
+          <div className="lifetime-block">
+            <CountUp value={renderable("npm.lifetime") ? signal.allTime : null} className="lifetime-figure" />
+            <div className="flabel">npm downloads / lifetime</div>
             <div className="counts-for">
               <div className="flabel">What this counts</div>
               <p className="counts-line">Lifetime downloads across {signal.packages.length} npm packages — each strip below traces its own recent movement.</p>
             </div>
-            <div className="lifetime">
-              <CountUp value={renderable("npm.lifetime") ? signal.allTime : null} className="figure" />
-              <div className="flabel">npm downloads / lifetime</div>
+            <p className="coverage-footnote">
+              {ossCoord.margin}
+              {ossCoord.cron && <> <span className="cron-value">{ossCoord.cron}</span></>}
+            </p>
+          </div>
+
+          <div className="counters-strip">
+            <div className="counter">
+              <CountUp value={renderable("github.commits") ? signal.github.commits : null} />
+              <span className="counter-label">commits / 12 mo</span>
+            </div>
+            <div className="counter">
+              <CountUp value={renderable("repos.published") ? signal.publicRepos : null} />
+              <span className="counter-label">published repos</span>
+            </div>
+            <div className="counter">
+              <CountUp value={renderable("github.contributions") ? signal.github.contributions : null} />
+              <span className="counter-label">contributions / 12 mo</span>
+            </div>
+            <div className="counter">
+              <CountUp value={renderable("github.pullRequests") ? signal.github.pullRequests : null} />
+              <span className="counter-label">pull requests / 12 mo</span>
+            </div>
+            <div className="counter">
+              <CountUp value={renderable("npm.packages") ? signal.packageCount : null} />
+              <span className="counter-label">npm packages</span>
             </div>
           </div>
 
-          <div className="strip">
+          <div className="streaks">
             {signal.packages.map((item) => (
-              <div className="cell" key={item.name}>
-                <div className="pname">
+              <div className="streak" key={item.name}>
+                <div className="streak-name">
                   {item.name.split("/").map((part, i, parts) => (
                     <Fragment key={i}>
                       {i > 0 && <wbr />}
@@ -357,37 +492,40 @@ export default function LedgerPage() {
                     ? fmt(item.allTime)
                     : UNAVAILABLE
                 }</div>
+                <div className="streak-window">{item.window}</div>
               </div>
             ))}
           </div>
 
-          <div className="ledger">
+          <div className="featured-list">
             {featuredRows.map((row) => (
               <a
-                className="tier-a"
+                className="featured-row"
                 key={row.dir}
                 href={row.vanished ? undefined : row.url}
                 target={row.vanished ? undefined : "_blank"}
                 rel={row.vanished ? undefined : "noreferrer"}
                 aria-disabled={row.vanished ? "true" : undefined}
-                aria-label={row.name}
               >
-                <span className="a-head">
-                  <span className="a-name">{row.name}</span>
-                  <span className="claim a-claim">{row.claim}</span>
+                <span className="featured-head">
+                  <span className="featured-name">{row.name}</span>
+                  <span className="featured-claim">{row.claim}</span>
                 </span>
-                <span className="a-detail">{row.detail}</span>
-                <span className="a-foot">
+                <span className="featured-detail">{row.detail}</span>
+                <span className="featured-foot">
                   <span>{row.tech.join(" / ")}</span>
                   <span>{[figureOf(row), row.language].filter(Boolean).join(" · ")}</span>
                 </span>
               </a>
             ))}
+          </div>
+
+          <div className="index-list">
             {indexRows.map((row) => (
-              <div className="tier-b" key={row.dir}>
-                <span className="b-main">
+              <div className="index-row" key={row.dir}>
+                <span className="index-main">
                   {row.vanished ? (
-                    <span className="b-name">{row.name}</span>
+                    <span>{row.name}</span>
                   ) : (
                     <a href={row.url} target="_blank" rel="noreferrer">
                       {row.name}
@@ -395,44 +533,18 @@ export default function LedgerPage() {
                   )}
                   {` · ${row.claim}`}
                 </span>
-                <span className="b-meta">{metaOf(row)}</span>
+                <span className="index-meta">{metaOf(row)}</span>
               </div>
             ))}
           </div>
 
-          <div className="lower">
-            <div className="micros">
-              <div className="micro">
-                <CountUp value={renderable("github.commits") ? signal.github.commits : null} />
-                <span>commits / 12 mo</span>
-              </div>
-              <div className="micro">
-                <CountUp value={renderable("repos.published") ? signal.publicRepos : null} />
-                <span>published repos</span>
-              </div>
-              <div className="micro">
-                <CountUp value={renderable("github.contributions") ? signal.github.contributions : null} />
-                <span>contributions / 12 mo</span>
-              </div>
-              <div className="micro">
-                <CountUp value={renderable("github.pullRequests") ? signal.github.pullRequests : null} />
-                <span>pull requests / 12 mo</span>
-              </div>
-              <div className="micro">
-                <CountUp value={renderable("npm.packages") ? signal.packageCount : null} />
-                <span>npm packages</span>
-              </div>
-            </div>
-            <div>
-              <div className="heat">
-                <Heatmap />
-              </div>
-              <div className="hnote">{
-                renderable("github.activity") ? signal.activityText : UNAVAILABLE
-              }</div>
-            </div>
+          <div className="heat-block">
+            <Heatmap />
+            <div className="heat-note">{
+              renderable("github.activity") ? signal.activityText : UNAVAILABLE
+            }</div>
           </div>
-          <div className="stamp">
+          <div className="oss-stamp">
             {signal.stamp}
             {signal.newest.day !== null && (
               <>
@@ -446,24 +558,24 @@ export default function LedgerPage() {
               </>
             )}
           </div>
-        </Cluster>
+        </Chapter>
 
-        <Cluster id="method" index="03" label="Approach" variant="ma" active={active}>
-          <div className="prose">
+        <Chapter id="method" index="03" label="Approach">
+          <div className="method-prose">
             {aiPractice.sentences.map((sentence) => (
               <p key={sentence}>{sentence}</p>
             ))}
           </div>
-          <div className="facts">{aiPractice.facts.join(" · ")}</div>
-          <div className="spec">
+          <div className="facts-line">{aiPractice.facts.join(" · ")}</div>
+          <div className="spec-list">
             {specLines.map((line) => (
-              <div className="sline" key={line.key}>
-                <span className="sk">{line.key}</span>
-                <span className="sv">{line.value}</span>
-              </div>
+              <Fragment key={line.key}>
+                <span className="spec-key">{line.key}</span>
+                <span className="spec-value">{line.value}</span>
+              </Fragment>
             ))}
           </div>
-          <div className="dl">
+          <div className="readouts">
             <div>
               tenure<b>{figures.tenure}</b>
             </div>
@@ -474,33 +586,50 @@ export default function LedgerPage() {
               base<b>{locatedIn}</b>
             </div>
           </div>
-        </Cluster>
+          <div className="credentials-list">
+            <h3>Credentials</h3>
+            <ul>
+              {credentials.map((credential) => (
+                <li key={credential.id}>
+                  <a href={credential.url} target="_blank" rel="noreferrer">
+                    {credential.title}
+                  </a>
+                  <span className="credential-meta">
+                    {credential.issuer} · {credential.date}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Chapter>
 
-        <Cluster id="contact" index="04" label="Contact" variant="ca" active={active} ornament={<WitnessMark className="witness-contact" />}>
-          <p className="line">{contactBlock.line}</p>
+        <Chapter id="contact" index="04" label="Contact">
+          <p className="contact-line">{contactBlock.line}</p>
           <a
-            className="mail"
+            className="email-link"
             href={`mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`}
           >
             {CONTACT_EMAIL}
           </a>
-        </Cluster>
+          <p className="contact-next-step">{coordinates.contact.margin}</p>
+        </Chapter>
       </main>
 
-      <footer className="colophon">
-        <WitnessMark className="witness-footer" />
-        <div className="field">
-          <span className="data">NNL / event horizon / 2026</span>
-          <p className="colophon-links data">
-            <a href="https://github.com/nathwn12" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/nathaniel-nikolai-l-184181261/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href={RESUME_PATH}>Résumé</a>
-            <a href={CV_PATH}>CV</a>
-            <a href="https://github.com/nathwn12/nathwn12.github.io" target="_blank" rel="noreferrer">Source</a>
-            <a href="/llms.txt" className="machine-summary">llms.txt</a>
-          </p>
+      <footer className="site-footer">
+        <div className="footer-strip">
+          <span className="footer-mark">NNL / event horizon / 2026</span>
+          <a href="https://github.com/nathwn12" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/nathaniel-nikolai-l-184181261/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href={RESUME_PATH}>Résumé</a>
+          <a href={CV_PATH}>CV</a>
+          <a href="https://github.com/nathwn12/nathwn12.github.io" target="_blank" rel="noreferrer">Source</a>
+          <a href="/llms.txt" className="machine-summary">llms.txt</a>
         </div>
       </footer>
     </>
   );
 }
+
+
+
+

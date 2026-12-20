@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-15",
+  "measuredAt": "2026-12-16",
   "summaries": [
     {
       "repo": "aimp-discord-presence",
@@ -8,14 +8,14 @@
       "stack": [
         "C++"
       ],
-      "status": "draft",
-      "since": "2026-10",
+      "status": "active",
+      "since": "2026-10-01",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-11-22",
-      "draft": true,
+      "updated": "2026-12-13",
+      "draft": false,
       "pushedAt": "2026-12-13",
-      "stale": true,
+      "stale": false,
       "vanished": false,
       "lastSeen": null
     },
@@ -24,16 +24,16 @@
       "project": "arc-installer",
       "one_line": "Install, remove, and repair the ARC icon theme on Windows 10 and 11.",
       "stack": [
-        "PowerShell"
+        "Rust"
       ],
-      "status": "draft",
-      "since": "2026-10",
+      "status": "active",
+      "since": "2026-10-14",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-11-22",
-      "draft": true,
+      "updated": "2026-12-15",
+      "draft": false,
       "pushedAt": "2026-12-15",
-      "stale": true,
+      "stale": false,
       "vanished": false,
       "lastSeen": null
     },
@@ -42,52 +42,52 @@
       "project": "bytefry",
       "one_line": "Deep-fry images locally on Windows with repeat JPEG crush, a bulge and five filters.",
       "stack": [
-        "C#"
+        "JavaScript"
       ],
-      "status": "draft",
-      "since": "2026-11",
+      "status": "active",
+      "since": "2026-11-16",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-11-22",
-      "draft": true,
+      "updated": "2026-12-12",
+      "draft": false,
       "pushedAt": "2026-12-12",
-      "stale": true,
+      "stale": false,
       "vanished": false,
       "lastSeen": null
     },
     {
       "repo": "gladius",
       "project": "gladius",
-      "one_line": "Give your AI agent a real headless browser to test, screenshot, and check layout.",
+      "one_line": "Give agents a headless browser over MCP/CDP to test, screenshot, and check layout — no Node or Playwright in the runtime.",
       "stack": [
         "Rust"
       ],
-      "status": "draft",
-      "since": "2026-10",
+      "status": "active",
+      "since": "2026-10-11",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-11-22",
-      "draft": true,
-      "pushedAt": "2026-12-09",
-      "stale": true,
+      "updated": "2026-12-13",
+      "draft": false,
+      "pushedAt": "2026-12-13",
+      "stale": false,
       "vanished": false,
       "lastSeen": null
     },
     {
       "repo": "hand",
       "project": "hand",
-      "one_line": "Browser automation and Windows computer use in one MCP server: headless Chrome over CDP, native UI via UIA. Click, type, screenshot, test extensions - one Rust binary, no pointer steal.",
+      "one_line": "Give an AI agent one MCP server for headless Chrome and the Windows desktop: 11 tools, one Rust binary, background-first delivery, no pointer steal.",
       "stack": [
         "Rust"
       ],
-      "status": "draft",
-      "since": "2026-11",
+      "status": "active",
+      "since": "2026-11-17",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-11-22",
-      "draft": true,
+      "updated": "2026-12-15",
+      "draft": false,
       "pushedAt": "2026-12-15",
-      "stale": true,
+      "stale": false,
       "vanished": false,
       "lastSeen": null
     },
@@ -98,14 +98,14 @@
       "stack": [
         "JavaScript"
       ],
-      "status": "draft",
-      "since": "2026-11",
+      "status": "active",
+      "since": "2026-11-02",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-06",
-      "draft": true,
+      "updated": "2026-12-15",
+      "draft": false,
       "pushedAt": "2026-12-15",
-      "stale": true,
+      "stale": false,
       "vanished": false,
       "lastSeen": null
     },
@@ -116,52 +116,52 @@
       "stack": [
         "JavaScript"
       ],
-      "status": "draft",
-      "since": "2026-10",
+      "status": "active",
+      "since": "2026-10-02",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-11-22",
-      "draft": true,
-      "pushedAt": "2026-12-15",
-      "stale": true,
+      "updated": "2026-12-16",
+      "draft": false,
+      "pushedAt": "2026-12-16",
+      "stale": false,
       "vanished": false,
       "lastSeen": null
     },
     {
       "repo": "nathwn12.github.io",
       "project": "nathwn12.github.io",
-      "one_line": "Explore the portfolio and resume in a terminal-themed single page — TypeScript.",
+      "one_line": "AI Forward Engineer portfolio: agentic systems, MCP servers, resume and measured work — one page.",
       "stack": [
         "TypeScript"
       ],
-      "status": "draft",
-      "since": "2026-04",
+      "status": "active",
+      "since": "2026-04-05",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-11-22",
-      "draft": true,
+      "updated": "2026-12-15",
+      "draft": false,
       "pushedAt": "2026-12-15",
-      "stale": true,
+      "stale": false,
       "vanished": false,
       "lastSeen": null
     },
     {
       "repo": "oc-collections",
       "project": "oc-collections",
-      "one_line": "Install OpenCode plugins, MCP servers and CLIs one package at a time",
+      "one_line": "Install OpenCode plugins, MCP servers, and CLIs one package at a time from a single npm workspace.",
       "stack": [
-        "Rust"
+        "JavaScript"
       ],
-      "status": "draft",
-      "since": "2026-10",
+      "status": "active",
+      "since": "2026-10-08",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-11-22",
-      "draft": true,
-      "pushedAt": "2026-11-30",
-      "stale": true,
-      "vanished": true,
-      "lastSeen": "2026-12-10"
+      "updated": "2026-12-16",
+      "draft": false,
+      "pushedAt": "2026-12-16",
+      "stale": false,
+      "vanished": false,
+      "lastSeen": null
     },
     {
       "repo": "potflix",
@@ -170,32 +170,32 @@
       "stack": [
         "Rust"
       ],
-      "status": "draft",
-      "since": "2026-10",
+      "status": "active",
+      "since": "2026-10-04",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-11-22",
-      "draft": true,
+      "updated": "2026-12-13",
+      "draft": false,
       "pushedAt": "2026-12-13",
-      "stale": true,
+      "stale": false,
       "vanished": false,
       "lastSeen": null
     },
     {
       "repo": "puppet",
       "project": "puppet",
-      "one_line": "Drive Windows apps without stealing focus or moving the pointer: screenshot, windows, input and cursor over MCP.",
+      "one_line": "Drive Windows apps over MCP without stealing focus or moving the pointer: screenshot, windows, input, and cursor.",
       "stack": [
         "Rust"
       ],
-      "status": "draft",
-      "since": "2026-10",
+      "status": "active",
+      "since": "2026-10-11",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-11-22",
-      "draft": true,
+      "updated": "2026-12-13",
+      "draft": false,
       "pushedAt": "2026-12-13",
-      "stale": true,
+      "stale": false,
       "vanished": false,
       "lastSeen": null
     },
@@ -204,16 +204,16 @@
       "project": "spotify-playlist-to-youtube",
       "one_line": "Copy a public Spotify playlist into YouTube Music without an API key.",
       "stack": [
-        "Python"
+        "Rust"
       ],
-      "status": "draft",
-      "since": "2026-11",
+      "status": "active",
+      "since": "2026-11-11",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-11-22",
-      "draft": true,
+      "updated": "2026-12-13",
+      "draft": false,
       "pushedAt": "2026-12-13",
-      "stale": true,
+      "stale": false,
       "vanished": false,
       "lastSeen": null
     },
@@ -224,14 +224,14 @@
       "stack": [
         "PowerShell"
       ],
-      "status": "draft",
-      "since": "2026-09",
+      "status": "active",
+      "since": "2026-09-26",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-11-22",
-      "draft": true,
+      "updated": "2026-12-09",
+      "draft": false,
       "pushedAt": "2026-12-09",
-      "stale": true,
+      "stale": false,
       "vanished": false,
       "lastSeen": null
     }

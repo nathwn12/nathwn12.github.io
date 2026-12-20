@@ -42,10 +42,19 @@ export function Sparkline({
 
 export function Heatmap() {
   return (
-    <div className="heatmap" aria-hidden="true">
-      {signal.cells.map((cell) => (
-        <span key={cell.date} className="heat-cell" data-level={cell.level} title={cell.date} />
-      ))}
-    </div>
+    <>
+      <div className="heatmap" aria-hidden="true">
+        {signal.cells.map((cell) => (
+          <span key={cell.date} className="heat-cell" data-level={cell.level} />
+        ))}
+      </div>
+      <ul className="vh heat-dates">
+        {signal.cells.map((cell) => (
+          <li key={cell.date}>
+            {cell.date}: activity level {cell.level}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

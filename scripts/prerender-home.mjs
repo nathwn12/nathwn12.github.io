@@ -13,34 +13,48 @@ function notFoundPage() {
     <meta name="description" content="Page not found on nathwn12.github.io. Return to the record." />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
-    <link rel="preload" href="/fonts/libre-bodoni-latin-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/newsreader-latin-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-      @font-face { font-family: "Libre Bodoni"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/libre-bodoni-latin-var.woff2") format("woff2"); }
-      @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/newsreader-latin-var.woff2") format("woff2"); }
-      @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/ibm-plex-mono-400-latin.woff2") format("woff2"); }
-      :root { --color-ground: #000000; --color-ink: #E9E6E1; --color-ink-muted: #9A968E; --color-signal: #C68E74; }
+      @font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url("/fonts/archivo-latin-var.woff2") format("woff2"); }
+      @font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("/fonts/source-serif-4-latin-var.woff2") format("woff2"); }
+      @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url("/fonts/jetbrains-mono-latin-var.woff2") format("woff2"); }
+      :root { --ground: #000000; --ink: #F2EFE9; --muted: #B8B2A7; --accent: #7FB8E8; --rule: #59595F; }
       *, *::before, *::after { box-sizing: border-box; }
-      html, body { margin: 0; background-color: var(--color-ground); color: var(--color-ink); }
-      body { font-family: "Newsreader", Georgia, serif; font-size: 1.0625rem; line-height: 1.6; min-height: 100vh; display: grid; place-items: center; padding: 3vw; }
-      .not-found { max-width: 56ch; }
-      .data { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.75rem; line-height: 1.45; letter-spacing: 0.06em; text-transform: uppercase; }
-      .eyebrow { color: var(--color-signal); margin: 0 0 1rem; }
-      h1 { font-family: "Libre Bodoni", Georgia, serif; font-size: clamp(2.875rem, 3.1vw, 4.5rem); line-height: 0.92; letter-spacing: -0.01em; font-weight: 400; margin: 0 0 1.5rem; }
-      .lede { color: var(--color-ink-muted); margin: 0 0 2rem; }
-      a { color: var(--color-signal); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-      a:hover { text-decoration-color: var(--color-ink); }
-      :focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+      html, body { margin: 0; background-color: var(--ground); color: var(--ink); }
+      body { font-family: "Source Serif 4", Georgia, serif; font-size: 1.0625rem; line-height: 1.65; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; padding: 4vw; background-image: radial-gradient(circle, #ffffff 1px, transparent 1px), radial-gradient(circle, #ffffff 1px, transparent 1px), radial-gradient(circle, #ffffff 1px, transparent 1px), radial-gradient(circle, #ffffff 1px, transparent 1px), radial-gradient(circle, #ffffff 1px, transparent 1px); background-size: 220px 220px, 340px 340px, 280px 280px, 180px 180px, 420px 420px; background-position: 12% 18%, 78% 32%, 34% 76%, 88% 84%, 6% 58%; opacity: 1; }
+      .card { width: min(34rem, 100%); border: 1px solid var(--rule); border-block-start: 4px solid var(--accent); border-radius: 16px; padding: 1.5rem; background-color: var(--ground); }
+      @media (min-width: 700px) { .card { aspect-ratio: 1.586; display: flex; flex-direction: column; } }
+      .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+      .data { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.75rem; line-height: 1.45; letter-spacing: 0.08em; text-transform: uppercase; }
+      .eyebrow { color: var(--accent); }
+      .chip { width: 44px; height: 32px; border: 1px solid var(--accent); border-radius: 6px; flex: none; }
+      .ring { display: block; margin: 1rem 0; }
+      .ring .halo { fill: none; stroke: var(--accent); stroke-width: 2; }
+      .ring .core { fill: none; stroke: var(--ink); stroke-width: 1; }
+      h1 { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-stretch: 125%; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 0.95; font-weight: 800; text-transform: uppercase; margin: 0 0 1rem; }
+      .lede { color: var(--muted); margin: 0 0 1.5rem; }
+      .card a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+      .card a:hover { color: var(--ink); }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+      footer { color: var(--muted); text-align: center; }
     </style>
   </head>
   <body>
-    <main class="not-found">
-      <p class="eyebrow data">404 / Not found</p>
+    <main class="card">
+      <div class="card-top">
+        <p class="eyebrow data">404 / Not found</p>
+        <span class="chip" aria-hidden="true"></span>
+      </div>
+      <svg class="ring" width="72" height="72" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+        <circle class="halo" cx="36" cy="36" r="28" />
+        <circle class="core" cx="36" cy="36" r="17" />
+        <circle cx="36" cy="36" r="4" fill="#7FB8E8" />
+      </svg>
       <h1>Page not found</h1>
       <p class="lede">This address is not part of the record. The page may have moved, or the address may be mistyped.</p>
       <p><a href="/">Return to the record</a></p>
     </main>
+    <footer class="data">Nathaniel Nikolai Ladero — event horizon</footer>
   </body>
 </html>
 `;

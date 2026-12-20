@@ -78,7 +78,11 @@ const lines = [
       `- [${summary.repo}](https://github.com/nathwn12/${summary.repo}): ${summary.one_line} (${summary.stack.join(", ")})`,
   ),
   "",
-  "Profile updated 2026-12-01.",
+  // Derived, not hardcoded: the profile date is the committed snapshot's
+  // measuredAt (the same freshness source cited in the summary line above,
+  // and the family the evidence age gate reads). A build never invents a
+  // newer date than its inputs carry.
+  `Profile updated ${record.measuredAt}.`,
   "",
 ];
 

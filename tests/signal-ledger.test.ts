@@ -11,7 +11,7 @@ import { join, resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
-import LedgerPage, { CoordTail } from "../src/components/LedgerPage";
+import LedgerPage from "../src/components/LedgerPage";
 import { coordinates } from "../src/content/coordinates";
 import { signal } from "../src/content/signal";
 import {
@@ -265,15 +265,28 @@ describe("the generator refuses corrupt declared coverage at the CLI", () => {
 });
 
 describe("an undated chapter head", () => {
-  test("the coordinate tail keeps its value and drops the date node and separator", () => {
-    const undated = renderToStaticMarkup(
-      createElement(CoordTail, { coord: { ...coordinates.oss, date: "" } }),
-    );
-    expect(undated).toContain('class="coord-value"');
-    expect(undated).not.toContain("coord-date");
-    expect(undated.replace(/<[^>]*>/g, "")).toBe(` / ${coordinates.oss.value}`);
-    const dated = renderToStaticMarkup(createElement(CoordTail, { coord: coordinates.oss }));
-    expect(dated).toContain('class="coord-date"');
+  test("the coordinate line keeps its value and drops the date and separator", () => {
+    const page = renderToStaticMarkup(createElement(LedgerPage));
+    const lineFor = (id: string) => {
+      const at = page.indexOf(`id="${id}"`);
+      const next = page.indexOf('<section id="', at + 8);
+      const section = page.slice(at, next === -1 ? undefined : next);
+      return section.match(/<p class="debris-coordinate">([\s\S]*?)<\/p>/)?.[1] ?? "";
+    };
+    // Undated chapters (method, contact): value only, no trailing separator.
+    for (const [id, num, label] of [
+      ["method", "03", "APPROACH"],
+      ["contact", "04", "CONTACT"],
+    ] as const) {
+      const text = lineFor(id).replace(/<[^>]*>/g, "");
+      expect(text).toBe(`${num} / ${label} / ${coordinates[id].value}`);
+      expect(text).not.toMatch(/ \/$/);
+    }
+    // Dated chapters keep their date in the same single line.
+    expect(lineFor("oss").replace(/<[^>]*>/g, "")).toContain(` / ${coordinates.oss.date}`);
+    expect(lineFor("work").replace(/<[^>]*>/g, "")).toContain(` / ${coordinates.work.date}`);
+    expect(page).not.toContain("coord-date");
+    expect(page).not.toContain("coord-value");
   });
 });
 
@@ -281,7 +294,7 @@ describe("provisional coverage stays inside the stamp", () => {
   test("the label and its dated time are one text block, not a sibling", () => {
     const page = renderToStaticMarkup(createElement(LedgerPage));
     expect(page).not.toContain('class="provisional-note"');
-    const stamp = page.match(/<div class="stamp">[\s\S]*?<\/div>/)?.[0] ?? "";
+    const stamp = page.match(/<div class="oss-stamp">[\s\S]*?<\/div>/)?.[0] ?? "";
     expect(stamp).toContain("provisional newest bucket");
     expect(stamp).toMatch(/<time dateTime="\d{4}-\d{2}-\d{2}">/i);
     expect(stamp).toContain(signal.stamp);

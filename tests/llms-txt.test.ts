@@ -145,12 +145,14 @@ describe("the ledger in each repo's own words", () => {
     }
   });
 
-  test("draft seeds and stale summaries are shown as quiet tokens", () => {
-    const seeded = allRows.filter((row) => row.seeded);
-    expect(seeded.filter((row) => row.seed).length).toBeGreaterThan(0);
-    for (const row of seeded) {
-      if (row.seed) expect(row.claim).toContain("seed");
-      if (row.stale) expect(row.claim).toContain("stale");
+  test("central summaries are never seeds or stale, and no row outlives the probe", () => {
+    // Central generation derives every row from the probe at refresh
+    // time, so draft/stale tokens can never appear on a claim again.
+    for (const row of allRows) {
+      expect(row.seed).toBe(false);
+      expect(row.stale).toBe(false);
+      expect(row.claim).not.toContain("seed");
+      expect(row.claim).not.toContain("stale");
     }
     // No row may be authored past the probe: every card is a published repo.
     for (const row of allRows) {

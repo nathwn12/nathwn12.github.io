@@ -2,4 +2,5 @@
 @import "./styles/tokens.css";
 @import "./styles/fonts.css";
 @import "./styles/base.css";
-@import "./styles/ledger.css";
+@import "./styles/horizon.css";
+@import "./styles/chapters.css";

@@ -10,8 +10,6 @@ const root = process.env.LEDGER_ROOT
   : resolve(import.meta.dirname, "..");
 export const OUT = resolve(root, "src", "content", "ai-summaries.json");
 const REPOS = resolve(root, "src", "content", "repos.probe.json");
-const RAW = (repo) =>
-  `https://raw.githubusercontent.com/nathwn12/${repo}/HEAD/ai/llms.txt`;
 
 export const frontMatterSchema = z.object({
   project: z.string().min(1),
@@ -73,29 +71,8 @@ export function computeStale(updated, pushedAt) {
   return updated < pushedAt;
 }
 
-export async function defaultFetchText(repo) {
-  if (process.env.LEDGER_PROBE_OFFLINE === "1") {
-    throw new Error("offline: fetch is disabled for this refresh");
-  }
-  const response = await fetch(RAW(repo), {
-    headers: { "user-agent": "nathwn12-portfolio-summary-probe" },
-  });
-  if (response.status === 404) return { status: 404, text: "" };
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return { status: 200, text: await response.text() };
-}
-
 export function isoDate(today = new Date()) {
   return today.toISOString().slice(0, 10);
-}
-
-export function normalizeRow(row) {
-  return {
-    ...row,
-    pushedAt: row.pushedAt ?? "",
-    vanished: row.vanished ?? false,
-    lastSeen: row.lastSeen ?? null,
-  };
 }
 
 function keepLast(row, today) {
@@ -106,72 +83,66 @@ function keepLast(row, today) {
   };
 }
 
-export async function measure({
-  fetchText = defaultFetchText,
-  today = isoDate(),
-  previous = null,
-  repos,
-} = {}) {
-  const source = repos ?? JSON.parse(readFileSync(REPOS, "utf8")).repos;
-  const account = new Map(source.map((repo) => [repo.name, repo.pushedAt]));
-  const prior = new Map(
-    (previous?.summaries ?? []).map((row) => [row.repo, normalizeRow(row)]),
-  );
-  const names = [...new Set([...account.keys(), ...prior.keys()])].sort();
-  const notes = [];
-  const results = await Promise.all(
-    names.map(async (repo) => {
-      const last = prior.get(repo);
-      if (!account.has(repo)) {
-        if (!last) return null;
-        const kept = keepLast(last, today);
-        notes.push(`vanished ${repo}: no longer in the public account; kept last summary ${last.updated}`);
-        return kept;
-      }
-      const pushedAt = account.get(repo);
-      let response;
-      try {
-        response = await fetchText(repo);
-      } catch (error) {
-        const reason = String(error.message || error).split("\n")[0];
-        throw new Error(`fetch failed for ${repo}: ${reason}`);
-      }
-      if (response.status === 404) {
-        if (!last) {
-          notes.push(`skip ${repo}: ai/llms.txt not found (404)`);
-          return null;
-        }
-        const kept = keepLast(last, today);
-        notes.push(`vanished ${repo}: ai/llms.txt not found (404); kept last summary ${last.updated}`);
-        return kept;
-      }
-      let front;
-      try {
-        front = parseFrontMatter(response.text);
-      } catch (error) {
-        if (!last) {
-          notes.push(`skip ${repo}: ${String(error.message || error).split("\n")[0]}`);
-          return null;
-        }
-        notes.push(`kept ${repo}: ${String(error.message || error).split("\n")[0]}; kept last summary ${last.updated}`);
-        return last;
-      }
-      if (last?.vanished) {
-        notes.push(`returned ${repo}: cleared unavailable marker from ${last.lastSeen}`);
-      }
-      return {
-        repo,
-        ...front,
-        pushedAt,
-        stale: computeStale(front.updated, pushedAt),
-        vanished: false,
-        lastSeen: null,
-      };
-    }),
-  );
+/* Central generation (retired per-repo planting): summaries are
+   derived from the committed probe + projects data already on this
+   site instead of fetching ai/llms.txt from every repo. The planted
+   files were stale/draft on every row and one live file was rejected
+   by the bespoke parser, while one_line duplicated the probe
+   description. Rows exist exactly for the probe's published repos
+   minus the declared omissions: a repo that leaves the account (or
+   is archived, which the probe already excludes) simply has no row
+   and no card — removal is automatic, never a kept tombstone. */
+export function omittedNames() {
+  try {
+    const text = readFileSync(resolve(root, "src", "content", "projects.ts"), "utf8");
+    const match = text.match(/OMITTED_FROM_CARDS\s*=\s*\[([\s\S]*?)\]/);
+    if (!match) return [];
+    return [...match[1].matchAll(/"([^"]+)"/g)].map((item) => item[1]);
+  } catch {
+    return [];
+  }
+}
+
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
+export function centralRow(repo, today = isoDate()) {
+  const pushedAt = DATE_ONLY.test(repo.pushedAt ?? "") ? repo.pushedAt : today;
   return {
-    record: { measuredAt: today, summaries: results.filter(Boolean) },
-    notes,
+    repo: repo.name,
+    project: repo.name,
+    one_line: repo.description?.trim() ? repo.description.trim() : repo.name,
+    stack: repo.primaryLanguage ? [repo.primaryLanguage] : [],
+    status: "active",
+    since: DATE_ONLY.test(repo.createdAt ?? "") ? repo.createdAt : today,
+    capabilities: [],
+    limits: [],
+    updated: pushedAt,
+    draft: false,
+    pushedAt,
+    stale: false,
+    vanished: false,
+    lastSeen: null,
+  };
+}
+
+export async function measure({
+  today = isoDate(),
+  repos,
+  omitted,
+  previous = null,
+  fetchText = null,
+} = {}) {
+  void previous;
+  void fetchText;
+  const source = repos ?? JSON.parse(readFileSync(REPOS, "utf8")).repos;
+  const skip = new Set(omitted ?? omittedNames());
+  const summaries = source
+    .filter((repo) => !skip.has(repo.name))
+    .map((repo) => centralRow(repo, today))
+    .sort((a, b) => a.repo.localeCompare(b.repo));
+  return {
+    record: { measuredAt: today, summaries },
+    notes: summaries.map((row) => `central ${row.repo}: generated from probe`),
   };
 }
 

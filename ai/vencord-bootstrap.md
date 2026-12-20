@@ -6,14 +6,14 @@ one_line: Install and repair Vencord from the official upstream release with one
 stack: [PowerShell]
 topics: [PowerShell, Vencord Installer, Windows]
 language: PowerShell
-status: draft
-since: 2026-09
+status: active
+since: 2026-09-26
 capabilities: []
 limits: []
-updated: 2026-11-22
-draft: true
-measured: 2026-12-15
-stale: true
+updated: 2026-12-09
+draft: false
+measured: 2026-12-16
+stale: false
 vanished: false
 ---
 
@@ -27,4 +27,4 @@ Fork of Vencord/Installer.
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-15 · summaries 2026-12-15 · stats 2026-12-11. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-16 · summaries 2026-12-16 · stats 2026-12-15. Schema nathwn12/ai-card/1.

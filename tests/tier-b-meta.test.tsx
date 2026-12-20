@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * Tier-B rows carry one honest meta cell: exact all-time downloads when the
+ * Index rows carry one honest meta cell: exact all-time downloads when the
  * repo ships on npm, otherwise the probe language plus up to two allowlisted
  * tokens found literally in that repo's own prose. Nothing blank survives.
  */
@@ -20,7 +20,7 @@ import downloads from "../src/content/npm-downloads.json";
 
 const html = renderToStaticMarkup(createElement(LedgerPage));
 const work = html.slice(html.indexOf('id="oss"'), html.indexOf('id="method"'));
-const entries = work.match(/<div class="tier-b">[\s\S]*?<\/div>/g) ?? [];
+const entries = work.match(/<div class="index-row">[\s\S]*?<\/div>/g) ?? [];
 
 // A bare placeholder is forbidden; a hyphen inside real copy ("A-B loop") is
 // not. Check the placeholder phrases in text, and the dash forms only when a
@@ -28,11 +28,11 @@ const entries = work.match(/<div class="tier-b">[\s\S]*?<\/div>/g) ?? [];
 const PLACEHOLDER_PHRASES = ["no package", "n/a", "unknown"];
 const PLACEHOLDER_CELLS = ["—", "–", "-", "N/A", "unknown", "no package"];
 
-describe("one honest meta cell per tier-B row", () => {
-  test("every tier-B row renders exactly one non-empty meta cell", () => {
+describe("one honest meta cell per index row", () => {
+  test("every index row renders exactly one non-empty meta cell", () => {
     expect(entries).toHaveLength(indexRows.length);
     for (const entry of entries) {
-      const cells = [...entry.matchAll(/<span class="b-meta">([^<]*)<\/span>/g)].map(
+      const cells = [...entry.matchAll(/<span class="index-meta">([^<]*)<\/span>/g)].map(
         (match) => match[1]!.trim(),
       );
       expect(cells).toHaveLength(1);
@@ -59,7 +59,9 @@ describe("one honest meta cell per tier-B row", () => {
       downloads.packages.map((item) => [item.name, item.downloads]),
     );
     const installed = indexRows.filter((row) => row.lifetime !== null);
-    expect(installed.map((row) => row.dir)).toEqual(["oc-collections"]);
+    // Ranked by lifetime: oc-collections/puppet/hand are featured, so
+    // gladius is the only index row carrying a downloads cell.
+    expect(installed.map((row) => row.dir)).toEqual(["gladius"]);
     for (const row of installed) {
       const expected = PACKAGE_NAMES[row.dir]!.reduce(
         (sum, name) => sum + (byPackage.get(name) ?? 0),
@@ -68,7 +70,7 @@ describe("one honest meta cell per tier-B row", () => {
       expect(row.lifetime).toBe(expected);
       expect(metaOf(row)).toBe(`${expected.toLocaleString("en-US")} downloads`);
       expect(entries.join(" ")).toContain(
-        `<span class="b-meta">${expected.toLocaleString("en-US")} downloads</span>`,
+        `<span class="index-meta">${expected.toLocaleString("en-US")} downloads</span>`,
       );
     }
   });

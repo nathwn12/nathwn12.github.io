@@ -1,54 +1,66 @@
 ---
-name: Deep Field Ledger
+name: Event Horizon
 colors:
   ground: "#000000"
-  ink: "#E9E6E1"
-  ink-muted: "#9A968E"
-  signal: "#C68E74"
-  on-signal: "#1A1512"
-  measure: "#627AC2"
-  selection: "#C68E7428"
-  witness: "#C68E7414"
+  ink: "#F2EFE9"
+  ink-muted: "#B8B2A7"
+  signal: "#FFB37A"
+  on-signal: "#000000"
+  measure: "#7FB8E8"
+  photon-bright: "#FFD9B0"
+  rule: "#59595F"
+  rule-strong: "#6B6B72"
 typography:
   display:
-    fontFamily: "Libre Bodoni"
-    fontSize: "clamp(3.25rem, 12vw, 14rem)"
-    lineHeight: "0.92"
-    letterSpacing: "-0.01em"
+    fontFamily: "Archivo"
+    fontSize: "clamp(3.5rem, 13vw, 11rem)"
+    lineHeight: "0.88"
+    letterSpacing: "-0.02em"
   text:
-    fontFamily: "Newsreader"
+    fontFamily: "Source Serif 4"
     fontSize: "1.0625rem"
-    lineHeight: "1.6"
+    lineHeight: "1.65"
   data:
-    fontFamily: "IBM Plex Mono"
+    fontFamily: "JetBrains Mono"
     fontSize: "0.75rem"
     lineHeight: "1.45"
-    letterSpacing: "0.06em"
+    letterSpacing: "0.08em"
 spacing:
   unit: "4px"
-  scale: [0, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  scale: [0, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192]
 radius:
   none: "0"
+  disc: "50%"
+  heat-cell: "2px"
 motion:
-  quick: "140ms"
-  base: "280ms"
-  easing: "cubic-bezier(0.25, 0.8, 0.35, 1)"
+  infall: "480ms"
+  hover: "180ms"
+  easing: "cubic-bezier(0.22, 1, 0.36, 1)"
 ---
 
-# Deep Field Ledger
+# Event Horizon
 
-## V2 — the field law
+## Idea
 
-The v1 arrangement below still holds for identity, palette, typefaces, stack
-and constraints. V2 changes the structural layer: one field, one coordinate
-line per chapter, one margin note, a second hero beat, a tier ledger, a seal,
-a phone spine and one ornament. The goal remains a cold read with a margin.
+Gravity is the grid. The recorded singularity's optical centre is the
+page centre of mass; sections sit at increasing orbital radius around
+it, and type mass grows inward — the hero name largest, the Work
+figures next, the contact email the terminal peak. Ground is pure
+black everywhere; depth comes from type, rules and the recorded media
+only. The ledger's ruled subgrid, coordinate hairline, HUD corner grid
+and top bar are gone: a fixed left orbital rail on desktop, ghost
+chapter numerals, a spiral-indent work stream, full-width open-source
+streaks, and the email address itself as the giant contact link take
+their place. One photon accent marks the live signal. The singularity
+is the awe; the record is the truth.
 
-## V3 — the weight law
+The page refuses wallpaper nebulae behind text, gradient headline
+text, glass panels, boxed cards, second navigations, hover-only
+content, and decoration where the record should speak.
 
-This section supersedes the v2 chapter order below. The page is weighted by
-consequence: production work first, shipped public work second, the method
-third, the ask last. Four chapters carry that order, ids included:
+## Order
+
+Weighted by consequence, ids included:
 
 | NN | Chapter | Id | Coordinate |
 | --- | --- | --- | --- |
@@ -57,288 +69,225 @@ third, the ask last. Four chapters carry that order, ids included:
 | 03 | Approach | `method` | the spec steps |
 | 04 | Contact | `contact` | open |
 
-Numbers is evidence, not a chapter. Its all-time and last-30-day figures and
-the per-package sparkline strip sit under the Open Source intro, and the GitHub
-activity row (contributions and heat strip) closes that chapter as the public
-record. Work opens with its one measured outcome, `60 seconds → under 1 second`,
-parsed from the engagement's own outcome sentence, then one lede naming the
-systems from the record. The commit band — 1,182 commits · 17 repos · 21
-scanned — stays in Work beside the engagements. Every moved figure still
-derives from `src/content/`; no claim is retyped.
-
-Content law: no invented magnitude; flex with measured outcomes, team, tenure
-and scope; estimates are rounded and marked approximate; NDA-derived aggregates
-stay unnamed and unenumerated.
-
-### Space law
-
-One 4px scale only: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96. Proximity decides
-the step: inside one group ≤16px, between groups 24–48px, between chapters
-64–96px. No gap above 96px inside a chapter, except the hero's deliberate dark
-bands. A gap must separate two real groups; a gap that separates nothing is
-removed.
-
-Applied through space tokens, never per-rule numerals: chapter top 64 and
-bottom 48; head to first body block 32; body group to group 32; engagement row
-12/16; tier rows 48 minimum with 12 padding; npm strip to ledger 48; Approach
-spec rows 12; Contact statement to email 24, with the note's 32px step where it
-folds below the body. The hero's dark bands, the 56–75ch measures, the 24px band
-gap, the ≥44px touch targets and ≥24px between distinct text blocks all stay.
-Type, chapters and copy are unchanged.
-
-**Ink, not boxes, is the clearance bar.** Between two stacked text blocks the
-ink-to-ink gap is the measure, never the box gap. Verify it by laying a
-`Range` over each block's text nodes and reading `getClientRects()`: the gap
-is the lower block's first rect top minus the upper block's last rect bottom.
-Target ≥ 12px ink at ≥ 701px and ≥ 10px ink at ≤ 700px. The display faces
-carry negative leading, so two touching boxes can put ink inside ink; a box
-gap may be 0 only when the inks still clear by this bar. The Work head holds
-tighter sub-bars at 1440 and 2560: coordinate→title ≥ 12px, title→consequence
-≥ 16px, consequence→lede ≥ 12px. Its row gap scales with the type in vw, not a
-fixed px, so the clearance survives every width.
-
-### Fluid geometry (supersedes the 82/96/110rem field and the 32/64/96px rail)
-
-The live law: no fixed layout sizing. Field, rail, gutter, gaps and component
-widths are fluid — vw, % or ch — so the document adapts at any viewport. This
-section outranks the fixed widths quoted in the field-law paragraphs below;
-those numbers survive only as history. Identity, palette, type roles and
-constraints are unchanged.
-
-- `--gutter: 3vw` at every width. It is both a field's side pad and the gap
-  between its tracks.
-- `--index-rail: 5vw` above 700; `12vw` at <=700 to clear the phone spine,
-  which sits at `6vw`. No 1600/2200 frame, gutter or rail overrides survive.
-- `.field` is `width: 100%` with `padding-inline: var(--gutter)`, no max and no
-  auto margin. The nav, cold beat, chapters and colophon all use that one box.
-- `.hero-hud` is full width with the same gutter pad: name and status start at
-  gutter + rail, role and scroll end at viewport − gutter, and the surname is
-  still absolutely positioned off the full padding box.
-- The chapter field keeps its twelve tracks and the `rail − gutter` first step;
-  every right edge lands at viewport − gutter.
-- Prose measure caps (ch), the type clamps (rem/vw), the nav height clamp and
-  the 44px touch targets stay. They are not layout widths.
-
-### One field, twelve tracks
-
-Every full-bleed strip — nav, hero beats, chapters, footer — centres the same
-`width: min(100% - 2·gutter, field)`. Inside it, twelve tracks share four named
-lines: `field-start`, `measure-start`, `aside-start`, `band-start`, `field-end`.
-The fixed rail track is `index-rail − gutter`, so content begins exactly at the
-old rail offset (32/64/96px). Heads, bodies and margins span the field and ride
-`subgrid`; gutter 24/48/64, field 82/96/110rem unchanged.
-
-Tracks: rail col 1; measure cols 2–6; aside cols 7–8; band cols 9–12; full
-cols 2–12. Data bands end flush at `field-end`; prose may end short. The nav's
-mark starts at `field-start` and the ticker ends at `field-end`, so the two old
-left axes become one. The footer's colophon sits at `field-start / aside-start`,
-its links at `band-start / field-end`.
-
-Deviation recorded: the source design proposed aside 3 / band 3. At 1440 a
-three-column track is ~309px and the 8rem figure "35,143" needs ~363px, so
-aside 2 / band 4 is the geometry that holds. No content sits outside the field.
-
-### Coordinate line and margin note
-
-One mono data line at measure left, above each title, exactly
-`NN / LABEL / VALUE / DATE`: Work 3 ENGAGEMENTS; Open Source the account's own
-public repo count from `repos.probe.json` (`17 REPOS` at the 2026-11-30 probe, never the curated
-row count); Approach 5 STEPS; Contact OPEN. Every value is derived in
-`src/content/coordinates.ts` from committed data; its date is that value's
-measured date — the npm snapshot (2026-11-19) for three chapters, the repo
-probe date for Open Source — never a fresh date. The `NN` lights signal on the
-active chapter. One margin note maximum per chapter, at aside beside the head
-and folding below the body at ≤1100. The Open Source note names the committed
-cron `0 */6 * * *` from `.github/workflows/open-source-stats.yml` and the curated
-coverage gap (`<public> public, <rows> shown`), so the short shelf is never
-read as the whole account.
-
-Deviation recorded: the all-time npm figure stays as evidence in Open Source's
-figure band while the coordinate counts repositories; it is no longer a chapter
-of its own. Dates derive from each value's own snapshot; the four chapters no
-longer share one date. The
-Contact margin note is `contactBlock.nextStep`, printed once. Approach is
-intentionally bare: its facts line below the prose already carries what a
-margin note would repeat.
-
-### Per-repository AI cards
-
-`ai/` is the account's machine-reading shelf: one `ai/<repo>.json` and one
-`ai/<repo>.md` per public, non-archived repository, plus `ai/index.json`.
-Every card derives from committed snapshots — `repos.probe.json` for identity,
-language and dates, `ai-summaries.json` for each repository's own one-liner,
-`projects.ts` for the declared topics and npm name, and
-`open-source-stats.json` for the npm counts. The generator writes only changed
-files; a six-hour workflow commits them, and the build copies them to
-`dist/ai/`. No card invents a figure; `ai/llms.txt` keeps the site's own summary and
-carries one generated card index listing each card once.
-
-### Two-beat hero, still-first
-
-`#horizon` is a wrapper. Beat one is 100vh with the singularity and HUD; beat
-two is 100vh with three cold-read lines at measure from existing copy. The
-hero display name is `Nathaniel` over `Ladero`: one stacked block at gutter +
-rail, in normal flow, with no absolute offset at any width. The still poster is
-the base paint, LCP and no-JS path. The recorded loop attaches only on
-`(pointer: fine)`, `(min-width: 1100px)`, reduced-motion no-preference and
-`saveData` off; it has no poster, `preload="none"`, and fades in over 280ms only
-while playing. The inactive master never plays.
-
-Deviation recorded: the earlier 53% absolute surname and its 900/2200 offsets
-are gone; the name is one block so the surname never detaches from the given
-name. The full legal name `Nathaniel Nikolai Ladero` stays in the title,
-og/twitter metadata, JSON-LD and the mailto. The phone keeps labels-only in the
-top nav because four full labels and numerals do not fit 390.
-
-### Sections
-
-Work opens with its measured outcome as the headline and the one system lede,
-then the engagement record; its `1,182` sits at band left and a hollow zero
-seal at band right, the only outline figure, with `−98%` as a real text node in
-its counter. Open Source carries the npm evidence first — the
-monthly figure at band right, the per-package sparkline strip at measure, the
-GitHub activity row at the end — then one ruled tier ledger: tier A's three
-rows are whole-row links with name, claim, detail, tech, lifetime and language;
-tier B's eleven rows are one mono line each with the name as the only link.
-Each carries one meta cell: exact npm installs where a package exists,
-otherwise language plus up to two technology tokens from the repo's own
-summary. Hairlines only, no boxes. Approach places prose at measure, the
-five-rule table flush right at
-`aside-start / field-end`, facts and data full. Contact asks and mails at
-measure; the band stays void.
-
-### Phone spine, witness mark, motion
-
-At ≤700 a fixed left spine carries 01–04 with a 44px tap height at 24px from
-the left edge, and `--index-rail` becomes 44px. It is the only persistent phone
-chrome. The witness is one inline SVG with five hairline rings in two
-counter-rotating groups, 240s linear, at the 8% `--witness` tint; it sits behind
-beat one, beat two, Contact and the footer and stills under reduced motion.
-The cold read reveals once over 280ms on first intersection; the coordinate
-line fades over 140ms on first activation. Nothing else loops.
-
-Deviation recorded: the witness is inline rather than a separate SVG asset so
-the stamp stays a real text node and the ring groups can rotate independently.
-
-### V2 constraints
-
-Field law is normative: no component may place content outside the twelve
-tracks. Every chapter has exactly one coordinate line and at most one margin
-note. The zero seal is the only permitted outline figure; the witness is the
-only non-video perpetual motion; the still is the hero's base path and the
-video is a premium. The phone spine is the phone's only chrome. Reduced motion
-is a complete static document. V1's rules below remain in force where they do
-not conflict with this section.
-
-## Idea
-
-An event-horizon ledger: grand by figure, exact by ledger. The hero holds
-one full-viewport stellar singularity on true black — a recorded seamless
-loop, rendered by the optical renderer that draws it, decoded as video, no
-runtime shader cost. Beneath it the career is a deep-field catalog: the
-record as resolved figures, sparklines and ruled rows, chapters as
-constellations, one burnt-orange accent marking the live signal, the sky's
-deep-field material as art direction. The singularity is the awe; the
-ledger is the truth.
-
-It refuses wallpaper nebulae behind text, cropped focal heroes, boxed panels
-and plates, second navigations, and decoration where the record should
-speak.
+Work opens with its measured outcome (`60 seconds → under 1 second`,
+parsed from the engagement's own outcome sentence), then its lede, the
+band figures with the contact disc, and the spiral-indent experience
+stream. Open Source carries the npm evidence — lifetime figure,
+counts-for line and coverage + cron footnote, the micros counters
+strip, per-package streaks with sparklines, featured and index rows,
+the heatmap with its text twin, and the stamp line. Approach carries
+the practice prose, the aiPractice facts line, the spec key/value
+list, the tenure readouts, and the credentials list. Contact puts the
+email address itself on stage, the next-step line beneath it, and the
+footer debris strip below. Numbers is evidence, not a chapter. Every
+figure derives from `src/content/`; no claim is retyped, and no
+magnitude is invented. NDA-derived aggregates stay unnamed.
 
 ## Color
 
-`src/styles/tokens.css` is the only place a color is written; a component
-reads a token, never a hex. The void is the only ground; there is no light
-mode and no `prefers-color-scheme` branch.
+`src/styles/tokens.css` is the only place a color is written; a
+component reads a token, never a hex. Dark-only by concept;
+`color-scheme: dark` on `<html>` and a `theme-color` meta matching the
+ground. The one translucent surface on the page is the hero plate
+(`rgb(0 0 0 / 0.85)`) behind the hero name and debris stack.
 
-- `ground` `#000000` — AMOLED true black, page and hero alike: one void,
-  nothing lit but the sky.
-- `ink` `#E9E6E1` — warm paper starlight: headings and body.
-- `ink-muted` `#9A968E` — dim points: descriptions, meta lines.
-- `signal` `#C68E74` — the burnt-orange lensed arcs, the one hot accent:
-  section numerals, links, the active hairline, live stat points. Live =
-  the three packages with the most downloads in the last 30 days, read
-  from the committed content, never hardcoded.
-- `measure` `#627AC2` — the steel-blue diffraction spikes: giant figures and
-  point art only, never body text.
-- `on-signal` `#1A1512` and `selection` — ink on signal fills, and the
-  text-selection tint.
+- `ground` `#000000` — pure black: page, theme-color, 404 and icon
+  tile alike.
+- `ink` `#F2EFE9` — primary text, hero name, chapter names.
+- `ink-muted` `#B8B2A7` — secondary text, debris labels.
+- `signal` `#FFB37A` — the photon accent: active rail dot, figures,
+  sparkline stroke, selection ground. An author lift of the shader
+  photon-ring tint for text use, not a sample of it.
+- `on-signal` `#000000` — ink on signal fills.
+- `measure` `#7FB8E8` — data ink: sparkline values, heat top-step
+  twins. Likewise a lift of the shader blue haze.
+- `photon-bright` `#FFD9B0` — focus core ring and selection text only.
+- `rule` `#59595F` — decorative non-text separators; ghost-numeral
+  fill. Decorative use only.
+- `rule-strong` `#6B6B72` — structural non-text separators (rail rule,
+  streak separators).
 
-Floors, asserted by `tests/design-floors.test.ts` computed from the live
-token values: ink ≥ 7:1, ink-muted ≥ 4.5:1 and signal ≥ 4.5:1 against
-ground; on-signal ≥ 4.5:1 on its signal fill; measure ≥ 3:1, non-text and
-large text only. On true black every measured value exceeds its floor by a
-wide margin; the floors stay the floors. A mismatch between this file and
-the test is a defect in both.
+Floors, asserted by `tests/design-floors.test.ts` from the live
+tokens: ink ≥ 7:1, ink-muted ≥ 4.5:1, signal ≥ 4.5:1 against ground;
+on-signal ≥ 4.5:1 on its signal fill; measure ≥ 3:1;
+`photon-bright` ≥ 7:1 on ground (15.80:1 measured; 9.05:1 as selection
+text on the signal-at-28% composite); rules ≥ 3:1. Measured at the
+current tokens: ink 18.30:1, muted 9.96:1, signal 11.98:1,
+measure 9.92:1, photon-bright 15.80:1 on ground, on-signal on signal
+11.98:1, rule 3.02:1, rule-strong 3.97:1. Selection is signal at 28%
+over ground with photon-bright text. The heat ramp (cells only) runs
+`#17171C` → `#FFB37A`; its low steps are below 3:1 and are never the
+sole encoding — the heat dates/levels list is the mandatory text twin.
 
 ## Type
 
-Three OFL faces, self-hosted as latin-subset woff2 with their licence files
-in `public/fonts/`, `font-display: swap`, no runtime font CDN:
+Three OFL faces, self-hosted latin-subset woff2 with licence files in
+`public/fonts/`, `font-display: swap`, no runtime font CDN:
 
 | Role | Face | Where |
 | --- | --- | --- |
-| Display | Libre Bodoni (variable 400–700) | the name, the statement, chapter titles |
-| Text | Newsreader (variable, opsz 6–72) | running copy, row descriptions, prose columns |
-| Data | IBM Plex Mono (400–600) | all figures, catalog labels, coordinates, meta |
+| Display | Archivo (variable wght 100–900 + wdth 62–125) | the name, chapter titles, figures, email |
+| Text | Source Serif 4 (variable 200–900) | running copy, ledes, outcomes, prose |
+| Data | JetBrains Mono (variable 100–800) | labels, values, dates |
 
-No sans-serif anywhere: the catalog is set entirely in serif and mono.
-Figures are tabular and aligned on the decimal; units stay with the number.
-The measure is 56ch; a full-bleed paragraph is never set. Newsreader runs at
-text optical sizes; display scale only through the display role.
+Archivo expansion is the `wdth` variable axis on the one Archivo
+family: display roles select the expanded instance with
+`font-stretch: 125%`. There is no separate expanded family name and
+one must never be invented. Only the Archivo variable file is
+preloaded (it carries the hero-name LCP text); the other two load
+through `swap`.
 
-## Space
+JetBrains Mono ships as one variable file (100–800) covering the 400
+and 600 weights, accepted in place of two static files: the
+distributor returned the identical latin file for both requested
+static weights, so one variable file serves both roles at lower
+total weight. This acceptance is recorded here; if a future reship
+splits the statics, this paragraph and `fonts.css` change together.
 
-One masthead: the author mark at width 120 once — the glyph variant
-`public/brand/signature-glyph.svg`, surgically derived from the canonical
-tiled `signature.svg` by removing the ground tile and tightening the
-viewBox to the glyph, with the strokes untouched; the canonical tiled file
-stays in the brand kit. The owned mark keeps its own file, format and
-palette; site tokens bind site surfaces, never the brand mark. The site
-renders it as a quiet imprint at 0.6 opacity — a CSS treatment only; the
-SVG file is untouched. Then the four chapter links on one hairline — the
-constellation line; the active chapter carries the signal tint. The hero is one full-viewport singularity — a recorded loop
-with its plate content in the corners. Chapters alternate dense catalog
-blocks — figures, sparklines,
-ruled rows — with open register rows; hairline rules separate rows, never
-boxes. Rhythm: dense, open, dense; never four equal bands.
+Figures are tabular (`tabular-nums`). Hero name stacks given name and
+family name on separate lines, uppercase, expanded. Chapter titles
+carry a ghost numeral behind them (aria-hidden decoration) and the
+mono debris coordinate line beneath. The cold beat opens in lede
+type at a 36ch cap; no content is visible on hover alone, at any
+width.
 
-One system, four arrangements: 2560x1440 is the primary canvas — the sky
-spans edge to edge, the content field widens with the viewport (82rem on
-desktop, up to 110rem at native 1440p), and display scale is tuned at
-native. All four chapters share that field, an index rail, one type scale,
-hairline rules and the same padding rhythm; only the inner arrangement
-changes. 390-430 keeps compact art direction — condensed numeral navigation
-on one hairline, stacked catalog rows, touch-first targets. Never a squeezed
-desktop, never four unrelated blocks.
+### Space law
 
-## Motion
+One 4px scale only: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 128 /
+192. Proximity decides the step: inside one group ≤16px, between
+groups 24–48px. Between chapters the orbital block padding steps
+outward (`--orbit-1` … `--orbit-4`, 72px → 208px at full width).
+A gap must separate two real groups.
 
-One kinetic moment: the hero's recorded loop. It plays while on screen and
-the tab is visible, pauses offscreen and on a hidden tab, and under
-`prefers-reduced-motion: reduce` yields to its settled still — a complete
-static document, nothing hidden, nothing inert. Everything else is state
-motion only: hover hairlines, focus rings, the 140/280ms tokens. Native
-scroll; no interception, no snap, no scroll-driven choreography.
+**Ink, not boxes, is the clearance bar.** Between stacked text blocks
+the ink-to-ink gap is the measure: stacked glyph ink never touches
+(≥ 1px at every width). Display figures set at 0.9 leading with comma
+descenders are the tightest case by design, sitting ~1–2px above
+their captions; verified per glyph with `Range.getClientRects()` in
+the geometry gate.
+
+### Fluid geometry
+
+No fixed layout sizing. `--gutter: clamp(20px, 4vw, 72px)` on every
+width; chapter content rides `.chapter-inner` at `max-width: 1680px`,
+centred, inside the gutter padding. On desktop (≥1100px) the fixed
+left rail takes 11rem and `main` + footer offset by the same 11rem;
+on tablet the rail collapses to a top strip; on phone a bottom dock
+carries visible NN + label targets. Breakpoints: phone ≤699px,
+tablet 700–1099px, desktop ≥1100px (also the hero-video gate),
+ultra ≥1600px. At ultra widths the lifetime figure bleeds toward the
+edge inside its section's `overflow: hidden`; prose stays put.
+Every `var(--…)` referenced must be defined in `tokens.css` — an
+undefined variable is a build defect, caught by the tests.
+
+### Coordinate line and margin notes
+
+One mono debris line per chapter under its title: `NN / LABEL /
+VALUE / DATE`, derived in `src/content/coordinates.ts` from committed
+data; each date is its value's own measured date. It renders at every
+width. The Open Source coverage caveat and cron live in the mono
+footnote under the lifetime figure; the Work margin (employer and
+period, short and long forms together) sits in the chapter head; the
+contact next-step line sits directly beneath the email link. Nothing
+qualifying a claim hides at phone width.
+
+## Sections
+
+Work's band holds the commit figure with its short caption on phone
+and long caption on desktop (both in the DOM, swapped by CSS), and
+the disc successor: figure, label and stamp as real visible text
+inside the one 50%-radius disc. The experience stream indents
+0/24/48px on desktop, 0 on phone — placement only; same rows, same
+order. Open Source is full-width streaks: package rows with the
+sparkline as a horizontal band and its value as text; featured rows
+whose accessible name is the visible name + claim + detail; index
+rows as a two-column debris list; the heatmap cells stay decoration
+beside the visually-hidden dates list and the visible heat note.
+Approach places prose at measure with the facts line under it, the
+spec as a two-column key/value list, the tenure/period/base readouts
+below, then the credentials as real links. Contact is the email
+address itself as the giant display link — no button chrome.
+
+Radius is `0` everywhere except the disc and the rail active dot
+(`50%`) and the heatmap cells (`2px`). There are no shadows except
+the focus dual-ring, no CSS gradients, and no panel fills besides the
+hero plate.
+
+## Hero and motion
+
+The still poster is the base paint, LCP and no-JS path: one
+responsive poster (`srcset` desktop + phone candidates, `sizes=100vw`,
+eager, high priority). The recorded loop attaches only on
+`(pointer: fine)`, `(min-width: 1100px)`, reduced-motion
+no-preference and `saveData` off; `preload="none"`, muted, looping,
+and it fades in over the infall motion while playing. Legibility over
+the media is the plate's job — there is no scrim. The descend cue
+sits rotated on the tilt axis at the hero's lower right.
+
+Motion is infall, not rotation: `--motion-infall` (480ms) settles
+sections and the cold read as they cross centre; `--motion-hover`
+(180ms, colour only) answers interactive elements. Hero parallax is
+a ≤6vh desktop-only transform. The cold read arms at opacity 0.35
+(never 0), reveals on any visible sliver, force-shows when taller
+than the viewport, and has a 1500ms failsafe; no-JS and
+reduced-motion paths show it immediately. Reduced motion is a
+complete static document.
+
+At ≤699px the fixed bottom dock carries visible NN + label at ≥44px
+with a safe-area reserve; it is the phone's only persistent chrome.
+
+## Manual brand regeneration
+
+Three brand surfaces are **not** in the build chain; each regenerates
+by hand when the look changes, and the regenerated output is
+committed in the same change:
+
+- OG card: `node scripts/gen-og.mjs` — reads the palette from
+  `tokens.css` and this file's `name`, renders with the shipped
+  Archivo / JetBrains Mono faces over the recorded poster on the
+  black ground, and writes `public/og-image-2026-11-22-singularity.png`
+  (the filename is coupled to `index.html`; keep it — see Rules).
+- Favicon: `node scripts/gen-favicon.mjs` — rasterises
+  `public/icon.svg` into `public/favicon.ico` (16/32/48 PNG entries).
+- Sitemap: `node scripts/gen-sitemap.mjs` — writes
+  `public/sitemap.xml` with the canonical `/` URL and the run date as
+  `lastmod`.
 
 ## Rules
 
-- The void is the only ground; no panel, plate, card or fill behind text; a
-  hairline is a rule, not a box. Every chapter is one system: a shared content
-  field and index rail, one type scale, the same rhythm. Open Source carries
-  the ruled data bands — the npm evidence and the repository ledger; its three
-  featured entries are a three-column band with a top hairline and vertical
-  separators, never boxed cards.
-- Each tier-B row's one meta cell is installs when a package exists, otherwise
-  language plus up to two verbatim technology tokens from the repo's own
-  summary, capped at two, never a placeholder.
+- The ground is the only field; no panel or fill behind text besides
+  the hero plate. Open Source's featured entries are full-width
+  streaks, never boxed cards.
 - Tokens are normative; prose explains and never overrides.
-- One navigation; every chapter reachable from it.
-- Reduced motion is a complete document, not a frozen animation.
-- Content truth only: every figure and every claimed point comes from
-  `src/content/`; the sky's backdrop material is decorative render, never
-  presented as data; nothing retyped in a component; a caveat beside the
-  claim it qualifies.
-- The OG card regenerates from this law when the look changes.
-- Dark-only by concept: a daylight catalog is a different product, not a
-  mode of this one.
+- One navigation rail (plus the phone dock); every chapter reachable
+  from it, with visible labels — never dots-only on phone.
+- Content truth only: every figure comes from `src/content/`; a
+  caveat sits beside the claim it qualifies; vanished repositories
+  stay unlinked exactly as the probe snapshot logic dictates.
+  `UNAVAILABLE` is never rendered as zero.
+- The OG filename `og-image-2026-11-22-singularity.png` stays coupled
+  across `gen-og.mjs` and every `index.html` reference; a rename
+  edits all sites together or not at all.
+- The OG card, favicon and sitemap regenerate from this law when the
+  look changes (manual steps above — none of them runs in the build).
+
+## Redesign addendum: live singularity (2026-12-16)
+
+- Ground stays pure black `#000000`; the recorded singularity (poster + opt-in loop) stays the base paint and the no-JS path.
+- A live WebGL canvas now fades over that chain after its first frame on capable devices — paused offscreen/hidden, absent under reduced motion, `saveData`, or WebGL2/float failure — with CSS-only pointer tilt and scroll zoom; shader optics unchanged.
+- A fixed photon infall-progress hairline tracks scroll (decorative, `aria-hidden`) and ghost numerals drift on the block axis; stream/featured rows settle once with their chapters.
+- The Work disc gains a dashed orbit ring turned by WAAPI (parked under reduced motion and offscreen) while figure/label/stamp stay real text. Ghost numerals render outline-only where `text-stroke` is supported.
+- `chapter-inner` is a container-query context so streaks/spec adapt to field width, plus counter/readout hairline ticks, spec row rules, email photon sweep bar, plate corner ticks, rail active-dot pill, descend-cue photon hover, stable scrollbar gutter and thin dark scrollbar.
+- The stylesheet still carries no keyframes and no time-based loops. Palette/type tokens, content truth, ids and navigation contracts above are unchanged.
+
+## Gate
+
+```gate
+ignore: R09 span.out
+```
+
+- R09 on `span.out`: the outlined hero words are a text-stroke
+  design — the stroke renders in full ink and stays legible in the
+  rendered hero. Where `-webkit-text-stroke` is unsupported the
+  `@supports` block does not apply and the words fall back to solid
+  fill. The probe reads the transparent fill, not the stroke.

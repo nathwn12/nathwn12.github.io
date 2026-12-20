@@ -9,7 +9,9 @@ import {
   NPM_ENDPOINTS,
   NPM_PACKAGES,
   collectDownloads,
+  discoverPackages,
   isCanonicalDate,
+  rankByDownloads,
   validatePackageNames,
 } from "./npm-downloads.mjs";
 
@@ -20,6 +22,7 @@ const RETRY_DELAYS = [2_000, 5_000, 10_000, 20_000, 30_000];
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const NPM_OUTPUT = resolve(ROOT, "src", "content", "npm-downloads.json");
 const STATS_OUTPUT = resolve(ROOT, "src", "content", "open-source-stats.json");
+const PACKAGES_OUTPUT = resolve(ROOT, "src", "content", "npm-packages.json");
 
 const isoDate = (date) => date.toISOString().slice(0, 10);
 const addDays = (date, days) =>
@@ -266,16 +269,26 @@ export function assertSnapshotsAgree(npm, report, { requireMonths = true } = {})
   }
 }
 
-export async function measureNpm({ now = new Date(), fetcher = npmFetch } = {}) {
-  const npm = await collectDownloads({ names: NPM_PACKAGES, now, fetcher });
+/* Live inventory first: discover every owned package, measure in
+   discovery order (reconciliation is positional there), then rank
+   both snapshots by lifetime downloads so every consumer renders
+   most-downloaded first. `names` remains an explicit override for
+   tests; production always discovers. */
+export async function measureNpm({ now = new Date(), fetcher = npmFetch, names = null } = {}) {
+  const discovered = names === null ? await discoverPackages(fetcher) : validatePackageNames(names);
+  const measured = await collectDownloads({ names: discovered, now, fetcher });
   const months = [];
-  for (const name of NPM_PACKAGES) months.push(await fetchPackageMonth(name, fetcher, npm.snapshotDate));
-  const { through, npmMonth, packages } = reconcileNpm(npm, months);
-  return { through, npmMonth, npm, packages };
+  for (const name of discovered) months.push(await fetchPackageMonth(name, fetcher, measured.snapshotDate));
+  const { through, npmMonth, packages } = reconcileNpm(measured, months, discovered);
+  const rank = new Map(rankByDownloads(measured.packages).map((item, index) => [item.name, index]));
+  const byRank = (a, b) => rank.get(a.name) - rank.get(b.name);
+  const npm = { ...measured, packages: [...measured.packages].sort(byRank) };
+  const sorted = [...packages].sort(byRank);
+  return { through, npmMonth, npm, packages: sorted, inventory: sorted.map((item) => item.name) };
 }
 
 export async function refreshNpmOnly({ dryRun = false } = {}) {
-  const { through, npmMonth, npm, packages } = await measureNpm();
+  const { through, npmMonth, npm, packages, inventory } = await measureNpm();
   const committed = JSON.parse(await readFile(STATS_OUTPUT, "utf8"));
   const committedNpm = JSON.parse(await readFile(NPM_OUTPUT, "utf8"));
   assertSnapshotsAgree(committedNpm, committed, { requireMonths: false });
@@ -291,12 +304,13 @@ export async function refreshNpmOnly({ dryRun = false } = {}) {
   if (!dryRun) {
     await writeAtomic(NPM_OUTPUT, npm);
     await writeAtomic(STATS_OUTPUT, report);
+    await writeAtomic(PACKAGES_OUTPUT, inventory);
   }
   return { through, npmMonth, npmAllTime: npm.total, report };
 }
 
 export async function measure({ now = new Date(), fetcher = npmFetch } = {}) {
-  const { through, npmMonth, npm, packages } = await measureNpm({ now, fetcher });
+  const { through, npmMonth, npm, packages, inventory } = await measureNpm({ now, fetcher });
 
   const activity = await githubActivity();
   const days = activity.contributionCalendar.weeks.flatMap((week) => week.contributionDays);
@@ -318,7 +332,7 @@ export async function measure({ now = new Date(), fetcher = npmFetch } = {}) {
     activity: activityWindow,
   };
   assertSnapshotsAgree(npm, report);
-  return { report, npm };
+  return { report, npm, inventory };
 }
 
 async function writeAtomic(target, data) {
@@ -355,12 +369,13 @@ if (invokedDirectly) {
           );
         }
       } else {
-        const { report, npm } = await measure();
+        const { report, npm, inventory } = await measure();
         if (args.has("--dry-run")) {
           console.log(JSON.stringify(report, null, 2));
         } else {
           await writeAtomic(NPM_OUTPUT, npm);
           await writeAtomic(STATS_OUTPUT, report);
+          await writeAtomic(PACKAGES_OUTPUT, inventory);
           console.log(
             `open-source-stats: ${report.npmMonth.toLocaleString("en-US")} npm downloads this month, ` +
               `${report.npmAllTime.toLocaleString("en-US")} all-time through ${report.snapshotDate}, ` +
