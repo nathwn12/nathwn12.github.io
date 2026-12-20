@@ -25,4 +25,4 @@ GitHub description: Deep-fry images locally on Windows with repeat JPEG crush, a
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-16 · summaries 2026-12-16 · stats 2026-12-15. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-16 · summaries 2026-12-16 · stats 2026-12-18. Schema nathwn12/ai-card/1.
