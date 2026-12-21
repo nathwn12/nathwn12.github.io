@@ -10,9 +10,9 @@ status: active
 since: 2026-11-17
 capabilities: []
 limits: []
-updated: 2026-12-15
+updated: 2026-12-20
 draft: false
-measured: 2026-12-16
+measured: 2026-12-21
 stale: false
 vanished: false
 ---
@@ -25,4 +25,4 @@ GitHub description: Give an AI agent one MCP server for headless Chrome and the 
 
 npm: hand-mcp — 30-day 7393, all-time 7658 (snapshot 2026-12-18).
 
-Measured: repos 2026-12-16 · summaries 2026-12-16 · stats 2026-12-18. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-21 · summaries 2026-12-21 · stats 2026-12-18. Schema nathwn12/ai-card/1.

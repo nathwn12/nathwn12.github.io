@@ -10,9 +10,9 @@ status: active
 since: 2026-10-02
 capabilities: []
 limits: []
-updated: 2026-12-16
+updated: 2026-12-19
 draft: false
-measured: 2026-12-16
+measured: 2026-12-21
 stale: false
 vanished: false
 ---
@@ -25,4 +25,4 @@ GitHub description: Profile README. The work lives in the repos linked below.
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-16 · summaries 2026-12-16 · stats 2026-12-18. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-21 · summaries 2026-12-21 · stats 2026-12-18. Schema nathwn12/ai-card/1.

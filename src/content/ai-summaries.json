@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-16",
+  "measuredAt": "2026-12-21",
   "summaries": [
     {
       "repo": "aimp-discord-presence",
@@ -12,9 +12,9 @@
       "since": "2026-10-01",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-13",
+      "updated": "2026-12-20",
       "draft": false,
-      "pushedAt": "2026-12-13",
+      "pushedAt": "2026-12-20",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -30,9 +30,9 @@
       "since": "2026-10-14",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-15",
+      "updated": "2026-12-17",
       "draft": false,
-      "pushedAt": "2026-12-15",
+      "pushedAt": "2026-12-17",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -48,9 +48,9 @@
       "since": "2026-11-16",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-12",
+      "updated": "2026-12-16",
       "draft": false,
-      "pushedAt": "2026-12-12",
+      "pushedAt": "2026-12-16",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -66,9 +66,9 @@
       "since": "2026-10-11",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-13",
+      "updated": "2026-12-20",
       "draft": false,
-      "pushedAt": "2026-12-13",
+      "pushedAt": "2026-12-20",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -84,9 +84,9 @@
       "since": "2026-11-17",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-15",
+      "updated": "2026-12-20",
       "draft": false,
-      "pushedAt": "2026-12-15",
+      "pushedAt": "2026-12-20",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -102,9 +102,9 @@
       "since": "2026-11-02",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-15",
+      "updated": "2026-12-20",
       "draft": false,
-      "pushedAt": "2026-12-15",
+      "pushedAt": "2026-12-20",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -120,9 +120,9 @@
       "since": "2026-10-02",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-16",
+      "updated": "2026-12-19",
       "draft": false,
-      "pushedAt": "2026-12-16",
+      "pushedAt": "2026-12-19",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -138,9 +138,9 @@
       "since": "2026-04-05",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-15",
+      "updated": "2026-12-21",
       "draft": false,
-      "pushedAt": "2026-12-15",
+      "pushedAt": "2026-12-21",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -156,9 +156,45 @@
       "since": "2026-10-08",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-16",
+      "updated": "2026-12-21",
       "draft": false,
-      "pushedAt": "2026-12-16",
+      "pushedAt": "2026-12-21",
+      "stale": false,
+      "vanished": false,
+      "lastSeen": null
+    },
+    {
+      "repo": "opencode3-wrapper",
+      "project": "opencode3-wrapper",
+      "one_line": "Native Rust launcher and self-updater for the OpenCode native client (cli-rs) with plugin TUI compat layer",
+      "stack": [
+        "Rust"
+      ],
+      "status": "active",
+      "since": "2026-12-17",
+      "capabilities": [],
+      "limits": [],
+      "updated": "2026-12-17",
+      "draft": false,
+      "pushedAt": "2026-12-17",
+      "stale": false,
+      "vanished": false,
+      "lastSeen": null
+    },
+    {
+      "repo": "pear-slowed-reverb",
+      "project": "pear-slowed-reverb",
+      "one_line": "Play YouTube Music on Windows with a maintained Pear Desktop fork that ships its own builds.",
+      "stack": [
+        "TypeScript"
+      ],
+      "status": "active",
+      "since": "2026-09-04",
+      "capabilities": [],
+      "limits": [],
+      "updated": "2026-12-20",
+      "draft": false,
+      "pushedAt": "2026-12-20",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -174,9 +210,9 @@
       "since": "2026-10-04",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-13",
+      "updated": "2026-12-20",
       "draft": false,
-      "pushedAt": "2026-12-13",
+      "pushedAt": "2026-12-20",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -192,9 +228,27 @@
       "since": "2026-10-11",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-13",
+      "updated": "2026-12-20",
       "draft": false,
-      "pushedAt": "2026-12-13",
+      "pushedAt": "2026-12-20",
+      "stale": false,
+      "vanished": false,
+      "lastSeen": null
+    },
+    {
+      "repo": "slowburn",
+      "project": "slowburn",
+      "one_line": "Slow tracks, add reverb, and save an A-B loop per song on Windows.",
+      "stack": [
+        "TypeScript"
+      ],
+      "status": "active",
+      "since": "2026-10-05",
+      "capabilities": [],
+      "limits": [],
+      "updated": "2026-12-21",
+      "draft": false,
+      "pushedAt": "2026-12-21",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -210,9 +264,45 @@
       "since": "2026-11-11",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-13",
+      "updated": "2026-12-20",
       "draft": false,
-      "pushedAt": "2026-12-13",
+      "pushedAt": "2026-12-20",
+      "stale": false,
+      "vanished": false,
+      "lastSeen": null
+    },
+    {
+      "repo": "super-agency",
+      "project": "super-agency",
+      "one_line": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.",
+      "stack": [
+        "Shell"
+      ],
+      "status": "active",
+      "since": "2026-12-21",
+      "capabilities": [],
+      "limits": [],
+      "updated": "2026-12-21",
+      "draft": false,
+      "pushedAt": "2026-12-21",
+      "stale": false,
+      "vanished": false,
+      "lastSeen": null
+    },
+    {
+      "repo": "tinypowers",
+      "project": "tinypowers",
+      "one_line": "An agentic skills framework & software development methodology that works.",
+      "stack": [
+        "Shell"
+      ],
+      "status": "active",
+      "since": "2026-12-17",
+      "capabilities": [],
+      "limits": [],
+      "updated": "2026-12-19",
+      "draft": false,
+      "pushedAt": "2026-12-19",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -228,9 +318,9 @@
       "since": "2026-09-26",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-09",
+      "updated": "2026-12-20",
       "draft": false,
-      "pushedAt": "2026-12-09",
+      "pushedAt": "2026-12-20",
       "stale": false,
       "vanished": false,
       "lastSeen": null

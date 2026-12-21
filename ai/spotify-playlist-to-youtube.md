@@ -10,9 +10,9 @@ status: active
 since: 2026-11-11
 capabilities: []
 limits: []
-updated: 2026-12-13
+updated: 2026-12-20
 draft: false
-measured: 2026-12-16
+measured: 2026-12-21
 stale: false
 vanished: false
 ---
@@ -25,4 +25,4 @@ GitHub description: Copy a public Spotify playlist into YouTube Music without an
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-16 · summaries 2026-12-16 · stats 2026-12-18. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-21 · summaries 2026-12-21 · stats 2026-12-18. Schema nathwn12/ai-card/1.
