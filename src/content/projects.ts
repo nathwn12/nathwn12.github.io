@@ -1,7 +1,7 @@
 import { ProjectSchema } from "../types/models";
 
 
-export const OMITTED_FROM_CARDS = ["my-monkey-scripts"] as const;
+export const OMITTED_FROM_CARDS = ["my-monkey-scripts", "slowburn", "pear-slowed-reverb", "craft-anything"] as const;
 
 export type Token = "accent" | "accent-2" | "accent-3" | "accent-4";
 

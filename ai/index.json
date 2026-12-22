@@ -2,12 +2,12 @@
   "schema": "nathwn12/ai-index/1",
   "owner": "nathwn12",
   "site": "https://nathwn12.github.io",
-  "publicRepos": 14,
-  "cards": 14,
+  "publicRepos": 19,
+  "cards": 19,
   "measuredAt": {
-    "repos": "2026-12-16",
-    "summaries": "2026-12-16",
-    "stats": "2026-12-18"
+    "repos": "2026-12-22",
+    "summaries": "2026-12-22",
+    "stats": "2026-12-20"
   },
   "repos": [
     {
@@ -61,6 +61,16 @@
       "md": "ai/oc-collections.md"
     },
     {
+      "name": "opencode3-wrapper",
+      "json": "ai/opencode3-wrapper.json",
+      "md": "ai/opencode3-wrapper.md"
+    },
+    {
+      "name": "pear-slowed-reverb",
+      "json": "ai/pear-slowed-reverb.json",
+      "md": "ai/pear-slowed-reverb.md"
+    },
+    {
       "name": "potflix",
       "json": "ai/potflix.json",
       "md": "ai/potflix.md"
@@ -71,9 +81,24 @@
       "md": "ai/puppet.md"
     },
     {
+      "name": "slowburn",
+      "json": "ai/slowburn.json",
+      "md": "ai/slowburn.md"
+    },
+    {
       "name": "spotify-playlist-to-youtube",
       "json": "ai/spotify-playlist-to-youtube.json",
       "md": "ai/spotify-playlist-to-youtube.md"
+    },
+    {
+      "name": "super-agency",
+      "json": "ai/super-agency.json",
+      "md": "ai/super-agency.md"
+    },
+    {
+      "name": "tinypowers",
+      "json": "ai/tinypowers.json",
+      "md": "ai/tinypowers.md"
     },
     {
       "name": "vencord-bootstrap",

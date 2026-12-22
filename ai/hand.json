@@ -21,23 +21,23 @@
   "limits": [],
   "status": "active",
   "since": "2026-11-17",
-  "updated": "2026-12-15",
+  "updated": "2026-12-20",
   "draft": false,
   "stale": false,
   "vanished": false,
   "npm": {
     "name": "hand-mcp",
-    "month": 7393,
-    "allTime": 7658,
-    "snapshotDate": "2026-12-18"
+    "month": 7195,
+    "allTime": 7735,
+    "snapshotDate": "2026-12-20"
   },
   "dates": {
     "createdAt": "2026-11-17",
-    "pushedAt": "2026-12-15"
+    "pushedAt": "2026-12-20"
   },
   "measuredAt": {
-    "repos": "2026-12-16",
-    "summaries": "2026-12-16",
-    "stats": "2026-12-18"
+    "repos": "2026-12-22",
+    "summaries": "2026-12-22",
+    "stats": "2026-12-20"
   }
 }

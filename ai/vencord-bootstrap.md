@@ -10,9 +10,9 @@ status: active
 since: 2026-09-26
 capabilities: []
 limits: []
-updated: 2026-12-09
+updated: 2026-12-20
 draft: false
-measured: 2026-12-16
+measured: 2026-12-22
 stale: false
 vanished: false
 ---
@@ -27,4 +27,4 @@ Fork of Vencord/Installer.
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-16 · summaries 2026-12-16 · stats 2026-12-18. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-22 · summaries 2026-12-22 · stats 2026-12-20. Schema nathwn12/ai-card/1.

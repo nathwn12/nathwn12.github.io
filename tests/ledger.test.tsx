@@ -427,19 +427,10 @@ describe("the content survives the strip", () => {
     );
   });
 
-  test("the og card depicts the singularity from the law and the record", () => {
-    const script = read("scripts/gen-og.mjs");
-    expect(script).toContain("src/styles/tokens.css");
-    expect(script).toContain("DESIGN.md");
-    expect(script).toContain("src/content/ledger.ts");
-    expect(script).toContain("horizon-poster-desktop.webp");
-    expect(script).toContain("archivo-latin-var.woff2");
-    expect(script).toContain("jetbrains-mono-latin-var.woff2");
-    expect(script).not.toContain("libre-bodoni");
-    expect(script).not.toContain("ibm-plex");
-    expect(indexHtml).not.toContain("og-image-2026-11-21-singularity.png");
-    expect(indexHtml).toContain("og-image-2026-11-22-singularity.png");
-    expect(existsSync(resolve(root, "public/og-image-2026-11-22-singularity.png"))).toBe(true);
+  test("the og card is the shipped dither hero capture", () => {
+    expect(indexHtml).not.toContain("singularity.png");
+    expect(indexHtml).toContain("og-image-2026-12-22-dither.png");
+    expect(existsSync(resolve(root, "public/og-image-2026-12-22-dither.png"))).toBe(true);
   });
 });
 
@@ -863,9 +854,9 @@ describe("one-time motion", () => {
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.cold-read\.is-armed \{[^}]*opacity:\s*1[^}]*transform:\s*none/);
     // Never fully invisible while armed: no opacity-0 armed state exists.
     expect(css).not.toMatch(/\.cold-read\.is-armed \{[^}]*opacity:\s*0(?![\d.])/);
-    // The prerendered DOM bakes `is-armed`; with scripting off the noscript
-    // override keeps the beat in the static document.
-    expect(indexHtml).toContain(".cold-read.is-armed{opacity:1!important;transform:none!important}");
+    // The shipped static page carries no armed-hidden state at all:
+    // content is visible with scripting off, no override needed.
+    expect(indexHtml).not.toContain("is-armed");
   });
 
   // W5b repair: the armed scale(1.03) on full-bleed chapters pushed
@@ -1025,11 +1016,13 @@ describe("the phone dock", () => {
 });
 
 describe("the stripped floor", () => {
-  test("index.html preloads the one Archivo cut and carries no theme law", () => {
-    expect(indexHtml).not.toContain("data-theme");
-    expect(indexHtml).toContain('<meta name="theme-color" content="#000000" />');
-    expect(indexHtml.match(/rel="preload"/g) ?? []).toHaveLength(1);
-    expect(indexHtml).toContain('href="/fonts/archivo-latin-var.woff2"');
+  test("index.html preloads the serif and mono cuts and carries the two-state theme law", () => {
+    expect(indexHtml).toContain("data-theme");
+    expect(indexHtml).toContain('<meta name="theme-color" content="#EDE9DF" />');
+    expect(indexHtml.match(/rel="preload"/g) ?? []).toHaveLength(2);
+    expect(indexHtml).toContain('href="/fonts/source-serif-4-latin-var.woff2"');
+    expect(indexHtml).toContain('href="/fonts/jetbrains-mono-latin-var.woff2"');
+    expect(indexHtml).not.toContain('href="/fonts/archivo-latin-var.woff2"');
     expect(indexHtml).not.toContain('href="/fonts/newsreader-latin-var.woff2"');
     expect(indexHtml).not.toContain('href="/fonts/libre-bodoni-latin-var.woff2"');
     expect(indexHtml).toContain('as="font"');
@@ -1203,8 +1196,8 @@ describe("the stripped floor", () => {
     for (const meta of [
       'property="og:title" content="Nathaniel Nikolai Ladero',
       'name="twitter:title" content="Nathaniel Nikolai Ladero',
-      'property="og:image:alt" content="Event-horizon card for Nathaniel Nikolai Ladero',
-      'name="twitter:image:alt" content="Event-horizon card for Nathaniel Nikolai Ladero',
+      'property="og:image:alt" content="Paper-toned hero card for Nathaniel Nikolai Ladero',
+      'name="twitter:image:alt" content="Paper-toned hero card for Nathaniel Nikolai Ladero',
     ]) {
       expect(indexHtml).toContain(meta);
     }

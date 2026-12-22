@@ -25,8 +25,13 @@ The portfolio and record of Nathaniel Nikolai Ladero, a C# and .NET backend deve
 - [nathwn12](ai/nathwn12.json) · [markdown](ai/nathwn12.md)
 - [nathwn12.github.io](ai/nathwn12.github.io.json) · [markdown](ai/nathwn12.github.io.md)
 - [oc-collections](ai/oc-collections.json) · [markdown](ai/oc-collections.md)
+- [opencode3-wrapper](ai/opencode3-wrapper.json) · [markdown](ai/opencode3-wrapper.md)
+- [pear-slowed-reverb](ai/pear-slowed-reverb.json) · [markdown](ai/pear-slowed-reverb.md)
 - [potflix](ai/potflix.json) · [markdown](ai/potflix.md)
 - [puppet](ai/puppet.json) · [markdown](ai/puppet.md)
+- [slowburn](ai/slowburn.json) · [markdown](ai/slowburn.md)
 - [spotify-playlist-to-youtube](ai/spotify-playlist-to-youtube.json) · [markdown](ai/spotify-playlist-to-youtube.md)
+- [super-agency](ai/super-agency.json) · [markdown](ai/super-agency.md)
+- [tinypowers](ai/tinypowers.json) · [markdown](ai/tinypowers.md)
 - [vencord-bootstrap](ai/vencord-bootstrap.json) · [markdown](ai/vencord-bootstrap.md)
 <!-- /docs:ai-card-index -->

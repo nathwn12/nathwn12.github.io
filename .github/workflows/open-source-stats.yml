@@ -60,6 +60,9 @@ jobs:
       - name: Regenerate the trace ledger from the measured snapshots
         run: node scripts/gen-signal-ledger.mjs
 
+      - name: Stamp the snapshots into the shipped homepage
+        run: node scripts/stamp-stats.mjs
+
       - name: Assert freshness after measuring
         run: bun run check
 
@@ -68,7 +71,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if git diff --quiet -- src/content/npm-downloads.json src/content/open-source-stats.json src/content/npm-packages.json src/content/signal-ledger.json; then
+          if git diff --quiet -- src/content/npm-downloads.json src/content/open-source-stats.json src/content/npm-packages.json src/content/signal-ledger.json index.html; then
             echo "open-source snapshots unchanged, nothing to commit"
             exit 0
           fi
@@ -76,7 +79,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           branch="chore/stats-snapshot-$(date -u +%Y%m%d%H%M%S)"
           git checkout -b "$branch"
-          git add src/content/npm-downloads.json src/content/open-source-stats.json src/content/npm-packages.json src/content/signal-ledger.json
+          git add src/content/npm-downloads.json src/content/open-source-stats.json src/content/npm-packages.json src/content/signal-ledger.json index.html
           git commit -m "chore: refresh the open-source stats snapshots"
           git push --set-upstream origin "$branch"
           existing_pr=$(gh pr list --head "$branch" --state open --json url --jq '.[0].url // empty')

@@ -366,6 +366,9 @@ describe("declared npm coverage must agree with the UTC source date", () => {
     };
     expect(coverageProblem(healthy)).toBeNull();
     expect(structuralStatus(healthy)).not.toBe("unavailable");
-    expect(buildLedger({ ...sources, downloads: healthy }).rows).toHaveLength(38);
+    const committed = JSON.parse(
+      readFileSync(resolve(root, "src/content/signal-ledger.json"), "utf8"),
+    );
+    expect(buildLedger({ ...sources, downloads: healthy }).rows).toHaveLength(committed.rows.length);
   });
 });

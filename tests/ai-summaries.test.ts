@@ -127,7 +127,14 @@ describe("the committed snapshot write", () => {
       "utf8",
     );
     expect(serializeRecord(committed)).toBe(onDisk);
-    expect(committed.summaries).toHaveLength(eligibleCount - OMITTED_FROM_CARDS.length);
+    const probed = new Set(
+      probe.repos
+        .filter((repo) => repo.visibility === "PUBLIC" && repo.isArchived === false)
+        .map((repo) => repo.name),
+    );
+    expect(committed.summaries).toHaveLength(
+      eligibleCount - OMITTED_FROM_CARDS.filter((name) => probed.has(name)).length,
+    );
   });
 
   test("a byte-identical measurement does not touch the file", () => {
