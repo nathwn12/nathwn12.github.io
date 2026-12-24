@@ -239,10 +239,6 @@ export async function collectDownloads(
 
 export const NPM_OWNER = "nathwn12";
 
-/* Live inventory discovery: every package the npm registry search
-   attributes to the owner, verified against registry metadata
-   (maintainers must include the owner). Search alone is fuzzy, so
-   discovery is never trusted without the metadata check. */
 export async function discoverPackages(fetcher = fetch) {
   const found = [];
   for (let from = 0; ; from += 250) {
@@ -282,7 +278,6 @@ export async function discoverPackages(fetcher = fetch) {
   return owned;
 }
 
-/* Rank snapshot packages by lifetime downloads, name as tie-break. */
 export function rankByDownloads(packages) {
   return [...packages].sort(
     (a, b) => b.downloads - a.downloads || a.name.localeCompare(b.name),
@@ -311,10 +306,6 @@ async function writeJsonAtomic(target, data) {
   await rename(temp, target);
 }
 
-/* Discovery path (standalone refresh): find every owned package live,
-   measure in discovery order, then persist the snapshot ranked by
-   lifetime downloads and rewrite the committed inventory in the same
-   ranked order, so the site always lists exactly what npm returns. */
 export async function updateDiscoveredSnapshot({
   outputPath = DEFAULT_OUTPUT,
   now = new Date(),

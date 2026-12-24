@@ -1,7 +1,3 @@
-/* Hero stage + plate + debris stack, orbital rail, phone dock,
-   cold-read beat (W2 §6/§7). Breakpoints: phone <=699px,
-   tablet 700-1099px, desktop >=1100px, ultra >=1600px. */
-
 .hero {
   position: relative;
   overflow: hidden;
@@ -29,11 +25,6 @@
 .horizon-video.is-playing {
   opacity: 1;
 }
-
-/* Live singularity layer (redesign): paints above poster + recorded
-   loop once its first frame lands; tilt is CSS-only (the shader
-   optics stay pinned) and oversized so rotation never bares an edge
-   inside the hero's overflow clip. */
 .horizon-canvas {
   position: absolute;
   inset: 0;
@@ -59,9 +50,6 @@
     display: none;
   }
 }
-
-/* Fixed infall-progress hairline (redesign): scaleX driven by the
-   LedgerPage scroll handler; decorative only, hidden with no JS. */
 .infall-progress {
   position: fixed;
   inset-block-start: 0;
@@ -79,9 +67,6 @@
   position: relative;
   min-height: 100svh;
 }
-
-/* The one translucent surface on the page (W2 §2 plate, alpha 0.85).
-   Wraps the hero name + debris stack as one solid block. */
 .hero-plate {
   position: absolute;
   inset-inline-start: var(--gutter);
@@ -92,9 +77,6 @@
   color: var(--color-ink);
   border-block-start: 2px solid var(--color-signal);
 }
-
-/* Plate corner ticks (redesign): two photon brackets frame the name
-   block without any panel fill beyond the plate itself. */
 .hero-plate::before,
 .hero-plate::after {
   content: "";
@@ -161,9 +143,6 @@
   text-transform: uppercase;
   color: var(--color-ink);
 }
-
-/* Descend cue: rotated onto the recorded tilt axis (12.4deg),
-   >=44px hit area, href #work. */
 .descend-cue {
   position: absolute;
   inset-inline-end: var(--gutter);
@@ -183,9 +162,6 @@
   transform: rotate(-12.4deg);
   transform-origin: center;
 }
-
-/* Descend cue answers in photon solid (redesign): ink flips to the
-   signal fill on hover/focus, colour-only timing from the hover token. */
 .descend-cue {
   border: 1px solid var(--color-rule-strong);
   transition:
@@ -200,9 +176,6 @@
   color: var(--color-on-signal);
   border-color: var(--color-signal);
 }
-
-/* Rail dot morph (redesign): the active dot stretches into a pill and
-   carries the page's single restrained glow; inactive dots stay flat. */
 .rail-link::before {
   transition:
     inline-size var(--motion-hover),
@@ -212,9 +185,6 @@
 .rail-link[aria-current="true"]::before {
   box-shadow: 0 0 12px color-mix(in srgb, var(--color-signal) 55%, transparent);
 }
-
-/* Cold-read beat below the fold. Armed state is opacity 0.35, never 0
-   (W2 §7 graft): content is never fully invisible while armed. */
 .cold-beat {
   padding-block: var(--orbit-1);
 }
@@ -247,8 +217,6 @@
     transform: none;
   }
 }
-
-/* Fixed left orbital rail (desktop). Top bar dies. */
 .site-rail {
   position: fixed;
   inset-block: 0;
@@ -321,9 +289,6 @@
   height: 14px;
   background-color: var(--color-signal);
 }
-
-/* Labels beside dots: visible for the active item always; other
-   labels appear on hover/focus of the link itself. */
 .rail-link .rail-label {
   opacity: 0;
   transition: opacity var(--motion-hover);
@@ -334,10 +299,6 @@
 .rail-link[aria-current="true"] .rail-label {
   opacity: 1;
 }
-
-/* Phone dock (grafted): fixed bottom bar, safe-area inset, four
-   targets >=44px each showing a visible NN numeral + short label.
-   Dot-only phone nav is banned (W2 §0.1/§6). */
 .phone-dock {
   position: fixed;
   inset-inline: 0;
@@ -377,23 +338,10 @@
 .dock-link[aria-current="true"] {
   color: var(--color-signal);
 }
-
-/* Phone (<=699px): single column, plate full width, dock shows,
-   rail hidden. */
 @media (max-width: 699px) {
   .phone-dock {
     display: block;
   }
-
-  /* Phone hero in flow (not absolute): plate above the cue with a
-     real gap, so clearance holds however tall the plate grows.
-     Padding-bottom lifts the rotated cue's bounding box clear of
-     the fixed phone dock (+ safe area): the +24px absorbs the
-     -12.4deg rotation extending ~23px below the cue's layout box.
-     The plate stays static (its inset-inline token remains inert)
-     but gains a transform stacking context so it paints above the
-     absolute hero media — plain static painted it underneath the
-     poster and the name was invisible on phone. */
   .hero-stage {
     display: flex;
     flex-direction: column;
@@ -412,10 +360,6 @@
     max-width: none;
     padding: var(--space-16);
   }
-
-  /* Five dock links share the phone width; tighten tracking/gap so
-     the longest label ("03 Method") keeps visible air from its
-     neighbours instead of sitting ~2px from the next numeral. */
   .phone-dock .dock-link {
     gap: var(--space-4);
     letter-spacing: calc(var(--tracking-data) / 2);
@@ -434,17 +378,12 @@
     margin-inline-end: var(--space-16);
   }
 }
-
-/* Narrow phone (<=400px): stack numeral over label so "03 Method"
-   keeps air from its neighbours at 320px instead of jammed cells. */
 @media (max-width: 400px) {
   .phone-dock .dock-link {
     flex-direction: column;
     gap: var(--space-4);
   }
 }
-
-/* Tablet (700-1099px): rail collapses to a top strip. */
 @media (min-width: 700px) and (max-width: 1099px) {
   .site-rail {
     display: flex;
@@ -467,9 +406,6 @@
     opacity: 1;
   }
 }
-
-/* Desktop (>=1100px, also the hero-video gate): fixed left rail,
-   page content offset by the rail width. */
 @media (min-width: 1100px) {
   .site-rail {
     display: flex;
@@ -480,19 +416,11 @@
     margin-inline-start: 11rem;
   }
 }
-
-/* Reduced motion: hero video hidden, poster static (W2 §5.3). */
 @media (prefers-reduced-motion: reduce) {
   .horizon-video {
     display: none;
   }
 }
-
-/* === CHURN PASS 1 (UI/UX Pro Max: brutalist/editorial, variance 10) ===
-   Late-cascade mutations over the pinned first blocks above (which
-   stay textually intact for the contract tests). Desktop rail becomes
-   a floating top pill; the hero name goes two-tone and the plate
-   tilts; the cold read becomes a centered display statement. */
 @media (min-width: 1100px) {
   .site-rail {
     inset-block-end: auto;
@@ -554,11 +482,6 @@
   margin-inline: auto;
   text-align: center;
 }
-
-/* === CHURN PASS 2 (UI/UX Pro Max: vertical rhythm + gated smooth
-   scroll) === Hero plate becomes a full-bleed bottom bar with the
-   name on one line; the descend cue rides under the pill nav;
-   anchor travel smooths only when reduced motion is off. */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -597,12 +520,6 @@
     inset-block-end: auto;
   }
 }
-
-/* === COLD SPLIT — Option A “Split Reel” (selected prototype) ===
-   The cold beat splits: opener as a giant two-tone-able headline
-   (kept as one text node so the record stays verbatim), a photon
-   spine, and the remaining lines as indexed ruled columns over a
-   faint poster echo. The armed/shown infall above is untouched. */
 .cold-beat {
   position: relative;
   overflow: hidden;

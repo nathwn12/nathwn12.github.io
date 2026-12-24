@@ -1,10 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
-// Manual brand-surface generator (W4): the sitemap has exactly one URL —
-// the canonical root — and stays out of the build chain like gen-og and
-// gen-favicon. lastmod is the run date (UTC), so a regen is always a
-// deliberate, reviewed step: `node scripts/gen-sitemap.mjs`.
 const root = process.cwd();
 const outFile = join(root, "public", "sitemap.xml");
 const loc = "https://nathwn12.github.io/";

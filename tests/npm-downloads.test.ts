@@ -34,7 +34,6 @@ const days = (end: string, count: number, value: (index: number) => number = () 
     downloads: value(index),
   }));
 
-/** All fetchers are fixtures: no test touches the live npm service. */
 function fixtureFetcher({
   name = "oc-talk",
   created = "2024-01-01",
@@ -416,8 +415,6 @@ describe("npm all-time download aggregation", () => {
         ["a", "b"],
       ),
     ).toEqual({ status: "unavailable", ageDays: null });
-    // A daily series whose last day disagrees with the snapshot date would
-    // understate the displayed window; the freshness check must reject it.
     expect(
       downloadSnapshotFreshness(
         {

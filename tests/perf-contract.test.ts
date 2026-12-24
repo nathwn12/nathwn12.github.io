@@ -1,13 +1,3 @@
-/**
- * User-side rendering budget for the shipped static homepage:
- * - below-fold sections use content-visibility so the browser skips their
- *   layout/paint until scrolled near;
- * - the hero dither samples a precomputed tileable noise texture (built
- *   once per load) instead of evaluating fbm per pixel per frame, and
- *   draws at a capped 30fps;
- * - the theme wipe caps its cell grid so a 4K screen cannot allocate a
- *   full-screen threshold array at high resolution.
- */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";

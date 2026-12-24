@@ -1,11 +1,6 @@
 /**
  * Black-hole shader sources, ported from the MIT-licensed `glsl-black-hole`
  * viewer (Copyright (c) 2026 sayed1145). See THIRD-PARTY-NOTICES.md.
- *
- * The pipeline is unchanged: an MRT geodesic map, a plasma emission pass,
- * four separable bloom levels, and a tone-mapping composite. Only the
- * resolution handling is parameterised for a non-square viewport; the optical
- * constants and radiance profiles are kept verbatim.
  */
 
 export const VERTEX_SOURCE = `#version 300 es

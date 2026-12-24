@@ -1,6 +1,5 @@
 name: supply-chain
 
-# Free-tier GitHub-hosted check on a public repository.
 on:
   schedule:
     - cron: "17 19 * * 0"

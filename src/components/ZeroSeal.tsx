@@ -1,11 +1,6 @@
 import { useEffect, useRef } from "react";
 import { spineStamp } from "../content/ledger";
 
-/* ZeroSeal successor disc (W2 §7): figure, label and stamp render as
-   real visible text. No role=img — the accessible name is the full
-   visible text, so nothing is split-brain with the spine row.
-   Redesign adds one dashed orbit ring around the disc; it turns via
-   WAAPI (no stylesheet keyframes) and parks under reduced motion. */
 export default function ZeroSeal({
   figure,
   label,

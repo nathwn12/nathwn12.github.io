@@ -121,9 +121,6 @@ function installHelpers() {
       const text = n.textContent;
       const m = cx.measureText(text);
       const fontAsc = m.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.9;
-      // Character-level ink rects: a whole-node rect convicts glyphs that
-      // merely share a line (e.g. a comma descender crossing the label's
-      // line box at a different x). Per-character ranges judge glyphs.
       const rg = document.createRange();
       let offset = 0;
       for (const ch of text) {
@@ -154,9 +151,6 @@ function installHelpers() {
   };
   const leavesOf = () => [...document.querySelectorAll('body *')].filter((e) => {
     if (e.closest('script,style,noscript,svg')) return false;
-    // aria-hidden decoration (ghost numerals layered behind headings) and
-    // visually-hidden text twins (.vh heat dates list) are non-visual ink:
-    // excluded from INV1/INV4 leaf comparison per contract.yaml.
     if (e.closest('[aria-hidden="true"], .vh')) return false;
     if (!visible(e)) return false;
     const r = e.getBoundingClientRect();
@@ -237,13 +231,7 @@ function checkStatic({ width, mode, exemptions, tol }) {
     }
     if (issues.length) push('INV2', [pathOf(e)], issues.join(', '), 'visible box inside document (tol 1px)');
     const cs = getComputedStyle(e);
-    // Visually-hidden clipped twins (.vh) report scrollWidth from their
-    // clipped nowrap text; their overflow is cut by the .vh container, so
-    // they cannot widen the document. Excluded with the INV1 leaf set.
     if (e.closest('.vh')) continue;
-    // Designed bleeds contained by an overflow-hidden/clip ancestor
-    // (section-contained figure bleed, hero media) are judged by their
-    // clipped visible box above, not by raw scroll overflow.
     let clipped = false;
     for (let p = e.parentElement; p; p = p.parentElement) {
       const pcs = getComputedStyle(p);
@@ -383,11 +371,6 @@ try {
     await page.goto(url, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForSelector('.chapter-name', { timeout: 10000 });
-    // Measure settled layout, not the 480ms infall animation frame:
-    // armed chapters carry a scale/translate transform until they settle
-    // on scroll, which would skew every box measurement below the fold.
-    // Neutralising the animation transform (layout untouched) puts all
-    // chapters in their settled state — the state a reader sees.
     await page.addStyleTag({ content: '.chapter.is-armed,.cold-read.is-armed{transform:none!important}' });
     await page.waitForTimeout(350);
     if (inject === 'edge' || inject === 'all') await page.addStyleTag({ content: CSS_INJECTS.edge });

@@ -122,11 +122,6 @@ const byPackage = new Map(
   downloads.packages.map((item) => [item.name, ledgerPackageValue(item.name) ?? item.downloads]),
 );
 
-/* Live pruning + ranking: only projects the probe still publishes
-   (public, unarchived) render at all — archived, private, deleted,
-   or renamed repos drop off the site automatically at refresh.
-   Rows then rank by lifetime downloads (nulls last), newest push
-   as tie-break, so featured is always the most-downloaded three. */
 const rows: ShowcaseRow[] = projects
   .filter((project) => byRepo.has(project.dir))
   .map((project, index) => {

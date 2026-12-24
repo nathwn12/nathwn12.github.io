@@ -1,14 +1,4 @@
 // @vitest-environment jsdom
-/**
- * Theme toggle contract for the shipped static homepage (index.html):
- * a small topbar button cycles Auto -> Light -> Dark, persists an explicit
- * choice, and switches themes behind a retro Bayer dither-wipe. The OS
- * preference stays the default (Auto = no data-theme attribute) and a
- * storage failure must degrade visibly, never silently.
- *
- * The toggle script is extracted from index.html between markers and run
- * against a minimal DOM, so the test exercises the shipped code path.
- */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, describe, expect, test } from "vitest";
@@ -86,8 +76,6 @@ afterEach(() => {
 describe("theme toggle (shipped static homepage)", () => {
   test("two-state button flips the effective theme and persists each choice", () => {
     const { btn, step } = loadTheme();
-    // No stored choice: Auto applies silently (OS light in this harness),
-    // the button shows the effective theme and never mentions Auto.
     expect(document.documentElement.dataset.theme).toBeUndefined();
     expect(btn.textContent).toContain("Light");
     expect(btn.textContent).not.toContain("Auto");

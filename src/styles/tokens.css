@@ -1,10 +1,4 @@
 @theme static {
-  /* Event horizon tokens (W2 §2 verbatim). --color- prefix kept: both
-     tests/design-floors.test.ts and scripts/gen-og.mjs regex it.
-     --color-signal #FFB37A is an author lift of the shader photon-ring
-     tint vec3(1.0,0.64,0.46) (#FFA375) for text use — not sampled.
-     --color-measure #7FB8E8 is likewise a lift of shader blue
-     vec3(0.26,0.59,0.83) (#4296D4). */
   --color-ground: #000000;
   --color-ink: #F2EFE9;
   --color-ink-muted: #B8B2A7;
@@ -18,11 +12,6 @@
   --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-text: "Source Serif 4", Georgia, serif;
   --font-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
-
-  /* Sized so "NATHANIEL" (7.53em at 900/125%) fits the plate on one
-     line at phone, tablet, and desktop widths incl. the 1100px rail
-     discontinuity; the old 13vw/11rem cap wrapped it mid-word and
-     pushed the plate above the hero. */
   --text-display: clamp(2rem, 9vw, 8.75rem);
   --leading-display: 0.88;
   --tracking-display: -0.02em;
@@ -66,9 +55,6 @@
   --motion-infall: 480ms cubic-bezier(0.22, 1, 0.36, 1);
   --motion-hover: 180ms ease-out;
 }
-
-/* Heat ramp on #000 (cells only; the accessible dates list in
-   Instruments.tsx is the mandatory text twin for L0-L2). */
 :root {
   --heat-0: #17171c;
   --heat-1: #2a2a31;
@@ -77,9 +63,6 @@
   --heat-4: #c47a42;
   --heat-5: #ffb37a;
   --plate: rgb(0 0 0 / 0.85);
-  /* Live-singularity layer (redesign): pointer orbit ceiling and the
-     fixed infall-progress hairline. Palette, type scale and motion
-     tokens above stay verbatim; these two only size new chrome. */
   --tilt-max: 4deg;
   --tilt-x: 0deg;
   --tilt-y: 0deg;

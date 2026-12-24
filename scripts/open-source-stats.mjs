@@ -269,11 +269,6 @@ export function assertSnapshotsAgree(npm, report, { requireMonths = true } = {})
   }
 }
 
-/* Live inventory first: discover every owned package, measure in
-   discovery order (reconciliation is positional there), then rank
-   both snapshots by lifetime downloads so every consumer renders
-   most-downloaded first. `names` remains an explicit override for
-   tests; production always discovers. */
 export async function measureNpm({ now = new Date(), fetcher = npmFetch, names = null } = {}) {
   const discovered = names === null ? await discoverPackages(fetcher) : validatePackageNames(names);
   const measured = await collectDownloads({ names: discovered, now, fetcher });

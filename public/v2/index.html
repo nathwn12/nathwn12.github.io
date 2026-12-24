@@ -27,8 +27,6 @@
   .mono { font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; }
   .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   #progress { position:fixed; inset-block-start:0; inset-inline-start:0; z-index:60; inline-size:100%; block-size:4px; background:var(--signal); transform:scaleX(0); transform-origin:0 50%; }
-
-  /* Top bar: flush cells */
   .topbar { position:sticky; top:4px; z-index:50; display:flex; align-items:stretch; background:var(--ground); border-block-end:var(--bw3); }
   .brand { display:flex; align-items:center; padding:10px 20px; border-inline-end:var(--bw); font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:1.75rem; line-height:1; text-decoration:none; }
   .brand:hover { background:var(--ink); color:#000; }
@@ -40,8 +38,6 @@
   nav.chapters a:hover b { color:#000; }
   nav.chapters a[aria-current="true"] { background:var(--signal); color:#000; }
   nav.chapters a[aria-current="true"] b { color:#000; }
-
-  /* Hero */
   .hero-strip { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; padding:10px 20px; border-block-end:1px solid var(--strong); color:var(--signal); }
   .hero-pic { display:block; }
   .hero-img { display:block; inline-size:100%; block-size:52svh; object-fit:cover; object-position:center 38%; border-block-end:var(--bw3); }
@@ -64,8 +60,6 @@
   .mod-head .idx i { font-style:normal; color:var(--signal); }
   .mod-head h2 { margin:0; align-self:center; padding:10px 20px; min-width:0; overflow-wrap:anywhere; font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:clamp(2rem,5.5vw,4.5rem); line-height:.95; letter-spacing:-.02em; text-transform:uppercase; }
   .mod-head .coord { align-self:center; padding:10px 20px; text-align:end; color:var(--muted); border-inline-start:1px solid var(--strong); }
-
-  /* Cold split (Option A, brutalist skin) */
   .cold-wrap { border-block-end:var(--bw3); }
   .cold-kicker { padding:10px 20px; border-block-end:1px solid var(--strong); color:var(--signal); }
   .cold { display:grid; grid-template-columns:1.15fr 3px 1fr; }
@@ -77,8 +71,6 @@
   .cold section + section { margin-block-start:32px; }
   .cold .note { font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 12px; }
   .cold p { margin:0; max-width:38ch; }
-
-  /* Work */
   .cons { margin:0; padding:24px 20px; font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:clamp(1.9rem,5vw,4.2rem); line-height:.98; letter-spacing:-.02em; text-transform:uppercase; border-block-end:1px solid var(--strong); }
   .cons .arr { color:var(--signal); }
   .work-prose { margin:0; padding:20px; max-width:64ch; font-size:1.125rem; border-block-end:1px solid var(--strong); }
@@ -95,8 +87,6 @@
   .srow h3 { margin:0 0 8px; font-family:var(--disp); font-stretch:125%; font-weight:800; font-size:1.35rem; letter-spacing:-.01em; text-transform:uppercase; }
   .srow .out-line { margin:0; color:var(--muted); max-width:62ch; }
   .srow .metric { font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:1.7rem; color:var(--signal); text-align:end; white-space:nowrap; }
-
-  /* Open source */
   .life { display:grid; grid-template-columns:auto 1fr auto; align-items:center; border-block-end:var(--bw); }
   .life > * { padding:20px; }
   .life .fig { font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:clamp(3rem,8vw,6.5rem); line-height:1; font-variant-numeric:tabular-nums; border-inline-end:var(--bw); }
@@ -123,8 +113,6 @@
   .idxrow .n { font-family:var(--disp); font-stretch:125%; font-weight:700; text-transform:uppercase; min-width:0; overflow-wrap:anywhere; }
   .idxrow .m { font-family:var(--mono); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); text-align:end; overflow-wrap:anywhere; }
   .idxrow:hover .m { color:#000; }
-
-  /* Method + contact + footer */
   .method-prose { margin:0; padding:24px 20px; max-width:68ch; font-size:1.2rem; border-block-end:1px solid var(--strong); }
   .specrow { display:grid; grid-template-columns:240px 1fr; border-block-end:1px solid var(--strong); }
   .specrow .k { padding:16px 20px; border-inline-end:1px solid var(--strong); font-family:var(--disp); font-stretch:125%; font-weight:800; font-size:1.15rem; text-transform:uppercase; }

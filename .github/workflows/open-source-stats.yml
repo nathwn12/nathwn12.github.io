@@ -1,11 +1,5 @@
 name: open-source-stats
 
-# Committed-snapshot cron on a six-hour floor, mirroring the profile repo's
-# stats.yml. Test first, measure, commit only when a measured number
-# changed. Snapshots land through a token branch and an auto-merge PR,
-# the same mechanism as dependabot-auto-merge: main is protected by the
-# required build/checkup/docs-report checks, so a direct push is
-# rejected (GH006) and native auto-merge gates the merge instead.
 
 on:
   schedule:
@@ -27,7 +21,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # This job commits the measured snapshots to a branch; git needs the token.
           persist-credentials: true
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -44,9 +37,6 @@ jobs:
         run: bunx playwright install --with-deps chromium
 
       - name: Test pure logic before measuring
-        # The freshness alarm is deliberately time-dependent. It must not sit
-        # in the recovery path: a stale snapshot has to be able to reach the
-        # Measure step. The full check, alarm included, runs after measuring.
         run: bun run check:refresh
 
       - name: Assert the committed trace ledger matches its sources
@@ -91,9 +81,6 @@ jobs:
               --title "chore: refresh the open-source stats snapshots" \
               --body "Automated snapshot refresh from the open-source-stats workflow. Native auto-merge waits for the required checks (build, checkup, docs-report) before merging.")
           fi
-          # A PR opened with GITHUB_TOKEN does not trigger pull_request
-          # workflows, so the required checks would never report. Dispatch
-          # them on the branch explicitly; dispatch events do run.
           gh workflow run ci.yml --ref "$branch"
           gh workflow run docs-report.yml --ref "$branch"
           gh workflow run checkup.yml --ref "$branch"

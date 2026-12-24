@@ -1,8 +1,3 @@
-/**
- * The ai/ shelf is generated from committed snapshots, never from a live
- * probe. Green proof on the committed cards, RED proof on planted drift and
- * stray files in a temp root, and a scope proof on both committing workflows.
- */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -22,9 +17,6 @@ function read(relative: string) {
   return readFileSync(resolve(root, relative), "utf8");
 }
 
-// npm counts move whenever the committed stats snapshot refreshes. Assert the
-// field's shape and a plausible range, not one measured number: a broken feed
-// (empty, zero, NaN, negative or wrong type) still fails, a fresh count does not.
 function expectPlausibleCount(value: unknown, label: string, allowZero: boolean) {
   expect(typeof value, label + " is a number").toBe("number");
   expect(Number.isSafeInteger(value as number), label + " is an integer").toBe(true);
@@ -130,7 +122,6 @@ describe("the committed ai cards", () => {
       .map((repo: { name: string }) => repo.name)
       .sort();
     expect(index.schema).toBe("nathwn12/ai-index/1");
-    // The index carries the published count: archived public repos are not work.
     expect(index.publicRepos).toBe(record.publishedRepos);
     expect(index.cards).toBe(published.length);
     expect(index.repos.map((row: { name: string }) => row.name)).toEqual(published);
@@ -174,8 +165,6 @@ describe("the committed ai cards", () => {
         expect(measured, "card npm package is in the snapshot").toBeDefined();
         expect(typeof card.npm.name, "card npm name is a string").toBe("string");
         expect(card.npm.name.length, "card npm name is not empty").toBeGreaterThan(0);
-        // The live snapshot is measured independently of the cards; both sides
-        // must be well formed, but neither count is pinned to the other.
         expectPlausibleCount(measured.month, "snapshot month", false);
         expectPlausibleCount(measured.allTime, "snapshot allTime", true);
         expectPlausibleCount(card.npm.month, "card month", false);

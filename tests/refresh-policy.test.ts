@@ -1,7 +1,3 @@
-/**
- * Weekly floor, force path, external degradation and local corruption.
- * Fixtures live in temp roots; no test reaches the network or the real files.
- */
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

@@ -1,15 +1,9 @@
-# The pull_request trigger stays unfiltered so the required check always
-# reports; a docs-only PR skips the work inside the job, not the check itself.
 name: docs-report
 
 on:
-  # Unfiltered on purpose: a path-filtered required check leaves a PR BLOCKED
-  # with "Expected - Waiting for status to be reported".
   pull_request:
   push:
     branches: [main]
-    # Ignore pure-doc push diffs. ai/** is a build input, never a doc path;
-    # **/*.json, **/*.ts and **/*.mjs stay in scope.
     paths-ignore: ['**/*.md', 'docs/**', 'LICEN[CS]E']
   workflow_dispatch:
 
@@ -21,8 +15,6 @@ jobs:
   docs-report:
     runs-on: ubuntu-latest
     steps:
-      # First step: read the PR's changed files directly. When every path is a
-      # doc path outside ai/, report green and skip all the work below.
       - name: Scope
         id: scope
         shell: bash

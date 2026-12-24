@@ -1,10 +1,3 @@
-/**
- * Central summaries, automatic removal. Rows are generated from the
- * probe at refresh time: a repo that leaves the public account (or is
- * archived, which the probe excludes) simply has no row — no fetch,
- * no tombstone, no kept stale copy. The legacy --prune path remains
- * as a no-op guard for any hand-edited snapshot carrying old marks.
- */
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

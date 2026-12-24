@@ -2,9 +2,6 @@ name: Deploy to GitHub Pages
 
 on:
   workflow_dispatch:
-  # No `paths` or `paths-ignore` filter here. ai/*.md cards are served
-  # assets, so a "docs-only" diff can change what users download; no path
-  # may be presumed inert. A deploy skipped on a doc change is a stale site.
   push:
     branches: [main]
   schedule:
@@ -32,8 +29,6 @@ jobs:
           node-version: 22
       - run: bun install --frozen-lockfile
       - run: bunx playwright install chromium
-      # The committed snapshots are the only source. A scheduled job measures
-      # and commits them; a deploy must never overwrite them in memory.
       - run: bun run build
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

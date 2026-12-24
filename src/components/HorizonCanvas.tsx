@@ -3,12 +3,6 @@ import type { Quality } from "../lib/blackhole/renderer";
 
 type SaveDataNavigator = Navigator & { connection?: { saveData?: boolean } };
 
-/* Live singularity layer. The poster is the LCP paint and the recorded
-   loop stays the fallback under this canvas: the live renderer only
-   takes over after its first frame lands, and any WebGL2/float failure
-   leaves the still + video chain untouched. The shader optics stay
-   pinned; orbit feel comes from CSS tilt on this element and scroll
-   zoom on the stack, never from retuning the constants. */
 export default function HorizonCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -72,9 +66,6 @@ export default function HorizonCanvas() {
           live = true;
           canvas.classList.add("is-live");
         }
-        /* The recorded loop's pending play() can resolve after the
-           first pause; keep it parked while the live layer owns the
-           hero so two decoders never run stacked. */
         if (videoEl && !videoEl.paused) videoEl.pause();
         frame = requestAnimationFrame(tick);
       };
@@ -122,9 +113,6 @@ export default function HorizonCanvas() {
         renderer.dispose();
         canvas.classList.remove("is-live");
       };
-      /* Stash cleanup on the element so the effect teardown below (which
-         runs before the async setup resolves on early unmount) can still
-         release the renderer exactly once. */
       (canvas as HTMLCanvasElement & { __horizonCleanup?: () => void }).__horizonCleanup =
         cleanup;
     })();

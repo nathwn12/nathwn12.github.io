@@ -1,10 +1,4 @@
 // @vitest-environment jsdom
-/**
- * The site's machine description and the ledger's seeded copy come from the
- * committed snapshots: every eligible published repository is listed exactly
- * once in dist/llms.txt, and no archived or retired repository is advertised.
- * Eligibility is read from the account snapshot, never from a pinned count.
- */
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
@@ -33,7 +27,6 @@ const links = lines.filter((line) => line.startsWith("- ["));
 const html = renderToStaticMarkup(createElement(LedgerPage));
 const allRows = [...featuredRows, ...indexRows];
 
-/** The probe defines "published": public and not archived. */
 const eligible = probe.repos
   .filter(
     (repo) =>
@@ -44,7 +37,6 @@ const eligible = probe.repos
   .map((repo) => repo.name)
   .sort((a, b) => a.localeCompare(b));
 
-/** Explicit exclusions: retired or archived work stays out of active copy. */
 const RETIRED = ["slowburn", "pear-slowed-reverb", "craft-anything"];
 
 type SummaryRow = { repo: string; one_line: string; stack: string[] };
@@ -55,9 +47,6 @@ function linkNames(source: string[]): string[] {
     .map((line) => /^- \[([^\]]+)\]/.exec(line)?.[1] ?? "");
 }
 
-/** One validator, run against the committed file and against planted fixtures.
- *  It checks the exact eligible set, one link and one summary per name, and
- *  the exclusion of every retired entry — not just a count. */
 function linkProblems(
   rows: SummaryRow[],
   source: string[],
@@ -130,7 +119,6 @@ describe("the ledger in each repo's own words", () => {
     for (const row of seeded) {
       const oneLine = byRepo.get(row.dir)!.one_line;
       expect(row.claim).toContain(oneLine);
-      // The seeded copy replaces the authored claim, not the name or figures.
       expect(html).toContain(row.name);
       const escaped = oneLine
         .replace(/&/g, "&amp;")
@@ -146,15 +134,12 @@ describe("the ledger in each repo's own words", () => {
   });
 
   test("central summaries are never seeds or stale, and no row outlives the probe", () => {
-    // Central generation derives every row from the probe at refresh
-    // time, so draft/stale tokens can never appear on a claim again.
     for (const row of allRows) {
       expect(row.seed).toBe(false);
       expect(row.stale).toBe(false);
       expect(row.claim).not.toContain("seed");
       expect(row.claim).not.toContain("stale");
     }
-    // No row may be authored past the probe: every card is a published repo.
     for (const row of allRows) {
       expect(probe.repos.map((repo) => repo.name)).toContain(row.dir);
     }

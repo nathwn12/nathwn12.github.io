@@ -38,12 +38,6 @@ const signal = token("signal");
 
 const SKY = "/horizon-poster-desktop.webp";
 
-// Event Horizon card (W4): the ground token is the design, not a
-// fallback behind the poster. The recorded poster sits right-of-centre
-// over pure black; all type sits on the solid ground at left, with one
-// photon rule under the eyebrow. Faces are the shipped variable files
-// (Archivo wdth axis for the expanded display instance, JetBrains Mono
-// variable covering 400/600) — paths match src/styles/fonts.css.
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;src:url("http://og.local/fonts/archivo-latin-var.woff2") format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;src:url("http://og.local/fonts/jetbrains-mono-latin-var.woff2") format("woff2")}

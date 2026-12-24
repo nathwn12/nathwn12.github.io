@@ -1,11 +1,5 @@
 name: ai-cards
 
-# Per-repository machine cards, rebuilt from the committed snapshots only.
-# The stats workflow measures npm/GitHub figures; the repo and summary probes
-# own identity and each repo's own words. This job never calls either probe and
-# commits only generated ai/*.json, ai/*.md and ai/llms.txt files. Like
-# open-source-stats, the cards land through a token branch and an
-# auto-merge PR: main is protected, so a direct push is rejected (GH006).
 
 on:
   schedule:
@@ -27,7 +21,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # This job commits the regenerated cards to a branch; git needs the token.
           persist-credentials: true
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -65,9 +58,6 @@ jobs:
               --title "chore: refresh the per-repository ai cards" \
               --body "Automated ai card refresh from the ai-cards workflow. Native auto-merge waits for the required checks (build, checkup, docs-report) before merging.")
           fi
-          # A PR opened with GITHUB_TOKEN does not trigger pull_request
-          # workflows, so the required checks would never report. Dispatch
-          # them on the branch explicitly; dispatch events do run.
           gh workflow run ci.yml --ref "$branch"
           gh workflow run docs-report.yml --ref "$branch"
           gh workflow run checkup.yml --ref "$branch"

@@ -1,11 +1,4 @@
 // @vitest-environment jsdom
-/**
- * The event-horizon floor: one rail navigation (plus the phone dock),
- * four chapters in consequence order, committed data, and a document
- * with no committed design law. Anatomy pins target the shipped CSS
- * (base + horizon + chapters) and the live tokens — never old values
- * carried in prose.
- */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createElement } from "react";
@@ -29,8 +22,6 @@ const read = (rel: string) => readFileSync(resolve(root, rel), "utf8");
 const html = renderToStaticMarkup(createElement(LedgerPage));
 const indexHtml = read("index.html");
 const ORDER = ["work", "oss", "method", "contact"];
-// Every shipped stylesheet, in import order — anatomy pins read the
-// live CSS text, so a deleted rule fails here instead of passing stale.
 const css = [
   read("src/styles/base.css"),
   read("src/styles/horizon.css"),
@@ -106,9 +97,6 @@ describe("one rail, four chapters in consequence order", () => {
     }
   });
 
-  // W5b repair: at #horizon no chapter is current — the initial
-  // scrollspy state is none (was a hardcoded "work"), so the
-  // prerendered document carries no aria-current in either nav.
   test("no chapter is active at the horizon in either navigation", () => {
     expect(html.match(/aria-current="true"/g) ?? []).toHaveLength(0);
   });
@@ -166,7 +154,6 @@ describe("the content survives the strip", () => {
     expect(ossSection).toContain('class="streaks"');
     expect(ossSection).toContain('class="heat-block"');
     expect(ossSection).toContain('class="oss-stamp"');
-    // The evidence follows the intro; the counters sit above the heatmap.
     expect(ossSection.indexOf('class="oss-intro"')).toBeLessThan(
       ossSection.indexOf('class="lifetime-block"'),
     );
@@ -223,7 +210,6 @@ describe("the content survives the strip", () => {
       expect(work).toContain(row.lifetime!.toLocaleString("en-US"));
       expect(work).toContain(row.language);
     }
-    // The evidenced count is 44 in projects.ts, not the lead's suggested 40.
     const toolCount = projects
       .find((project) => project.dir === "hand")
       ?.stats.find((stat) => stat.label === "tools")?.value;
@@ -258,8 +244,6 @@ describe("the content survives the strip", () => {
   test("the shelf keeps every real repository link", () => {
     const work = html.slice(html.indexOf('id="oss"'), html.indexOf('id="method"'));
     expect(work.match(/target="_blank"/g) ?? []).toHaveLength(featuredRows.length + indexRows.length);
-    // Every card must point at a repository the account still publishes: the
-    // harness went private, so its card is gone rather than a 404.
     const published = new Set(probe.repos.map((repo) => repo.name));
     for (const row of [...featuredRows, ...indexRows]) {
       expect(published.has(row.dir)).toBe(true);
@@ -286,8 +270,6 @@ describe("the content survives the strip", () => {
       expect(anchor).toContain(row.detail);
       expect(anchor).toContain(row.tech[0]!);
       expect(anchor).toContain(row.language);
-      // No aria-label override: the accessible name is the visible
-      // composite name + claim + detail, never the name alone.
       expect(anchor).not.toContain("aria-label=");
       expect(anchor.match(/<a /g) ?? []).toHaveLength(1);
     }
@@ -395,12 +377,10 @@ describe("the content survives the strip", () => {
 
   test("all four chapters share one field, type scale and rhythm", () => {
     const tokens = read("src/styles/tokens.css");
-    // One fluid field per chapter: gutter padding + centred inner cap.
     expect(css).toMatch(/\.chapter \{[^}]*padding-inline:\s*var\(--gutter\)/);
     expect(css).toMatch(/\.chapter-inner \{[^}]*max-width:\s*1680px/);
     expect(html.match(/class="chapter-inner"/g) ?? []).toHaveLength(4);
     expect(html.match(/class="ghost-numeral" aria-hidden="true"/g) ?? []).toHaveLength(4);
-    // One type scale: the same roles across all four chapters.
     expect(css).toMatch(/\.consequence \{[^}]*font-size:\s*var\(--text-lede\)/);
     expect(css).toMatch(/\.consequence-lede \{[^}]*font-size:\s*var\(--text-body\)/);
     expect(css).toMatch(/\.stream-row \.stream-outcome \{[^}]*font-size:\s*var\(--text-outcome\)/);
@@ -409,11 +389,9 @@ describe("the content survives the strip", () => {
     expect(css).toMatch(/\.stream-row \.stream-texture \{[^}]*font-size:\s*var\(--text-body\)/);
     expect(css).toMatch(/\.flabel \{[^}]*font-size:\s*var\(--text-data\)/);
     expect(css).toMatch(/\.debris-coordinate \{[^}]*font-size:\s*var\(--text-data\)/);
-    // The npm evidence figures and the Work band share one display token.
     expect(css).toMatch(/\.lifetime-figure \{[^}]*font-size:\s*var\(--text-figure\)/);
     expect(css).toMatch(/\.work-figure \{[^}]*font-size:\s*var\(--text-figure\)/);
     expect(css).toMatch(/\.work-band \{[^}]*flex-wrap:\s*wrap/);
-    // Contact email uses the display scale, not a lab clamp.
     expect(css).toMatch(/\.email-link \{[^}]*font-size:\s*clamp\(1\.75rem,\s*6vw,\s*5\.5rem\)/);
     expect(tokens).toMatch(/--gutter:\s*clamp\(20px,\s*4vw,\s*72px\)/);
     expect(tokens).toMatch(/--orbit-2:\s*clamp\(96px,\s*13vw,\s*192px\)/);
@@ -555,14 +533,10 @@ describe("the coordinate and margin lines", () => {
   });
 
   test("qualifying notes render in their homes at every width", () => {
-    // Work: short and long margin forms together in the head.
     expect(html).toContain(`<p class="debris-sub">${coordinates.work.margin} · ${coordinates.work.marginLong}</p>`);
-    // Open Source: coverage caveat + cron in the footnote under the figure.
     expect(html).toContain('class="coverage-footnote"');
     expect(html).toContain(coordinates.oss.margin);
-    // Contact: next-step line directly under the email link.
     expect(html).toContain(`<p class="contact-next-step">${coordinates.contact.margin}</p>`);
-    // Method is intentionally bare of head notes; its facts line carries it.
     expect(coordinates.method.margin).toBe("");
     const method = html.slice(html.indexOf('id="method"'), html.indexOf('id="contact"'));
     expect(method).not.toContain("debris-sub");
@@ -588,9 +562,6 @@ describe("the coordinate and margin lines", () => {
 });
 
 describe("the Open Source coordinate freshness gate", () => {
-  // These cases pass an explicit clock to the helper that builds
-  // coordinates.oss.value. Fixture row states test the validator only;
-  // the live path is asserted against the rendered page above.
   const measuredAt = new Date("2026-12-02T00:00:00Z");
   const agedAt = new Date(Date.parse(`${probe.measuredAt}T00:00:00Z`) + 18 * 86_400_000);
 
@@ -690,7 +661,6 @@ describe("the data layer", () => {
     expect(css.match(/letter-spacing:\s*var\(--tracking-data\)/g)?.length).toBeGreaterThan(10);
     expect(css).toMatch(/\.debris-coordinate \{[^}]*line-height:\s*var\(--leading-data\)/);
     expect(css).toMatch(/\.debris-eyebrow \{[^}]*font-family:\s*var\(--font-data\)/);
-    // Mono tracking belongs to labels, not the display figures.
     expect(css).toMatch(/\.counter \.count-up \{[^}]*font-family:\s*var\(--font-display\)/);
   });
 
@@ -728,8 +698,6 @@ describe("the Work consequence", () => {
     }
     expect(teamLine).toContain(`Team of ${teamWord(teamLine)}`);
     expect(consequenceLede.endsWith(".")).toBe(true);
-    // The facts row follows the Approach pattern, with all three values read
-    // from committed strings — none of them typed into the component.
     expect(workFacts).toEqual([
       `team ${teamSize(teamLine)}`,
       "tenure 3 yrs 2 mos",
@@ -739,7 +707,6 @@ describe("the Work consequence", () => {
     expect(work.indexOf('class="stream"')).toBeLessThan(
       work.indexOf('class="facts-line"'),
     );
-    // The internship keeps its text and date but no longer stands as a peer row.
     expect(work.match(/class="stream-row" data-closing="true"/g) ?? []).toHaveLength(1);
     expect(work).toContain("MAR 2023 – JUN 2023");
     expect(work).toContain("Scoped ASP.NET Core and MySQL fixes");
@@ -806,7 +773,6 @@ describe("chapter placement on the field", () => {
       html.indexOf('id="oss"'),
       html.indexOf('id="method"'),
     );
-    // The lifetime npm figure stays singular; the 30-day figure is gone.
     expect(ossSection.match(/class="count-up lifetime-figure"/g) ?? []).toHaveLength(1);
     expect(ossSection.indexOf('class="lifetime-block"')).toBeLessThan(
       ossSection.indexOf('class="counters-strip"'),
@@ -852,16 +818,10 @@ describe("one-time motion", () => {
     expect(css).toMatch(/\.cold-read\.is-armed \{[^}]*transform:\s*translateY\(24px\) scale\(1\.03\)[^}]*transition:[^}]*var\(--motion-infall\)/);
     expect(css).toMatch(/\.cold-read\.is-armed\.is-shown \{[^}]*opacity:\s*1[^}]*transform:\s*none/);
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.cold-read\.is-armed \{[^}]*opacity:\s*1[^}]*transform:\s*none/);
-    // Never fully invisible while armed: no opacity-0 armed state exists.
     expect(css).not.toMatch(/\.cold-read\.is-armed \{[^}]*opacity:\s*0(?![\d.])/);
-    // The shipped static page carries no armed-hidden state at all:
-    // content is visible with scripting off, no override needed.
     expect(indexHtml).not.toContain("is-armed");
   });
 
-  // W5b repair: the armed scale(1.03) on full-bleed chapters pushed
-  // their boxes past the viewport at every width (scrollWidth >
-  // innerWidth); the settle is translateY only now.
   test("chapters settle once with the infall token, never per-frame loops", () => {
     expect(css).toMatch(/\.chapter\.is-armed \{[^}]*transform:\s*translateY\(24px\)[^}]*transition:\s*transform var\(--motion-infall\)/);
     expect(css).not.toMatch(/\.chapter\.is-armed \{[^}]*scale\(/);
@@ -983,7 +943,6 @@ describe("the held navigation", () => {
     ]) {
       expect(dock).toContain(`href="#${id}"`);
       expect(dock).toContain(`aria-label="${num} — ${label}"`);
-      // Visible NN + label targets, never dots-only.
       expect(dock).toContain(`<span aria-hidden="true">${num}</span>`);
     }
     expect(dock).toContain("Method");
@@ -991,9 +950,6 @@ describe("the held navigation", () => {
 });
 
 describe("the phone dock", () => {
-  // W5b repair: the dock gained a "00 Top" -> #horizon return link
-  // (the rail brand is hidden on phone), and no item is current at
-  // the horizon, so the count is 5 hrefs and 0 aria-current.
   test("one fixed dock carries 00 top plus 01-04 with no active item at the horizon", () => {
     expect(html.match(/<nav class="phone-dock" aria-label="Chapters, phone">/g) ?? []).toHaveLength(1);
     const dock = html.match(/<nav class="phone-dock"[\s\S]*?<\/nav>/)?.[0] ?? "";
@@ -1051,7 +1007,6 @@ describe("the stripped floor", () => {
     expect(tokens).not.toContain("--motion-base");
     expect(tokens).not.toContain("--radius-none");
     expect(tokens).not.toMatch(/color-scheme\s*:/);
-    // Radius law lives in the components: 0 default, disc/dot 50%, heat 2px.
     expect(css).toMatch(/\.disc \{[^}]*border-radius:\s*50%/);
     expect(css).toMatch(/\.rail-link::before \{[^}]*border-radius:\s*50%/);
     expect(css).toMatch(/\.heat-cell \{[^}]*border-radius:\s*2px/);
@@ -1090,7 +1045,6 @@ describe("the stripped floor", () => {
         "SIL Open Font License",
       );
     }
-    // The retired faces and licences are gone, not carried alongside.
     for (const gone of [
       "libre-bodoni-latin-var.woff2",
       "newsreader-latin-var.woff2",
@@ -1115,7 +1069,6 @@ describe("the stripped floor", () => {
     expect(html).toContain('width="2560" height="1440"');
     expect(html).not.toContain('width="1080" height="1920"');
     expect(html.match(/loading="eager"/g) ?? []).toHaveLength(1);
-    // React hoists the matching image preload, so one still emits two marks.
     expect(html.match(/<img[^>]*fetchPriority="high"/g) ?? []).toHaveLength(1);
     expect(html.match(/fetchPriority="high"/g) ?? []).toHaveLength(2);
     expect(html).toContain("<video");
@@ -1179,10 +1132,6 @@ describe("the stripped floor", () => {
     expect(html).not.toContain('class="name-first"');
     expect(html).not.toContain('class="name-last"');
     expect(html).not.toContain("Nathaniel Nikolai</span>");
-    // W5b repair: 62ch (at body size) was far narrower than the
-    // display name at --text-display, wrapping it mid-word above
-    // the hero; the plate now sizes to the name line capped by the
-    // gutter pair.
     expect(css).toMatch(/\.hero-plate \{[^}]*inset-inline-start:\s*var\(--gutter\)[^}]*max-width:\s*min\(70rem/);
     expect(css).toMatch(/\.hero-name \.name-line \{[^}]*display:\s*block/);
     expect(css).not.toMatch(/\.name-last/);
@@ -1234,7 +1183,6 @@ describe("the stripped floor", () => {
   });
 
   test("the proof rows survive as stream data, not ornament", () => {
-    // Every proof figure renders as real text: stream stamps + disc.
     for (const row of proofRows) {
       expect(html).toContain(row.figure);
     }
@@ -1269,7 +1217,6 @@ describe("the lead's pixel-pass residuals", () => {
     expect(coordinates.oss.margin).not.toContain(
       `${probe.publishedRepos} public`,
     );
-    // The coordinate line and the bake-date stamp still print the raw values.
     expect(html).toContain(probe.measuredAt);
     expect(html).toContain(signal.snapshotDate);
   });

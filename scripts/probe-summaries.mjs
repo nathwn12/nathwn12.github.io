@@ -83,15 +83,6 @@ function keepLast(row, today) {
   };
 }
 
-/* Central generation (retired per-repo planting): summaries are
-   derived from the committed probe + projects data already on this
-   site instead of fetching ai/llms.txt from every repo. The planted
-   files were stale/draft on every row and one live file was rejected
-   by the bespoke parser, while one_line duplicated the probe
-   description. Rows exist exactly for the probe's published repos
-   minus the declared omissions: a repo that leaves the account (or
-   is archived, which the probe already excludes) simply has no row
-   and no card — removal is automatic, never a kept tombstone. */
 export function omittedNames() {
   try {
     const text = readFileSync(resolve(root, "src", "content", "projects.ts"), "utf8");

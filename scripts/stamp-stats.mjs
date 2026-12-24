@@ -1,8 +1,4 @@
 #!/usr/bin/env node
-// Stamps the committed stats snapshots into the shipped static homepage.
-// Sources: src/content/npm-downloads.json, open-source-stats.json,
-// repos.probe.json (written by open-source-stats.mjs and probe-repos.mjs).
-// Run after measuring, before tests. Idempotent; --check only verifies.
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -105,7 +101,6 @@ export function stampHtml(html) {
     );
   feat("puppet", `${fmt(dlOf("puppet-mcp"))} downloads`);
   feat("hand", `${fmt(dlOf("hand-mcp"))} downloads`);
-  // oc-collections has no published npm version, so no downloads claim ships.
   feat("oc-collections", "single npm workspace");
 
   return out;

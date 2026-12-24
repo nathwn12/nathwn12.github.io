@@ -1,9 +1,4 @@
 // @vitest-environment jsdom
-/**
- * Index rows carry one honest meta cell: exact all-time downloads when the
- * repo ships on npm, otherwise the probe language plus up to two allowlisted
- * tokens found literally in that repo's own prose. Nothing blank survives.
- */
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
@@ -22,9 +17,6 @@ const html = renderToStaticMarkup(createElement(LedgerPage));
 const work = html.slice(html.indexOf('id="oss"'), html.indexOf('id="method"'));
 const entries = work.match(/<div class="index-row">[\s\S]*?<\/div>/g) ?? [];
 
-// A bare placeholder is forbidden; a hyphen inside real copy ("A-B loop") is
-// not. Check the placeholder phrases in text, and the dash forms only when a
-// whole cell consists of one.
 const PLACEHOLDER_PHRASES = ["no package", "n/a", "unknown"];
 const PLACEHOLDER_CELLS = ["—", "–", "-", "N/A", "unknown", "no package"];
 
@@ -59,8 +51,6 @@ describe("one honest meta cell per index row", () => {
       downloads.packages.map((item) => [item.name, item.downloads]),
     );
     const installed = indexRows.filter((row) => row.lifetime !== null);
-    // Ranked by lifetime: oc-collections/puppet/hand are featured, so
-    // gladius is the only index row carrying a downloads cell.
     expect(installed.map((row) => row.dir)).toEqual(["gladius"]);
     for (const row of installed) {
       const expected = PACKAGE_NAMES[row.dir]!.reduce(

@@ -1,8 +1,3 @@
-/**
- * Red proofs for the machine-summary probe: malformed front matter is
- * rejected, staleness is computed from the two dates, a missing file is named
- * rather than silently dropped, and a network failure keeps the last snapshot.
- */
 import { mkdtempSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -20,7 +15,6 @@ import committed from "../src/content/ai-summaries.json";
 import { OMITTED_FROM_CARDS } from "../src/content/projects";
 import probe from "../src/content/repos.probe.json";
 
-/** The probe snapshot owns eligibility; no count is pinned in the test. */
 const eligibleCount = probe.repos.filter(
   (repo) => repo.visibility === "PUBLIC" && repo.isArchived === false,
 ).length;

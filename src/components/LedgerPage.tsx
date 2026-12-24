@@ -65,10 +65,6 @@ export const figureOf = (row: {
   return label && day ? `pushed ${Number(day)} ${label}` : `pushed ${row.pushedAt}`;
 };
 
-/* Chapter frame (W2 §6): ghost numeral (aria-hidden decoration) behind
-   the h2, plus the mono debris coordinate line under the title.
-   Coordinate value + date render at every width — the old <=700px
-   hiding of CoordTail is fixed here, not carried over. */
 function Chapter({
   id,
   index,
@@ -113,8 +109,6 @@ function Chapter({
 }
 
 export default function LedgerPage() {
-  /* No chapter is current at #horizon: initial state is none, and
-     the scrollspy observer clears back to none on the horizon. */
   const [active, setActive] = useState<string | null>(null);
   const progressRef = useRef<HTMLDivElement>(null);
 
@@ -122,12 +116,6 @@ export default function LedgerPage() {
     document.title = `${name} — AI Forward Engineer`;
   }, []);
 
-  /* Cold-read trap fix (W2 §7, normative): threshold 0 with a -10%
-     rootMargin so any visible sliver reveals; armed opacity is 0.35
-     in CSS, never 0; a height guard at arm time (re-measured after
-     fonts load and on resize) shows immediately when the beat is
-     taller than 0.95x viewport; a 1500ms failsafe from arm time;
-     missing IntersectionObserver shows immediately. */
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cold = document.querySelector<HTMLElement>(".cold-read");
@@ -171,9 +159,6 @@ export default function LedgerPage() {
     };
   }, []);
 
-  /* Infall settle (W2 §5): arm chapters, then settle each as it
-     crosses the centre band. Transform only; JS-off and reduced
-     motion never arm. */
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (typeof IntersectionObserver === "undefined") return;
@@ -197,8 +182,6 @@ export default function LedgerPage() {
     return () => observer.disconnect();
   }, []);
 
-  /* Hero parallax (W2 §5): scroll-linked local drift, max 6vh,
-     desktop only, transform only. Never on phone/tablet. */
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)");
     const desktop = window.matchMedia("(min-width: 1100px)");
@@ -224,10 +207,6 @@ export default function LedgerPage() {
     };
   }, []);
 
-  /* Infall progress hairline + ghost-numeral drift (redesign): one rAF
-     scroll handler, transform only, skipped under reduced motion. The
-     progress fill is decorative (aria-hidden); the ghosts are
-     aria-hidden decoration and drift on the block axis only. */
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ghosts = Array.from(

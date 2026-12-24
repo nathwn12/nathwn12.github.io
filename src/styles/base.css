@@ -7,13 +7,8 @@
 html {
   color-scheme: dark;
   -webkit-tap-highlight-color: transparent;
-  /* Reserve the scrollbar gutter so width never jumps when the
-     document grows past one viewport (redesign). */
   scrollbar-gutter: stable;
 }
-
-/* Thin dark scrollbar in the rule ink (redesign); solid colours only,
-   square thumb to match the zero-radius law. */
 ::-webkit-scrollbar {
   inline-size: 10px;
 }
@@ -79,10 +74,6 @@ a:hover {
   color: var(--color-photon-bright);
   text-decoration-color: var(--color-ink);
 }
-
-/* Dual-ring focus (W2 §7): a black/pale/black sandwich keeps a >=6.5:1
-   edge against black ground, the white photon core and the blue haze
-   simultaneously. The outline is never removed. */
 :focus-visible {
   outline: 2px solid #000000;
   outline-offset: 2px;
@@ -118,16 +109,10 @@ a:hover {
 .skip-link:focus-visible {
   inset-block-start: 0;
 }
-
-/* Selection: signal at 28% over ground (#473222 composite),
-   photon-bright text (9.05:1). */
 ::selection {
   background-color: color-mix(in srgb, var(--color-signal) 28%, #000000);
   color: var(--color-photon-bright);
 }
-
-/* Visually-hidden text twin (heatmap dates list). Not display:none —
-   assistive tech must still reach it. */
 .vh {
   position: absolute;
   width: 1px;

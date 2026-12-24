@@ -1,9 +1,5 @@
 name: weekly-summaries
 
-# Weekly floor for the 16 planted ai/llms.txt summaries. The committed snapshot
-# is the render source, so a normal build never needs the network. This job is
-# the force path: it re-measures, then opens a PR for the owner. It never pushes
-# to trunk and never prunes - vanished rows stay marked for a human decision.
 
 on:
   schedule:
@@ -33,7 +29,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          # This job pushes a refresh branch and opens a PR.
           persist-credentials: true
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -96,14 +91,9 @@ jobs:
           pr_url=$(gh pr create --base main --head "$branch" \
             --title "chore(content): refresh machine summaries" \
             --body-file pr-body.txt)
-          # A PR opened with GITHUB_TOKEN does not trigger pull_request
-          # workflows, so the required checks would never report. Dispatch
-          # them on the branch explicitly; dispatch events do run.
           gh workflow run ci.yml --ref "$branch"
           gh workflow run docs-report.yml --ref "$branch"
           gh workflow run checkup.yml --ref "$branch"
-          # Arm native auto-merge (waits for every required check) only when
-          # no snapshot row vanished; vanished rows still wait for a human.
           if ! grep -q "unavailable since" marker-body.txt; then
             gh pr merge --auto --squash "$pr_url"
           fi

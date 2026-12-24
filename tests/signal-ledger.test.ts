@@ -1,9 +1,4 @@
 // @vitest-environment jsdom
-/**
- * The fatal-failure gate: a figure reaches the page only through a committed
- * ledger row whose status still permits display. Fixtures here are planted;
- * no live service and no hand-copied snapshot figure is a test input.
- */
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
@@ -273,7 +268,6 @@ describe("an undated chapter head", () => {
       const section = page.slice(at, next === -1 ? undefined : next);
       return section.match(/<p class="debris-coordinate">([\s\S]*?)<\/p>/)?.[1] ?? "";
     };
-    // Undated chapters (method, contact): value only, no trailing separator.
     for (const [id, num, label] of [
       ["method", "03", "APPROACH"],
       ["contact", "04", "CONTACT"],
@@ -282,7 +276,6 @@ describe("an undated chapter head", () => {
       expect(text).toBe(`${num} / ${label} / ${coordinates[id].value}`);
       expect(text).not.toMatch(/ \/$/);
     }
-    // Dated chapters keep their date in the same single line.
     expect(lineFor("oss").replace(/<[^>]*>/g, "")).toContain(` / ${coordinates.oss.date}`);
     expect(lineFor("work").replace(/<[^>]*>/g, "")).toContain(` / ${coordinates.work.date}`);
     expect(page).not.toContain("coord-date");
