@@ -1,13 +1,13 @@
 @theme static {
-  --color-ground: #000000;
-  --color-ink: #F2EFE9;
-  --color-ink-muted: #B8B2A7;
-  --color-signal: #FFB37A;
-  --color-on-signal: #000000;
-  --color-measure: #7FB8E8;
-  --color-photon-bright: #FFD9B0;
-  --color-rule: #59595F;
-  --color-rule-strong: #6B6B72;
+  --color-ground: #0E0A0B;
+  --color-ink: #F3E3E0;
+  --color-ink-muted: #B99FA3;
+  --color-signal: #F9726E;
+  --color-on-signal: #221619;
+  --color-measure: #D96A5A;
+  --color-photon-bright: #E3CFC9;
+  --color-rule: #B37874;
+  --color-rule-strong: #B99FA3;
 
   --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-text: "Source Serif 4", Georgia, serif;
@@ -56,13 +56,13 @@
   --motion-hover: 180ms ease-out;
 }
 :root {
-  --heat-0: #17171c;
-  --heat-1: #2a2a31;
-  --heat-2: #45454f;
-  --heat-3: #7a5a3d;
-  --heat-4: #c47a42;
-  --heat-5: #ffb37a;
-  --plate: rgb(0 0 0 / 0.85);
+  --heat-0: #25181F;
+  --heat-1: #2E2226;
+  --heat-2: #46343B;
+  --heat-3: #B37874;
+  --heat-4: #D96A5A;
+  --heat-5: #F9726E;
+  --plate: rgb(14 10 11 / 0.85);
   --tilt-max: 4deg;
   --tilt-x: 0deg;
   --tilt-y: 0deg;

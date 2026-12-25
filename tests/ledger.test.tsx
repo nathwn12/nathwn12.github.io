@@ -878,7 +878,7 @@ describe("the clear rail and readable notes", () => {
     expect(css).toMatch(/\.hero-stage \{[^}]*min-height:\s*100svh/);
     expect(css).toMatch(/\.hero-plate \{[^}]*background-color:\s*var\(--plate\)/);
     const tokens = read("src/styles/tokens.css");
-    expect(tokens).toContain("--plate: rgb(0 0 0 / 0.85)");
+    expect(tokens).toContain("--plate: rgb(14 10 11 / 0.85)");
   });
 
   test("notes read as blocks in flow at every width", () => {
@@ -974,7 +974,7 @@ describe("the phone dock", () => {
 describe("the stripped floor", () => {
   test("index.html preloads the serif and mono cuts and carries the two-state theme law", () => {
     expect(indexHtml).toContain("data-theme");
-    expect(indexHtml).toContain('<meta name="theme-color" content="#EDE9DF" />');
+    expect(indexHtml).toContain('<meta name="theme-color" content="#EFDCD6" />');
     expect(indexHtml.match(/rel="preload"/g) ?? []).toHaveLength(2);
     expect(indexHtml).toContain('href="/fonts/source-serif-4-latin-var.woff2"');
     expect(indexHtml).toContain('href="/fonts/jetbrains-mono-latin-var.woff2"');
@@ -986,12 +986,12 @@ describe("the stripped floor", () => {
     expect(indexHtml).toContain("<title>Nathaniel Nikolai Ladero — AI Forward Engineer</title>");
   });
 
-  test("tokens carry the committed Event Horizon palette, space scale and motion", () => {
+  test("tokens carry the committed nathwn colour palette, space scale and motion", () => {
     const tokens = read("src/styles/tokens.css");
     for (const [name, hex] of Object.entries({
-      ground: "#000000", ink: "#F2EFE9", "ink-muted": "#B8B2A7",
-      signal: "#FFB37A", "on-signal": "#000000", measure: "#7FB8E8",
-      "photon-bright": "#FFD9B0", rule: "#59595F", "rule-strong": "#6B6B72",
+      ground: "#0E0A0B", ink: "#F3E3E0", "ink-muted": "#B99FA3",
+      signal: "#F9726E", "on-signal": "#221619", measure: "#D96A5A",
+      "photon-bright": "#E3CFC9", rule: "#B37874", "rule-strong": "#B99FA3",
     })) {
       expect(tokens).toContain(`--color-${name}: ${hex}`);
     }
@@ -1017,7 +1017,7 @@ describe("the stripped floor", () => {
     expect(base).toContain("background-color: var(--color-ground)");
     expect(base).toContain("font-family: var(--font-text)");
     expect(base).toContain(":focus-visible");
-    expect(base).toMatch(/box-shadow:\s*0 0 0 5px var\(--color-photon-bright\),\s*0 0 0 7px #000000/);
+    expect(base).toMatch(/box-shadow:\s*0 0 0 5px var\(--color-photon-bright\),\s*0 0 0 7px #0E0A0B/);
     expect(base).toMatch(/@media \(forced-colors: active\)[\s\S]*?outline:\s*3px solid Highlight/);
     expect(base).toContain("::selection");
     expect(base).toMatch(/::selection \{[^}]*color-mix\(in srgb, var\(--color-signal\) 28%/);

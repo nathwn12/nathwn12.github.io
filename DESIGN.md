@@ -2,17 +2,17 @@
 name: Paper Mono (Editorial Dither)
 colors:
   light:
-    paper: "#EDE9DF"
-    ink: "#141310"
-    ink-soft: "#57544C"
-    line: "#9A968C"
-    line-strong: "#6E6A61"
+    paper: "#EFDCD6"
+    ink: "#221619"
+    ink-soft: "#6C4146"
+    line: "#C9ADA8"
+    line-strong: "#6C4146"
   dark:
-    paper: "#000000"
-    ink: "#EDE9DF"
-    ink-soft: "#CFC7B4"
-    line: "#6E6A61"
-    line-strong: "#8F8B82"
+    paper: "#0E0A0B"
+    ink: "#F3E3E0"
+    ink-soft: "#B99FA3"
+    line: "#46343B"
+    line-strong: "#693A43"
 typography:
   display:
     fontFamily: "Source Serif 4"
@@ -29,8 +29,8 @@ spacing:
 
 # Paper Mono — Editorial Dither
 
-One static page (`index.html`, no build step at view time). Warm paper in
-light, pure black in dark. One ground per theme: `--band-bg` equals `--paper`
+One static page (`index.html`, no build step at view time). Skinplate in
+light, void in dark — the nathwn colour tokens (skinplate / void plates) sampled from the profile portrait. One ground per theme: `--band-bg` equals `--paper`
 in both themes, so no section ever tints differently from the page.
 
 ## Rules

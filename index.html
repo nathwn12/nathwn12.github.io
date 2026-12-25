@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#EDE9DF" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+<meta name="theme-color" content="#EFDCD6" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E0A0B" />
     <link rel="canonical" href="https://nathwn12.github.io/" />
     <meta name="description" content="AI Forward Engineer building MCP servers, browser and desktop agents, and RAG tooling. Three years of .NET backend. Remote from the Philippines." />
     <meta property="og:title" content="Nathaniel Nikolai Ladero — AI Forward Engineer" />
@@ -134,19 +134,20 @@
   @font-face { font-family:"JetBrains Mono"; font-weight:100 800; font-display:swap; src:url("/fonts/jetbrains-mono-latin-var.woff2") format("woff2"); }
   :root {
     color-scheme: light dark;
-    --paper:#EDE9DF;
-    --ink:#141310;
-    --ink-soft:#57544C;
-    --black:#000000;
-    --bone:#141310;
-    --bone-soft:#57544C;
-    --band-bg:#EDE9DF;
-    --invert-bg:#141310;
-    --invert-fg:#EDE9DF;
-    --plate-bg:#EDE9DF;
-    --line:#9A968C;
-    --line-strong:#6E6A61;
-    --line-dark:#6E6A61;
+    --paper:#EFDCD6;
+    --ink:#221619;
+    --ink-soft:#6C4146;
+    --black:#0E0A0B;
+    --bone:#221619;
+    --bone-soft:#6C4146;
+    --band-bg:#EFDCD6;
+    --invert-bg:#0E0A0B;
+    --invert-fg:#F3E3E0;
+    --plate-bg:#EFDCD6;
+    --line:#C9ADA8;
+    --line-strong:#6C4146;
+    --line-dark:#693A43;
+    --accent:#A81E3A;
     --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
     --mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
     --nav-h:46px;
@@ -154,19 +155,19 @@
   :root[data-theme="light"] { color-scheme: light; }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --paper:#000000; --ink:#EDE9DF; --ink-soft:#CFC7B4; --line:#6E6A61; --line-strong:#8F8B82; --bone:#EDE9DF; --bone-soft:#CFC7B4; --band-bg:#000000; --invert-bg:#EDE9DF; --invert-fg:#000000; --plate-bg:#000000; 
+    --paper:#0E0A0B; --ink:#F3E3E0; --ink-soft:#B99FA3; --line:#46343B; --line-strong:#693A43; --line-dark:#693A43; --accent:#F9726E; --bone:#F3E3E0; --bone-soft:#B99FA3; --band-bg:#0E0A0B; --invert-bg:#EFDCD6; --invert-fg:#221619; --plate-bg:#0E0A0B; 
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
       color-scheme: dark;
-      --paper:#000000; --ink:#EDE9DF; --ink-soft:#CFC7B4; --line:#6E6A61; --line-strong:#8F8B82; --bone:#EDE9DF; --bone-soft:#CFC7B4; --band-bg:#000000; --invert-bg:#EDE9DF; --invert-fg:#000000; --plate-bg:#000000; 
+      --paper:#0E0A0B; --ink:#F3E3E0; --ink-soft:#B99FA3; --line:#46343B; --line-strong:#693A43; --line-dark:#693A43; --accent:#F9726E; --bone:#F3E3E0; --bone-soft:#B99FA3; --band-bg:#0E0A0B; --invert-bg:#EFDCD6; --invert-fg:#221619; --plate-bg:#0E0A0B; 
     }
   }
   * { box-sizing:border-box; border-radius:0 !important; }
   html { scrollbar-gutter:stable; scroll-behavior:smooth; scroll-padding-block-start:var(--nav-h); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
   body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--serif); font-size:1.0625rem; line-height:1.55; -webkit-font-smoothing:antialiased; }
-  ::selection { background:var(--ink); color:var(--paper); }
+  ::selection { background:var(--accent); color:var(--paper); }
   .band-dark ::selection, .plate ::selection { background:var(--invert-bg); color:var(--invert-fg); }
   a { color:inherit; }
   a:hover { background:var(--ink); color:var(--paper); }
@@ -203,7 +204,7 @@
   .skip { position:absolute; top:-48px; left:16px; z-index:100; background:var(--ink); color:var(--paper); padding:12px 18px; font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; }
   .skip:focus { top:8px; }
   .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-  #progress { position:fixed; inset-block-start:0; inset-inline-start:0; z-index:60; inline-size:100%; block-size:3px; background:var(--ink); transform:scaleX(0); transform-origin:0 50%; }
+  #progress { position:fixed; inset-block-start:0; inset-inline-start:0; z-index:60; inline-size:100%; block-size:3px; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; }
   .topbar { position:sticky; top:0; z-index:50; display:flex; align-items:stretch; height:var(--nav-h); background:var(--paper); border-block-end:1px solid var(--line-strong); }
   .brand { display:flex; align-items:center; padding:8px 16px; font-family:var(--mono); font-weight:700; font-size:.95rem; letter-spacing:.08em; text-decoration:none; white-space:nowrap; }
   nav.chapters { display:flex; flex:1; min-width:0; }
@@ -651,8 +652,8 @@
     var d = img.data;
     var th = document.documentElement.dataset.theme;
     var darkEff = th === "dark" || (!th && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    var onR = darkEff ? 237 : 20, onG = darkEff ? 233 : 19, onB = darkEff ? 223 : 16;
-    var offR = darkEff ? 0 : 237, offG = darkEff ? 0 : 233, offB = darkEff ? 0 : 223;
+    var onR = darkEff ? 243 : 34, onG = darkEff ? 227 : 22, onB = darkEff ? 224 : 25;
+    var offR = darkEff ? 14 : 239, offG = darkEff ? 10 : 220, offB = darkEff ? 11 : 214;
     var ox = Math.cos(t * 0.45) * 42, oy = Math.sin(t * 0.45) * 42;
     var age = t - pointer.at;
     var rippleOn = age >= 0 && age < 3;
@@ -766,7 +767,7 @@
       saveFailed = false;
     } catch (e) { saveFailed = true; }
     var meta = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (meta) meta.setAttribute("content", m === "dark" ? "#000000" : "#EDE9DF");
+    if (meta) meta.setAttribute("content", m === "dark" ? "#0E0A0B" : "#EFDCD6");
     render();
   }
 
@@ -780,7 +781,7 @@
     var H = Math.max(16, Math.ceil(innerHeight / CELL));
     wipe.width = W; wipe.height = H;
     var goesDark = next === "dark";
-    var cover = goesDark ? "#000000" : "#EDE9DF";
+    var cover = goesDark ? "#0E0A0B" : "#EFDCD6";
     var TH = new Float32Array(W * H);
     for (var q = 0; q < TH.length; q++) TH[q] = Math.random();
     var DUR = 520, start = null, flipped = false;

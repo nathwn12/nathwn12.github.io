@@ -5,39 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex" />
 <meta name="description" content="AI Forward Engineer portfolio. Event horizon." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-weight='900' font-size='18' fill='%23F2EFE9' text-anchor='middle'%3EN%3C/text%3E%3Crect x='22' y='20' width='6' height='6' fill='%23FFB37A'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E0A0B'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-weight='900' font-size='18' fill='%23F3E3E0' text-anchor='middle'%3EN%3C/text%3E%3Crect x='22' y='20' width='6' height='6' fill='%23F9726E'/%3E%3C/svg%3E" />
 <title>NL — AI Forward Engineer</title>
 <style>
   @font-face { font-family:"Archivo"; font-weight:100 900; font-stretch:62% 125%; font-display:swap; src:url("/fonts/archivo-latin-var.woff2") format("woff2"); }
   @font-face { font-family:"Source Serif 4"; font-weight:200 900; font-display:swap; src:url("/fonts/source-serif-4-latin-var.woff2") format("woff2"); }
   @font-face { font-family:"JetBrains Mono"; font-weight:100 800; font-display:swap; src:url("/fonts/jetbrains-mono-latin-var.woff2") format("woff2"); }
   :root {
-    --ground:#000; --ink:#F2EFE9; --muted:#B8B2A7; --signal:#FFB37A; --measure:#7FB8E8;
-    --rule:#59595F; --strong:#8A8A91; --bw:2px solid var(--ink); --bw3:3px solid var(--ink);
+    --ground:#0E0A0B; --ink:#F3E3E0; --muted:#B99FA3; --signal:#F9726E; --measure:#D96A5A;
+    --rule:#B37874; --strong:#B99FA3; --bw:2px solid var(--ink); --bw3:3px solid var(--ink);
     --disp:"Archivo",sans-serif; --serif:"Source Serif 4",serif; --mono:"JetBrains Mono",monospace;
   }
   * { box-sizing:border-box; border-radius:0 !important; }
   html { color-scheme:dark; scrollbar-gutter:stable; scroll-behavior:smooth; scroll-padding-block-start:76px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
   body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--serif); font-size:1.0625rem; line-height:1.5; -webkit-font-smoothing:antialiased; }
-  ::selection { background:var(--signal); color:#000; }
+  ::selection { background:var(--signal); color:#221619; }
   a { color:inherit; }
-  a:hover { background:var(--ink); color:#000; }
+  a:hover { background:var(--ink); color:#0E0A0B; }
   a:focus-visible, button:focus-visible { outline:3px solid var(--signal); outline-offset:2px; }
   .mono { font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; }
   .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   #progress { position:fixed; inset-block-start:0; inset-inline-start:0; z-index:60; inline-size:100%; block-size:4px; background:var(--signal); transform:scaleX(0); transform-origin:0 50%; }
   .topbar { position:sticky; top:4px; z-index:50; display:flex; align-items:stretch; background:var(--ground); border-block-end:var(--bw3); }
   .brand { display:flex; align-items:center; padding:10px 20px; border-inline-end:var(--bw); font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:1.75rem; line-height:1; text-decoration:none; }
-  .brand:hover { background:var(--ink); color:#000; }
+  .brand:hover { background:var(--ink); color:#0E0A0B; }
   .brand i { font-style:normal; color:var(--signal); }
-  .brand:hover i { color:#000; }
+  .brand:hover i { color:#0E0A0B; }
   nav.chapters { display:flex; flex:1; min-width:0; }
   nav.chapters a { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:14px 8px; border-inline-start:1px solid var(--strong); text-decoration:none; font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; text-align:center; }
   nav.chapters a b { color:var(--signal); font-weight:600; }
-  nav.chapters a:hover b { color:#000; }
-  nav.chapters a[aria-current="true"] { background:var(--signal); color:#000; }
-  nav.chapters a[aria-current="true"] b { color:#000; }
+  nav.chapters a:hover b { color:#0E0A0B; }
+  nav.chapters a[aria-current="true"] { background:var(--signal); color:#221619; }
+  nav.chapters a[aria-current="true"] b { color:#221619; }
   .hero-strip { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; padding:10px 20px; border-block-end:1px solid var(--strong); color:var(--signal); }
   .hero-pic { display:block; }
   .hero-img { display:block; inline-size:100%; block-size:52svh; object-fit:cover; object-position:center 38%; border-block-end:var(--bw3); }
@@ -106,13 +106,13 @@
   .feat > a:last-child { border-inline-end:0; }
   .feat h3 { margin:0 0 6px; font-family:var(--disp); font-stretch:125%; font-weight:900; font-size:1.55rem; text-transform:uppercase; letter-spacing:-.01em; }
   .feat .dl { font-family:var(--mono); font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; color:var(--signal); margin:0 0 14px; }
-  .feat > a:hover .dl { color:#000; }
+  .feat > a:hover .dl { color:#0E0A0B; }
   .feat p { margin:0; color:var(--muted); }
-  .feat > a:hover p { color:#000; }
+  .feat > a:hover p { color:#0E0A0B; }
   .idxrow { display:flex; justify-content:space-between; gap:20px; padding:12px 20px; border-block-end:1px solid var(--strong); text-decoration:none; }
   .idxrow .n { font-family:var(--disp); font-stretch:125%; font-weight:700; text-transform:uppercase; min-width:0; overflow-wrap:anywhere; }
   .idxrow .m { font-family:var(--mono); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); text-align:end; overflow-wrap:anywhere; }
-  .idxrow:hover .m { color:#000; }
+  .idxrow:hover .m { color:#0E0A0B; }
   .method-prose { margin:0; padding:24px 20px; max-width:68ch; font-size:1.2rem; border-block-end:1px solid var(--strong); }
   .specrow { display:grid; grid-template-columns:240px 1fr; border-block-end:1px solid var(--strong); }
   .specrow .k { padding:16px 20px; border-inline-end:1px solid var(--strong); font-family:var(--disp); font-stretch:125%; font-weight:800; font-size:1.15rem; text-transform:uppercase; }
