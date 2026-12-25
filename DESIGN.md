@@ -74,7 +74,9 @@ One scale, 4px unit: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 128 / 192.
 
 - Nav height is one token (`--nav-h: 46px`); the topbar is pinned to it and
   `html` carries the single `scroll-padding-block-start` offset.
-- Hero canvas keeps a CSS `aspect-ratio` lock (5/4 desktop, 16/10 ≤899px);
-  JS derives height from width only, so resize cannot feedback-loop.
+- Hero plate stretches to the hero row height and the canvas flex-fills it
+  (caption pinned to the row bottom), so no void opens under the figure.
+  ≤899px the canvas stays aspect-locked 16/10 and JS derives height from
+  width only, so resize cannot feedback-loop. Buffer capped at W≤220, H≤360.
 - Breakpoints: 899px (hero stacks, aspect changes), 699px (rows single-flow),
   420px (brand year hides, nav compacts).
