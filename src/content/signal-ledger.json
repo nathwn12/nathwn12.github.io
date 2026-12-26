@@ -31,8 +31,8 @@
       "sourceDate": "2026-12-26",
       "period": "annual through 2026-12-26",
       "status": "fresh",
-      "value": 4439,
-      "rendered": "4,439"
+      "value": 4445,
+      "rendered": "4,445"
     },
     {
       "id": "github.contributions",
@@ -44,8 +44,8 @@
       "sourceDate": "2026-12-26",
       "period": "annual through 2026-12-26",
       "status": "fresh",
-      "value": 7624,
-      "rendered": "7,624"
+      "value": 7512,
+      "rendered": "7,512"
     },
     {
       "id": "github.pullRequests",
