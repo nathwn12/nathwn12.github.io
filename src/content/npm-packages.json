@@ -9,7 +9,7 @@
   "@nathwn12/janua",
   "rea-shim",
   "oc-title",
-  "oc-discord-rpc",
   "oc-phone-link",
+  "oc-discord-rpc",
   "oc-plugin-view"
 ]
