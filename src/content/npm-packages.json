@@ -8,8 +8,8 @@
   "gladius-mcp",
   "@nathwn12/janua",
   "rea-shim",
-  "oc-title",
   "oc-phone-link",
+  "oc-title",
   "oc-discord-rpc",
   "oc-plugin-view"
 ]

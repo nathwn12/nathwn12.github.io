@@ -1,74 +1,74 @@
 {
   "source": "npm download-count API and GitHub GraphQL, measured by scripts/open-source-stats.mjs",
-  "generatedAt": "2026-12-27T03:55:54.272Z",
-  "snapshotDate": "2026-12-25",
-  "npmMonth": 43727,
-  "npmAllTime": 84880,
+  "generatedAt": "2026-12-27T12:33:09.749Z",
+  "snapshotDate": "2026-12-26",
+  "npmMonth": 42059,
+  "npmAllTime": 85425,
   "packages": [
     {
       "name": "oc-flight-deck",
-      "month": 5191,
-      "allTime": 15073
+      "month": 5004,
+      "allTime": 15079
     },
     {
       "name": "@nathwn12/oc-bifrost",
-      "month": 3078,
-      "allTime": 9904
+      "month": 2939,
+      "allTime": 9943
     },
     {
       "name": "hand-mcp",
-      "month": 6799,
-      "allTime": 8338
+      "month": 6625,
+      "allTime": 8396
     },
     {
       "name": "puppet-mcp",
-      "month": 2904,
-      "allTime": 8135
+      "month": 2747,
+      "allTime": 8217
     },
     {
       "name": "oc-talk",
-      "month": 3648,
-      "allTime": 7645
+      "month": 3394,
+      "allTime": 7675
     },
     {
       "name": "oc-harness-setup",
-      "month": 2118,
-      "allTime": 6013
+      "month": 1979,
+      "allTime": 6039
     },
     {
       "name": "gladius-mcp",
-      "month": 1840,
-      "allTime": 5744
+      "month": 1666,
+      "allTime": 5752
     },
     {
       "name": "@nathwn12/janua",
-      "month": 2778,
-      "allTime": 5471
+      "month": 2646,
+      "allTime": 5502
     },
     {
       "name": "rea-shim",
-      "month": 2914,
-      "allTime": 5341
-    },
-    {
-      "name": "oc-title",
-      "month": 3568,
-      "allTime": 3568
+      "month": 2808,
+      "allTime": 5354
     },
     {
       "name": "oc-phone-link",
-      "month": 3515,
-      "allTime": 3515
+      "month": 3755,
+      "allTime": 3755
+    },
+    {
+      "name": "oc-title",
+      "month": 3297,
+      "allTime": 3574
     },
     {
       "name": "oc-discord-rpc",
-      "month": 3510,
-      "allTime": 3510
+      "month": 3513,
+      "allTime": 3513
     },
     {
       "name": "oc-plugin-view",
-      "month": 1864,
-      "allTime": 2623
+      "month": 1686,
+      "allTime": 2626
     }
   ],
   "github": {
