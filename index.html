@@ -366,6 +366,45 @@ details li{margin-block:6px}
 .next+.next{padding-block-start:0}
 @media(max-width:899px){.paygrid{grid-template-columns:1fr}}
 @media(forced-colors:active){.feat>article,.counters>*,.paygrid>article{border:1px solid CanvasText}#work>.mod-head,#oss>.mod-head{position:static}}
+
+  .hero-copy { padding:clamp(24px,4vw,76px); justify-content:center; }
+  .hero-kicker { color:var(--accent); align-items:center; gap:12px; }
+  .hero-kicker::before, .mod-head .idx::before, .plate-bar::before {
+    content:""; display:inline-block; flex:none; width:16px; height:16px;
+    background:currentColor;
+    clip-path:polygon(25% 0,75% 0,75% 25%,100% 25%,100% 75%,75% 75%,75% 100%,25% 100%,25% 75%,0 75%,0 25%,25% 25%,25% 50%,25% 75%,75% 75%,75% 25%,25% 25%);
+  }
+  .hero-name { font-size:clamp(3.6rem,8.4vw,10rem); letter-spacing:-.055em; line-height:.91; }
+  .hero-name em { display:block; color:var(--accent); }
+  .hero-lede { align-self:start; margin-top:32px; line-height:1.12; letter-spacing:-.025em; }
+  .hero-body { color:var(--ink-soft); margin-top:12px; }
+  .hero-cells { margin-top:26px; border-top:1px solid var(--line); font-size:.96rem; }
+  .hero-cells > * + * { padding-inline-start:0; }
+  .hero-cta { gap:8px; margin-top:4px; }
+  .hero-cta a { border:1px solid var(--line-strong); padding:12px 16px; }
+  .hero-cta a:first-child { background:var(--ink); color:var(--paper); }
+  .hero-cta a:hover { background:var(--accent); color:var(--paper); }
+  .hero-foot { color:var(--ink-soft); text-decoration:none; }
+  .plate { background:#0E0A0B; color:#F3E3E0; }
+  .plate-bar { padding:15px 20px; color:#F9726E; border-color:#46343B; }
+  .mod-head .idx { gap:10px; color:var(--accent); }
+  .cold { background:var(--ink); color:var(--paper); }
+  .cold .note { color:inherit; }
+  .cold > section { padding:clamp(24px,3vw,56px); }
+  .cold h2 { font-size:clamp(1.4rem,2vw,2rem); letter-spacing:-.03em; }
+  .arr, .figrow b, .counters .fig, .email { color:var(--accent); }
+  #contact .dither-strip { height:clamp(42px,7vw,112px); mask-image:linear-gradient(165deg,transparent 35%,black); }
+  @media(max-width:699px) {
+    .hero-copy { padding:26px 18px 20px; }
+    .hero-name { font-size:clamp(3rem,15vw,6rem); }
+    .hero-cells { grid-template-columns:1fr 1fr; gap:10px; margin:18px 0; padding-top:12px; }
+    .hero-cells > * { padding:0; }
+    .hero-cells > :last-child { grid-column:1/-1; }
+    .hero-cta a { padding-inline:10px; }
+    .hero-foot { display:none; }
+    .hero-lede { margin-top:20px; }
+    .hero-kicker { font-size:.63rem; }
+  }
 </style>
 <script>try{var __t=localStorage.getItem("nl-theme");if(__t==="light"||__t==="dark")document.documentElement.dataset.theme=__t;}catch(e){}</script>
 </head>
@@ -388,10 +427,10 @@ details li{margin-block:6px}
 
   <div class="hero">
     <div class="hero-copy">
-      <p class="hero-kicker mono"><span>Portfolio / Record</span><span>2023 — 2026</span><span>Fig. 01</span></p>
+      <p class="hero-kicker mono"><span>AI Forward Engineer</span><span>2023 — 2026</span></p>
       <h1 class="hero-name">Nathaniel <em>Ladero</em></h1>
       <p class="hero-lede">Agentic systems that hold up in the real world.</p>
-      <p class="hero-body">AI Forward Engineer — daily AI engineering since 2023 (3+ yrs); proof since Sep 2026.</p>
+      <p class="hero-body">I build tools for AI agents and backend systems for payments, cash management and access control.</p>
       <div class="hero-cells">
         <p><span class="mono">Role</span><br />AI Forward Engineer</p>
         <p><span class="mono">Base</span><br />Philippines · Remote</p>
@@ -402,16 +441,16 @@ details li{margin-block:6px}
         <a href="/Nathaniel-Nikolai-Ladero-CV.pdf">CV</a>
         <a href="https://github.com/nathwn12">GitHub</a>
       </nav>
-      <p class="hero-foot mono"><span>Scroll — the record</span><span>01 Work ↓</span></p>
+      <a class="hero-foot mono" href="#work">01 / Explore my work ↓</a>
     </div>
     <figure class="plate" aria-labelledby="plate-caption">
       <canvas id="dither" width="160" height="120" aria-hidden="true"></canvas>
       <figcaption class="plate-bar">
-        <span class="mono" id="plate-caption">Fig. 01 — Live dither · move your pointer</span>
+        <span class="mono" id="plate-caption">Fig. 01 — Event horizon / Bayer 4×4</span>
       </figcaption>
     </figure>
   </div>
-  <p class="vh">Decorative figure: a slowly shifting field of cream pixels on black, drawn with ordered Bayer dithering. It carries no information.</p>
+  <p class="vh">Decorative figure: a pixelated event horizon, drawn with ordered Bayer dithering. It carries no information.</p>
 
   <div class="cold">
     <section aria-labelledby="cold-systems">
@@ -683,6 +722,24 @@ details li{margin-block:6px}
   buildTexture();
   var pointer = { x: -999, y: -999, at: -99 };
   var W = 0, H = 0, img = null;
+  var field;
+  function buildHorizon() {
+    field = new Float32Array(W * H);
+    var scale = Math.min(W, H) * .255;
+    for (var y = 0; y < H; y++) {
+      for (var x = 0; x < W; x++) {
+        var u = (x - W / 2) / scale, v = (y - H / 2) / scale;
+        var r = Math.hypot(u, v);
+        var plane = v + u * .29;
+        var arc = Math.abs(r - 1);
+        var halo = Math.exp(-arc * 3) * .48 + Math.exp(-arc * 28);
+        var disk = Math.abs(plane - .17 - .13 * Math.cos(u * 1.7));
+        var stream = Math.exp(-disk * 7) * 1.6 / (1 + .22 * u * u);
+        var bands = .5 + .5 * Math.cos(26 * r + 3 * plane);
+        field[y * W + x] = stream + (r < .94 ? 0 : halo + bands * .34 * Math.exp(-arc * 1.7));
+      }
+    }
+  }
   function size() {
     var r = canvas.getBoundingClientRect();
     if (!r.width) return;
@@ -699,13 +756,10 @@ details li{margin-block:6px}
     H = Math.max(30, Math.min(360, Math.round(W * dispH / r.width)));
     canvas.width = W; canvas.height = H;
     img = ctx.createImageData(W, H);
+    buildHorizon();
   }
   function frame(t) {
     var d = img.data;
-    var th = document.documentElement.dataset.theme;
-    var darkEff = th === "dark" || (!th && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    var onR = darkEff ? 243 : 34, onG = darkEff ? 227 : 22, onB = darkEff ? 224 : 25;
-    var offR = darkEff ? 14 : 239, offG = darkEff ? 10 : 220, offB = darkEff ? 11 : 214;
     var ox = Math.cos(t * 0.45) * 42, oy = Math.sin(t * 0.45) * 42;
     var age = t - pointer.at;
     var rippleOn = age >= 0 && age < 3;
@@ -718,16 +772,19 @@ details li{margin-block:6px}
         var warp = WARP[ty * TEX_SIZE + tx] - 0.5;
         var sx = tx + Math.round(warp * 30);
         sx = ((sx % TEX_SIZE) + TEX_SIZE) % TEX_SIZE;
-        var v = TEX[ty * TEX_SIZE + sx];
+        var v = field[y * W + x] * (.48 + TEX[ty * TEX_SIZE + sx]);
         if (rippleOn) {
           var dx = x - pointer.x, dy = y - pointer.y;
           var dist = Math.sqrt(dx * dx + dy * dy);
           v += Math.sin(dist * 0.32 - age * 7) * Math.exp(-dist * 0.045) * Math.exp(-age * 1.1) * 0.55;
         }
         var th = (BAYER[(y % 4) * 4 + (x % 4)] + 0.5) / 16;
-        var on = v > th;
         var i = (y * W + x) * 4;
-        d[i] = on ? onR : offR; d[i + 1] = on ? onG : offG; d[i + 2] = on ? onB : offB; d[i + 3] = 255;
+        var bright = v > .56 + th * .56;
+        d[i] = bright ? 243 : v > th ? 249 : 14;
+        d[i + 1] = bright ? 227 : v > th ? 114 : 10;
+        d[i + 2] = bright ? 224 : v > th ? 110 : 11;
+        d[i + 3] = 255;
       }
     }
     ctx.putImageData(img, 0, 0);

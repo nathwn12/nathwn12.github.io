@@ -30,8 +30,7 @@ spacing:
 # Paper Mono — Editorial Dither
 
 One static page (`index.html`, no build step at view time). Skinplate in
-light, void in dark — the nathwn colour tokens (skinplate / void plates) sampled from the profile portrait. One ground per theme: `--band-bg` equals `--paper`
-in both themes, so no section ever tints differently from the page.
+light, void in dark — the nathwn colour tokens (skinplate / void plates) sampled from the profile portrait. The chapters share the page ground. The summary strip reverses ink and paper, and the horizon stays on void in both themes.
 
 ## Rules
 
@@ -41,8 +40,8 @@ in both themes, so no section ever tints differently from the page.
   separate chapters only.
 - **Serif display + mono metadata.** Source Serif 4 carries voice;
   JetBrains Mono carries labels (uppercase, wide tracking, tabular feel).
-- **Live dither, client-side only.** The hero field is Canvas 2D seeded
-  value-noise, re-randomized per load, pointer-reactive, capped near 30fps.
+- **Live dither, client-side only.** The hero uses a precomputed event horizon
+  with a seeded noise texture, pointer-reactive, capped near 30fps.
   No video, no pause button. It pauses internally offscreen, when the tab
   hides, under reduced-motion, or on reduced-data.
 - **Two-state theme.** The button toggles Light/Dark only. Auto

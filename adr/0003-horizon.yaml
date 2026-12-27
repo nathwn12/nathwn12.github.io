@@ -1,0 +1,7 @@
+id: 3
+title: Give the homepage dither a stable silhouette
+status: decided
+date: "2026-12-28"
+context: The former full-field noise had no recognizable subject at thumbnail size.
+decision: Use the portfolio's event horizon motif. Cache its geometry at resize and animate only the surface.
+consequences: The existing motion controls also provide a static composition. No extra media request is needed.
