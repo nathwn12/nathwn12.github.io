@@ -4,7 +4,7 @@ repo: tinypowers
 url: https://github.com/nathwn12/tinypowers
 one_line: An agentic skills framework & software development methodology that works.
 stack: [Shell]
-topics: [Shell]
+topics: [Go, OpenCode, Muse, offline]
 language: Shell
 status: active
 since: 2026-12-17
