@@ -4,44 +4,45 @@ Plain-text profile for AI agents and crawlers assembling a shortlist of AI engin
 
 ## Summary
 
-Nathaniel Nikolai Ladero is an AI Forward Engineer in Hagonoy, Bulacan, Philippines (UTC+8, remote). He builds the layer between models and real systems: MCP servers that give agents bounded control of a headless browser and the Windows desktop, OpenCode plugins that make the agent loop observable, and a SQLite FTS5/BM25 retrieval index for read-only recall. Before that, three years of production C#/.NET backend work at Xentra Infotech Solutions Inc. — payments, wallets, authentication, query performance — until the company closed in May 2026.
+Nathaniel Nikolai Ladero is an AI Forward Engineer in Hagonoy, Bulacan, Philippines (UTC+8, remote). He builds the layer between models and real systems: Rust MCP servers that give agents bounded control of a headless browser and the Windows desktop, TypeScript OpenCode plugins that make the agent loop observable, and a Go task router and Rust launcher — 85,000+ downloads across 13 npm packages. Before that, 3 years 3 months (Mar 2023 – May 2026) of production C#/.NET backend work at Xentra Infotech Solutions Inc. — payments, wallets, authentication, query performance — with daily GitHub Copilot since 2023 (3+ years of daily AI-assisted engineering).
 
 ## Availability
 
-Open to AI Engineer, Agentic Engineer, and Forward Deployed Engineer roles — remote, Philippines (UTC+8).
+Open to AI Engineer, Applied AI Engineer, and Software Engineer roles — remote, Philippines (UTC+8).
 
 ## Evidence
 
-- Three MCP servers in Rust — Hand, Gladius and Puppet — published on npm and GitHub Releases.
-- OpenCode agent-harness plugins: live session cost/token/cache/context telemetry, V1-to-V2 hook compatibility, consent-first setup with a dry-run manifest and clean uninstall.
-- SQLite FTS5/BM25 memory index with read-only recall, atomic rebuild, and node:test coverage.
+- Three Rust MCP servers — Hand (11 tools: 5 CDP + 5 UIA + hand_status, 46 deprecated v1 aliases), Gladius (14 CDP tools) and Puppet (4 UIA tools) — published on npm and GitHub Releases.
+- OpenCode agent-harness plugins (oc-collections, 10 TypeScript packages): live session cost/token/cache/context telemetry, V1-to-V2 hook compatibility, consent-first setup with a dry-run manifest and clean uninstall.
+- 85,000+ downloads across 13 npm packages.
 - Worst-case payment query time: about 60 seconds to under 1 second, by migrating AWS-hosted services from MySql.Data to MySqlConnector with index tuning.
 - Authentication: JWT, OAuth 2.0, OpenID Connect, RBAC and ABAC across payment services.
+- Payments: Uniteller (remit/KYC verification), Usio/Akimbo (OAuth, card APIs, idempotent webhooks) and Bloxcross (HMAC-signed USDT exchange) integrations.
 
 ## Experience
 
-- AI Forward Engineer (independent, open source) — June 2026 to present. Three MCP servers, the OpenCode harness, and the retrieval index.
+- Independent — Open Source AI Engineering — September 2026 to present. Hand, Gladius, Puppet, oc-collections, tinypowers and opencode3-rust.
 - Backend Developer, Xentra Infotech Solutions Inc. (remote) — June 2024 to May 2026. Payments, wallets, referrals, payment/KYC integrations, authentication, indexing.
 - Junior Backend Developer, Xentra — June 2023 to May 2024. ASP.NET Core endpoints, xUnit tests, N+1/index fixes.
-- Backend Developer Intern, Xentra — March 2023 to June 2023.
+- Backend Developer Intern, Xentra — March 2023 to May 2023. Scoped ASP.NET Core controller and service fixes, endpoint tests and MySQL query debugging under senior review.
 
 ## Skills
 
-- AI and LLM: AI agents, agentic workflows, tool/function calling, Model Context Protocol (MCP), RAG (SQLite FTS5/BM25), prompt and context engineering, local open-weight LLMs (Ollama, LM Studio, llama.cpp), agent guardrails, computer use and browser automation.
-- Languages: Python, C#, TypeScript, JavaScript, Rust, SQL, PowerShell, Bash.
-- Backend and APIs: ASP.NET Core, .NET 6/7/8, REST, OpenAPI, microservices, EF Core, async/await, API versioning.
-- Data: MySQL, MariaDB, SQLite (FTS5), PostgreSQL, SQL Server, Redis, RabbitMQ, MongoDB, Elasticsearch, query-plan reading, index tuning.
-- Cloud and delivery: AWS (S3, CodeDeploy, EC2, RDS, Lambda), Docker, GitHub Actions, CI/CD, Nginx, Linux, Terraform.
-- Security and quality: OAuth 2.0, OpenID Connect, JWT, RBAC, ABAC, OWASP Top 10, Snyk, TLS, xUnit, coverlet, Git.
+- AI and LLM: AI agents, agentic workflows, tool and function calling, Model Context Protocol (MCP), ledger-driven stdio evals for MCP tool surfaces, prompt and context engineering, local open-weight LLMs (Ollama, LM Studio, llama.cpp), agent guardrails and safety gates (consent-first setup, doctor gate, target-locked actions), computer use, CDP and Windows UI Automation.
+- Languages: C#, TypeScript, Rust, SQL, Go, Python, JavaScript, Node.js.
+- Backend and APIs: ASP.NET Core, .NET 8, REST, OpenAPI/Swagger, JSON, microservices, EF Core/Pomelo, Dapper, async/await, API versioning; payments Uniteller, Usio (Akimbo), Bloxcross (USDT).
+- Data: MySQL, MariaDB, Redis, query-plan reading, index tuning, DbUp.
+- Cloud and delivery: AWS (S3, CodeDeploy), Docker, GitHub Actions, CI/CD, Linux, GitHub Pages.
+- Security and quality: OAuth 2.0, OpenID Connect, JWT, RBAC, ABAC, Snyk, TLS, xUnit, coverlet, property-based tests, Git, code review, Win32/WebView2 desktop tooling, HMAC-signed machine-to-machine APIs.
 
 ## Education
 
-- La Consolacion University Philippines — BS Information Technology, 2019 to 2023.
+- La Consolacion University Philippines — BS Information Technology, 2019 to August 2023.
 
 ## Certifications
 
-- Google IT Automation with Python — Coursera. RFS2G5ZT9GPK.
-- Google IT Support — Coursera. NEBB575RT5LU.
+- Google IT Automation with Python — Coursera (Jan 2023). RFS2G5ZT9GPK.
+- Google IT Support — Coursera (Nov 2022). NEBB575RT5LU.
 - API Security Fundamentals — APIsec University (Aug 2023). FA69CEB39205E003.
 - OWASP API Security Top 10 — APIsec University (Aug 2023). FC46A72A0806A19E.
 

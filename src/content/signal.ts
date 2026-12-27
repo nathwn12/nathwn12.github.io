@@ -36,9 +36,8 @@ const month = monthRow && monthRow.value !== null ? monthRow.value : null;
 const commits = githubFigure(stats, "commits");
 const contributions = githubFigure(stats, "contributions");
 const pullRequests = githubFigure(stats, "pullRequests");
-if (commits === null || contributions === null || pullRequests === null) {
-  throw new Error("content/signal.ts: the committed GitHub figures are incomplete");
-}
+// GitHub contribution/commit totals are not published from the CV; committed
+// stats omit them and the page renders them as unavailable rather than as fact.
 
 const cells = activityCells(stats);
 const snapshotDate = downloads.snapshotDate;

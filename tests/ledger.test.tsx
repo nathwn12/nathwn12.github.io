@@ -18,6 +18,13 @@ import { coldRead, coordinates, ossCoordinate } from "../src/content/coordinates
 
 const root = resolve(import.meta.dirname, "..");
 const read = (rel: string) => readFileSync(resolve(root, rel), "utf8");
+const escapeHtml = (text: string) =>
+  text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;");
 
 const html = renderToStaticMarkup(createElement(LedgerPage));
 const indexHtml = read("index.html");
@@ -218,7 +225,7 @@ describe("the content survives the strip", () => {
     expect(work).not.toContain("40 MCP tools");
   });
 
-  test("Work carries the commit record; the npm evidence stays in Open Source", () => {
+  test("Work carries the tenure record; the npm evidence stays in Open Source", () => {
     const work = html.slice(html.indexOf('id="work"'), html.indexOf('id="oss"'));
     const lifetime = [
       signal.allTime.toLocaleString("en-US"),
@@ -228,7 +235,11 @@ describe("the content survives the strip", () => {
       expect(work).not.toContain(figure);
     }
     expect(work).not.toContain('class="spark');
-    expect(work).toContain(figures.commits!);
+    expect(figures.commits).toBeNull();
+    expect(figures.repositories).toBeNull();
+    expect(work).not.toContain("commits");
+    expect(work).toContain(figures.tenure!);
+    expect(work).toContain("3 yrs 3 mos");
 
     const oss = html.slice(html.indexOf('id="oss"'), html.indexOf('id="method"'));
     for (const figure of lifetime) {
@@ -266,8 +277,8 @@ describe("the content survives the strip", () => {
     expect(anchors).toHaveLength(featuredRows.length);
     for (const row of featuredRows) {
       const anchor = anchors.find((part) => part.includes(row.name)) ?? "";
-      expect(anchor).toContain(row.claim);
-      expect(anchor).toContain(row.detail);
+      expect(anchor).toContain(escapeHtml(row.claim));
+      expect(anchor).toContain(escapeHtml(row.detail));
       expect(anchor).toContain(row.tech[0]!);
       expect(anchor).toContain(row.language);
       expect(anchor).not.toContain("aria-label=");
@@ -279,7 +290,7 @@ describe("the content survives the strip", () => {
       expect(entry).toContain(
         `<a href="${row.url}" target="_blank" rel="noreferrer">${row.name}</a>`,
       );
-      expect(entry).toContain(` · ${row.claim}`);
+      expect(entry).toContain(` · ${escapeHtml(row.claim)}`);
       expect(entry).toContain(`<span class="index-meta">${metaOf(row)}</span>`);
     }
   });
@@ -298,12 +309,14 @@ describe("the content survives the strip", () => {
   });
 
   test("the proof figures survive the stream composition", () => {
-    expect(html).toContain("−98%");
+    expect(html).not.toContain("−98%");
     expect(html).not.toContain("−40%+");
-    expect(html).toContain("−40%");
+    expect(html).toContain("-40%+");
     expect(html).toContain("over 40%");
-    expect(figures.commits).toBe("1,182");
-    expect(html).toContain(figures.commits!);
+    expect(html).toContain("60 s → under 1 second");
+    expect(figures.commits).toBeNull();
+    expect(figures.tenure).toBe("3 yrs 3 mos");
+    expect(html).toContain(figures.tenure!);
   });
 
   test("Work stream rows carry date, stamp, name, outcome and texture", () => {
@@ -407,8 +420,8 @@ describe("the content survives the strip", () => {
 
   test("the og card is the shipped dither hero capture", () => {
     expect(indexHtml).not.toContain("singularity.png");
-    expect(indexHtml).toContain("og-image-2026-12-22-dither.png");
-    expect(existsSync(resolve(root, "public/og-image-2026-12-22-dither.png"))).toBe(true);
+    expect(indexHtml).toContain("og-image-2026-12-28-dither.png");
+    expect(existsSync(resolve(root, "public/og-image-2026-12-28-dither.png"))).toBe(true);
   });
 });
 
@@ -593,8 +606,14 @@ describe("the corrected record", () => {
     expect(proposition!).toContain("Hire a backend engineer who ships");
     expect(proposition!).toContain("payments, cash management, and access control");
     expect(proposition!).toContain("C#/.NET");
-    expect(standfirst).toContain(figures.commits!);
-    expect(standfirst).toContain(figures.repositories!);
+    expect(figures.commits).toBeNull();
+    expect(figures.repositories).toBeNull();
+    expect(standfirst).toContain("3 years 3 months production backend at Xentra (Mar 2023-May 2026)");
+    expect(standfirst).toContain("13 npm packages");
+    expect(standfirst).toContain("60 seconds");
+    expect(standfirst).toContain("under one second");
+    expect(standfirst).not.toMatch(/\bcommits?\b/i);
+    expect(standfirst).not.toContain("1,182");
     for (const banned of [
       "40,000+", "nearly a year", "retrieval index", "three MCP servers",
     ]) {
@@ -623,13 +642,14 @@ describe("the corrected record", () => {
     expect(html).toContain("high or critical Snyk findings");
   });
 
-  test("Open Source speaks in the first person and names its rows", () => {
+  test("Open Source speaks in its own words and names its rows", () => {
+    expect(workShelfIntro).toContain("The public repositories are the argument.");
     expect(workShelfIntro).toContain("each in its own words");
     expect(workShelfIntro).not.toContain("one line each");
     expect(workShelfIntro).not.toContain("case notes");
     expect(html).toContain(workShelfIntro);
     expect(html).not.toContain("his own harness");
-    expect(html).toContain("my own harness");
+    expect(html).not.toContain("my own harness");
     expect(html).not.toContain("opencode-harness");
   });
 
@@ -673,7 +693,7 @@ describe("the data layer", () => {
 describe("the Work consequence", () => {
   test("the headline is parsed from the newest outcome, not retyped", () => {
     expect(experience[0]!.outcome).toContain(
-      "from about 60 seconds to under one second",
+      "from about 60 seconds (timeout) to under one second",
     );
     expect(consequenceHeadline).toBe("60 seconds → under 1 second");
   });
@@ -690,17 +710,19 @@ describe("the Work consequence", () => {
     );
     for (const part of [
       formerRoleLine,
+      "3 years 3 months production backend (Mar 2023-May 2026)",
       "payments, cash management, and access control",
-      `a team of ${teamWord(teamLine)}`,
       "C#/.NET", "EF Core", "Dapper", "Redis",
     ]) {
       expect(consequenceLede).toContain(part);
     }
-    expect(teamLine).toContain(`Team of ${teamWord(teamLine)}`);
+    expect(teamLine).toBe("");
+    expect(teamWord(teamLine)).toBeNull();
+    expect(teamSize(teamLine)).toBeNull();
+    expect(consequenceLede).not.toContain("team");
     expect(consequenceLede.endsWith(".")).toBe(true);
     expect(workFacts).toEqual([
-      `team ${teamSize(teamLine)}`,
-      "tenure 3 yrs 2 mos",
+      "tenure 3 yrs 3 mos",
       "systems 3",
     ]);
     expect(work).toContain(`<div class="facts-line">${workFacts.join(" · ")}</div>`);
@@ -708,22 +730,22 @@ describe("the Work consequence", () => {
       work.indexOf('class="facts-line"'),
     );
     expect(work.match(/class="stream-row" data-closing="true"/g) ?? []).toHaveLength(1);
-    expect(work).toContain("MAR 2023 – JUN 2023");
+    expect(work).toContain("MAR 2023 – MAY 2023");
     expect(work).toContain("Scoped ASP.NET Core and MySQL fixes");
   });
 
-  test("the stated team size equals the sum of the role breakdown", () => {
-    const counts = [...teamLine.matchAll(/(\d+)\s+[A-Za-z]+/g)].map((match) =>
-      Number(match[1]),
-    );
-    const sum = counts.reduce((total, count) => total + count, 0);
-    expect(Number(teamSize(teamLine))).toBe(sum);
+  test("no team size is published without a source", () => {
+    expect(teamLine).toBe("");
+    expect(teamWord(teamLine)).toBeNull();
+    expect(teamSize(teamLine)).toBeNull();
+    expect(consequenceLede).not.toContain("team");
+    expect(workFacts.some((fact) => fact.startsWith("team"))).toBe(false);
   });
 
   test("the hero role names the work and keeps the status line", () => {
     expect(systemArea).toBe("payment and cash-management services");
-    expect(heroRoleLine).toBe("AI Forward Engineer · agentic systems");
-    expect(html).toContain(`<p class="debris-line">${heroRoleLine}</p>`);
+    expect(heroRoleLine).toBe("AI Engineer, Backend & Agentic Systems");
+    expect(html).toContain(`<p class="debris-line">${escapeHtml(heroRoleLine)}</p>`);
     expect(html).not.toContain("Backend systems, then the tools around them.");
     expect(html).toContain(statusLine);
     expect(html).toContain(`${employer.period}`);
@@ -755,8 +777,10 @@ describe("the Work disc successor", () => {
   });
 
   test("both band captions ship in the DOM, swapped by width", () => {
-    expect(workBand[0].label).toContain("commits · ");
-    expect(workBand[0].labelLong).toContain("commits recovered · ");
+    expect(workBand[0].label).toBe("production backend · Mar 2023-May 2026");
+    expect(workBand[0].labelLong).toBe(
+      "3 years 3 months production backend · Mar 2023-May 2026",
+    );
     expect(html).toContain(`class="work-caption">${workBand[0].label}</span>`);
     expect(html).toContain(`class="work-caption-long">${workBand[0].labelLong}</span>`);
     expect(css).toMatch(/\.work-caption-long \{[^}]*display:\s*none/);
@@ -1183,9 +1207,20 @@ describe("the stripped floor", () => {
   });
 
   test("the proof rows survive as stream data, not ornament", () => {
+    const rendered: Record<string, string> = {
+      "Payment query latency": spineStamp("03")!,
+      "Reads on high-traffic financial tables": spineStamp("02")!,
+      "Security findings on production deployments": workBand[1].figure!,
+      "Backend tenure": figures.tenure!,
+    };
     for (const row of proofRows) {
-      expect(html).toContain(row.figure);
+      expect(rendered[row.claim], row.claim).toBeDefined();
+      expect(html).toContain(rendered[row.claim]!);
     }
+    expect(proofRows.map((row) => row.claim).sort()).toEqual(
+      Object.keys(rendered).sort(),
+    );
+    expect(html).toContain("over 40%");
     expect(html).toContain(`<span class="disc-figure">${workBand[1].figure}</span>`);
     expect(html).toContain(`<span class="disc-label">${workBand[1].label}</span>`);
     expect(html).not.toContain('class="witness ');

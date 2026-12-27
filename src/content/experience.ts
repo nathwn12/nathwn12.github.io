@@ -9,8 +9,10 @@ export const employer = {
   period: "March 2023 to May 2026",
 };
 
-export const teamLine =
-  "Team of eleven: 3 frontend, 3 backend, 1 lead, 1 project manager, 1 business analyst, 2 QA.";
+// Site-only team-size figures are deliberately not published: the V19.5 CV
+// carries no team size, so no number is stated here. The empty string keeps
+// existing importers resolving while rendering nothing.
+export const teamLine: string = "";
 
 export const formerRoleLine =
   `Formerly a ${employer.role} at ${employer.company}`;
@@ -35,17 +37,19 @@ export const experience: ExperienceEntry[] = [
     date: "June 2024 – May 2026",
     status: "Backend Developer",
     outcome:
-      "Reduced worst-case payment-query time from about 60 seconds to under one second.",
-    metric: "98%",
+      "Cut worst-case payment latency from about 60 seconds (timeout) to under one second.",
     description:
-      "Migrated AWS-hosted services from MySql.Data to MySqlConnector and tuned indexes; worst-case query time fell from about 60 seconds to under one second.",
+      "On the high-traffic payment service, migrated AWS-hosted .NET services from MySql.Data to MySqlConnector and added composite indexes; worst-case query time fell from about 60 seconds to under one second.",
     texture:
-      "Payment traffic ran through hardened queues and background jobs. Schema migrations were applied against live tables, and CI gates held the provider change to a measured before and after rather than a leap of faith.",
+      "Scope: payments, wallets, referrals, and third-party payment/KYC integrations. Query plans showed N+1 round-trips and missing composite indexes on the high-traffic payment service; the queries were removed, composite indexes added, MySql.Data migrated to MySqlConnector, and the change verified with xUnit regression tests and before/after latency checks. Integrated Uniteller Online Remit (profile/KYC verification; send-money credit/compliance limits and preview via DB-configured endpoints), Usio/Akimbo card APIs (OAuth login, Bearer-forwarded card APIs, idempotent transaction and card-status webhooks with DB upserts) and Bloxcross (USDT-only HMAC-signed M2M: conversion estimates, deposits, DIDA inbound wallets, portfolio and webhooks). JWT, OAuth 2.0 and OpenID Connect with RBAC/ABAC guard payment services and admin tooling; production services stayed free of high or critical Snyk findings. EF Core/Pomelo ran on MariaDB/MySQL with DbUp migrations, Docker, AWS CodeDeploy/S3, versioned OpenAPI, xUnit with coverlet coverage and property-based tests, and GitHub Copilot used daily since 2023 for implementation and tests.",
     highlights: [
-      "Implemented JWT, OAuth 2.0, and OpenID Connect authentication with RBAC/ABAC authorization across payment services and admin tooling.",
-      "Kept production-bound services free of high or critical Snyk findings through dependency scanning and code review.",
+      "JWT, OAuth 2.0 and OpenID Connect authentication with RBAC/ABAC authorization for payment services and admin tooling; production services kept free of high or critical Snyk findings.",
+      "Uniteller Online Remit API integrated — profile/KYC information verification, beneficiary and send-money flows with credit/compliance limits and preview, via DB-configured third-party endpoints.",
+      "Usio (Akimbo) card platform integrated — OAuth login, Bearer-forwarded account/card APIs, and idempotent transaction and card-status webhooks with DB upserts.",
+      "Bloxcross crypto exchange integrated (USDT only) — HMAC-signed M2M API: USDT/USD conversion estimates, deposits, DIDA inbound wallets, portfolio and webhook handling.",
+      "EF Core/Pomelo on MariaDB/MySQL, DbUp migrations, Docker, AWS CodeDeploy/S3, versioned OpenAPI; xUnit endpoint tests with coverlet coverage and property-based tests; GitHub Copilot used daily for implementation and tests.",
     ],
-    tech: ["C#", "MySqlConnector", "AWS", "JWT", "OAuth 2.0", "OpenID Connect", "RBAC", "ABAC", "Snyk"],
+    tech: ["C#", "MySqlConnector", "EF Core", "Pomelo", "MariaDB", "MySQL", "DbUp", "Docker", "AWS CodeDeploy", "AWS S3", "OpenAPI", "AWS", "JWT", "OAuth 2.0", "OpenID Connect", "RBAC", "ABAC", "Snyk", "xUnit", "coverlet"],
   },
   {
     id: "02",
@@ -55,35 +59,38 @@ export const experience: ExperienceEntry[] = [
     outcome: "Cut read latency by over 40% with EF Core, Dapper, and Redis.",
     metric: "over 40%",
     description:
-      "Built ASP.NET Core endpoints for payments and cash management with EF Core and Dapper data access and Redis caching.",
+      "Built ASP.NET Core payment/cash-management endpoints with EF Core and Dapper data access and Redis caching, cutting read latency by over 40%.",
     texture:
-      "Reporting endpoints shed their repeated database round trips behind tuned indexes and a cache that could be invalidated with confidence. API versioning carried active contract changes through documented routes.",
+      "Removed N+1 queries and added indexes on the reporting endpoints, so repeated database round trips came off the read path; xUnit tests covered the change. Documented endpoints with Swagger/OpenAPI and carried API versioning through active contract changes.",
     highlights: [
-      "Removed N+1 queries and added missing indexes on reporting endpoints, cutting repeated database round trips.",
+      "Cut read latency by over 40% — ASP.NET Core payment/cash-management endpoints with EF Core, Dapper and a Redis cache.",
+      "Removed N+1 queries and added indexes; wrote xUnit tests for the endpoints.",
       "Documented endpoints with Swagger/OpenAPI and carried API versioning through active contract changes.",
     ],
-    tech: ["ASP.NET Core", "EF Core", "SQL", "Swagger/OpenAPI", "API versioning"],
+    tech: ["ASP.NET Core", "EF Core", "Dapper", "Redis", "SQL", "xUnit", "Swagger/OpenAPI", "API versioning"],
   },
   {
     id: "01",
     name: "Scoped ASP.NET Core and MySQL fixes",
-    date: "March 2023 – June 2023",
+    date: "March 2023 – May 2023",
     status: "Backend Developer Intern",
-    outcome: "Completed a four-month final-year software-development internship.",
+    outcome: "Scoped ASP.NET Core controller and service fixes under senior review.",
     description:
-      "Worked from existing controllers, services, and SQL to isolate defects in assigned modules.",
+      "Worked from existing controllers and services to isolate defects in assigned modules, with endpoint tests and MySQL query debugging under senior review.",
     texture:
       "Worked from existing controllers and services rather than a greenfield scaffold: isolate the defect, write the endpoint test, then carry the change through the team’s review workflow.",
     highlights: [
-      "Prepared small ASP.NET Core and MySQL fixes with endpoint tests.",
-      "Carried changes through the team’s Git and code-review workflow.",
+      "Scoped ASP.NET Core controller and service fixes with endpoint tests.",
+      "MySQL query debugging under senior review, carried through the team’s Git and code-review workflow.",
     ],
     tech: ["ASP.NET Core", "MySQL", "Endpoint tests", "Git"],
   },
 ];
 
-export const provenance =
-  "1,182 commits across 17 repositories from 2023 to 2026; 21 scanned repositories.";
+// Deliberately empty: the V19.5 CV publishes no commit-scan provenance, and
+// site-only figures (commits/repositories/scanned) are not rendered as fact.
+// The empty string keeps existing importers resolving while rendering nothing.
+export const provenance: string = "";
 
 const SHORT_MONTHS: Record<string, string> = {
   january: "JAN", february: "FEB", march: "MAR", april: "APR",

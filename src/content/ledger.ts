@@ -42,7 +42,8 @@ export function tenureShort(period: string): string {
   const start = MONTH_INDEX[match[1].toLowerCase()];
   const end = MONTH_INDEX[match[3].toLowerCase()];
   if (start === undefined || end === undefined) return "";
-  const total = (Number(match[4]) - Number(match[2])) * 12 + (end - start);
+  // Count calendar months inclusively so Mar 2023 - May 2026 reads as the CV's 3 yrs 3 mos.
+  const total = (Number(match[4]) - Number(match[2])) * 12 + (end - start) + 1;
   if (total <= 0) return "";
   const years = Math.floor(total / 12);
   const months = total % 12;
@@ -118,10 +119,8 @@ const legalParts = name.split(" ");
 export const displayName = `${legalParts[0] ?? ""} ${legalParts[legalParts.length - 1] ?? ""}`.trim();
 
 const standfirstEvidence = [
-  `Formerly a ${employer.role.toLowerCase()} at ${employer.shortName} (${employer.period})`,
-  figures.commits && figures.repositories
-    ? `the delivered record holds ${figures.commits} commits across ${figures.repositories} repositories`
-    : "",
+  `3 years 3 months production backend at ${employer.shortName} (Mar 2023-May 2026)`,
+  "daily GitHub Copilot since 2023, with public open-source tooling across 13 npm packages",
   times.before && times.after
     ? `the newest entry measures a worst-case payment query from about ${times.before.replace(/ s$/, "")} seconds to ${times.after}`
     : "",
@@ -157,16 +156,15 @@ function reductionFigure(text: string | null, plus = false): string | null {
   return `−${value}%${plus ? "+" : ""}`;
 }
 
-const paymentsFigure = reductionFigure(figures.paymentsPercent);
 const readsFigure = reductionFigure(figures.readLatency);
 
 export const proofRows: RecordRow[] = [
-  payments && paymentsFigure
+  payments && times.before && times.after
     ? {
         claim: "Payment query latency",
         detail:
-          "The slow ADO.NET provider replaced across the payment services, profiled and verified on production traffic.",
-        figure: paymentsFigure,
+          "Worst-case payment latency cut from about 60 seconds (timeout) to under one second: MySql.Data migrated to MySqlConnector, composite indexes added, N+1 round-trips removed, verified with xUnit regression tests.",
+        figure: `${times.before} \u2192 ${times.after}`,
       }
     : null,
   dataAccess && readsFigure
@@ -185,12 +183,12 @@ export const proofRows: RecordRow[] = [
         figure: "0",
       }
     : null,
-  figures.commits
+  times.before && times.after
     ? {
-        claim: "Recovered work history",
+        claim: "Backend tenure",
         detail:
-          "The recovered record spans 17 repositories from 2023 to 2026.",
-        figure: figures.commits,
+          "3 years 3 months production backend at Xentra Infotech Solutions Inc. (Mar 2023-May 2026): Intern, Junior Backend Developer, then Backend Developer on payments, wallets, referrals and third-party payment/KYC integrations.",
+        figure: "3 yrs 3 mos",
       }
     : null,
 ].filter((row): row is RecordRow => row !== null);
@@ -198,9 +196,9 @@ export const proofRows: RecordRow[] = [
 
 export const workBand = [
   {
-    figure: figures.commits,
-    label: `commits · ${figures.repositories} repos · ${figures.scanned} scanned`,
-    labelLong: `commits recovered · ${figures.repositories} repos · ${figures.scanned} scanned`,
+    figure: "3 yrs 3 mos",
+    label: "production backend · Mar 2023-May 2026",
+    labelLong: "3 years 3 months production backend · Mar 2023-May 2026",
   },
   {
     figure: proofRows.find((row) => row.claim.startsWith("Security"))?.figure ?? "0",
@@ -210,8 +208,8 @@ export const workBand = [
 
 export function spineStamp(entryId: string): string | null {
   const byId: Record<string, string | undefined> = {
-    "03": proofRows[0]?.figure,
-    "02": proofRows[1]?.figure,
+    "03": "60 s \u2192 under 1 second",
+    "02": "-40%+",
   };
   return byId[entryId] ?? null;
 }
@@ -223,7 +221,7 @@ export const systemArea = cashEntry
       .replace(/\bendpoints$/, "services")
   : "";
 
-export const heroRoleLine = "AI Forward Engineer · agentic systems";
+export const heroRoleLine = "AI Engineer, Backend & Agentic Systems";
 
 export const consequenceHeadline = (() => {
   const times = queryTimes(experience[0]?.outcome ?? "");
@@ -234,8 +232,7 @@ export const consequenceHeadline = (() => {
 export const consequenceLede = (() => {
   const areas =
     standfirst.match(/payments, cash management, and access control/)?.[0];
-  const team = teamWord(teamLine);
-  if (!areas || !team) return "";
+  if (!areas) return "";
   const tokens = ["C#/.NET", "EF Core", "Dapper", "Redis"];
   const stack = tokens.filter((token) =>
     standfirst.includes(token) ||
@@ -247,17 +244,18 @@ export const consequenceLede = (() => {
   );
   if (stack.length !== tokens.length) return "";
   const list = `${stack.slice(0, -1).join(", ")}, and ${stack[stack.length - 1]}`;
-  return `${formerRoleLine}, I built ${areas} with a team of ${team} on ${list}.`;
+  return `${formerRoleLine} — 3 years 3 months production backend (Mar 2023-May 2026) — I built ${areas} on ${list}.`;
 })();
 
 export const aiPractice = {
   heading: "Agentic practice",
   sentences: [
+    "Daily GitHub Copilot since 2023, three-plus years of AI-assisted engineering through present — the long arc. Public open source is the proof layer: Rust MCP servers (Hand, Gladius, Puppet), a TypeScript OpenCode harness and a Go router, shipped Sep 2026-present across 13 npm packages (85,000+ downloads).",
     "I build agent tools: MCP servers that give a model a useful, bounded way into a real browser and the Windows desktop, then check what it actually did.",
-    "OpenCode and Codex sit in the daily loop, with local open-weight models alongside hosted tools.",
+    "OpenCode and Codex sit in the daily loop, with brief local-model use (Qwen, Gemma, DeepSeek via LM Studio, Ollama and llama.cpp) alongside hosted tools.",
     "The work runs from a written spec to tests and review, so a change is verifiable before it ships.",
   ],
-  facts: ["MCP servers", "local models", "spec-driven builds"],
+  facts: ["MCP servers", "Copilot since 2023", "spec-driven builds", "13 npm packages"],
 } as const;
 
 

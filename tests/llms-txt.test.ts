@@ -114,8 +114,9 @@ describe("the ledger in each repo's own words", () => {
   test("every repo row with a summary uses its one_line as the claim", () => {
     const byRepo = new Map(summaries.summaries.map((summary) => [summary.repo, summary]));
     const seeded = allRows.filter((row) => byRepo.has(row.dir));
-    expect(seeded).toHaveLength(11);
-    expect(allRows.filter((row) => row.seeded)).toHaveLength(11);
+    expect(seeded).toHaveLength(13);
+    expect(seeded).toHaveLength(allRows.length);
+    expect(allRows.filter((row) => row.seeded)).toHaveLength(13);
     for (const row of seeded) {
       const oneLine = byRepo.get(row.dir)!.one_line;
       expect(row.claim).toContain(oneLine);

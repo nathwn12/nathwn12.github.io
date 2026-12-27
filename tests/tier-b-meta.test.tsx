@@ -81,9 +81,9 @@ describe("one honest meta cell per index row", () => {
   });
 
   test("every index row produces one derived value", () => {
-    expect(indexRows).toHaveLength(8);
+    expect(indexRows).toHaveLength(10);
     expect(indexRows.filter((row) => metaOf(row).endsWith(" downloads"))).toHaveLength(1);
-    expect(indexRows.filter((row) => !metaOf(row).endsWith(" downloads"))).toHaveLength(7);
+    expect(indexRows.filter((row) => !metaOf(row).endsWith(" downloads"))).toHaveLength(9);
   });
 });
 

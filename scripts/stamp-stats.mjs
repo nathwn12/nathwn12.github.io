@@ -7,25 +7,15 @@ const root = resolve(import.meta.dirname, "..");
 const readJson = (rel) => JSON.parse(readFileSync(resolve(root, rel), "utf8"));
 
 const fmt = (n) => n.toLocaleString("en-US");
-const ONES = [
-  "zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
-  "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
-  "sixteen", "seventeen", "eighteen", "nineteen",
-];
-const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
-function word(n) {
-  if (!Number.isInteger(n) || n < 0 || n > 99) throw new Error(`stamp: no word for ${n}`);
-  if (n < 20) return ONES[n];
-  const t = Math.floor(n / 10);
-  const rest = n % 10;
-  return rest === 0 ? TENS[t] : `${TENS[t]}-${ONES[rest]}`;
-}
-const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function stampHtml(html) {
   const nd = readJson("src/content/npm-downloads.json");
   const oss = readJson("src/content/open-source-stats.json");
   const probe = readJson("src/content/repos.probe.json");
+  const measuredDate = String(oss.generatedAt).slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(measuredDate)) {
+    throw new Error("stamp: open-source-stats.json generatedAt has no date");
+  }
 
   const published = probe.publishedRepos;
   const ranked = [...nd.packages].sort(
@@ -43,16 +33,17 @@ export function stampHtml(html) {
     if (!re.test(out)) throw new Error(`stamp: anchor not found: ${label}`);
     out = out.replace(re, make);
   };
+  const escapeRe = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
   rep(
-    "shelf prose counts",
-    /\w+(?:-\w+)? public repositories\. \w+(?:-\w+)? npm packages\./,
-    () => `${cap(word(published))} public repositories. ${cap(word(ranked.length))} npm packages.`,
+    "cold shelf counts",
+    /<p>\d+ repos · \d+ npm packages · eyes and hands, focus intact\.<\/p>/,
+    () => `<p>${published} repos · ${ranked.length} npm packages · eyes and hands, focus intact.</p>`,
   );
   rep(
     "oss coord",
-    /<span>\d+ repos<br \/>Measured [\d-]+<\/span>/,
-    () => `<span>${published} repos<br />Measured ${probe.measuredAt}</span>`,
+    /<p class="coord mono"><span>\d+ repos<br \/>Measured [\d-]+<\/span><\/p>/,
+    () => `<p class="coord mono"><span>${published} repos<br />Measured ${measuredDate}</span></p>`,
   );
   rep("lifetime figure", /<p class="fig">[\d,]+<\/p>/, () => `<p class="fig">${fmt(nd.total)}</p>`);
   rep(
@@ -62,20 +53,23 @@ export function stampHtml(html) {
   );
   rep(
     "measured stamp",
-    /Measured [\d-]+<br \/>Newest day [\d-]+/,
-    () => `Measured ${nd.snapshotDate}<br />Newest day ${nd.coverage.through}`,
+    /<p class="stamp mono"><span>Measured [\d-]+<br \/>Dated snapshot<\/span><\/p>/,
+    () => `<p class="stamp mono"><span>Measured ${measuredDate}<br />Dated snapshot</span></p>`,
+  );
+  rep(
+    "last-30-days counter",
+    /<div><b>[\d,]+<\/b><span class="mono">Last 30 days \(to [\d-]+\)<\/span><\/div>/,
+    () => `<div><b>${fmt(oss.npmMonth)}</b><span class="mono">Last 30 days (to ${measuredDate})</span></div>`,
   );
 
   const counter = (label, value) =>
     rep(
       `counter ${label}`,
-      new RegExp(`<div><b>[\\d,]+</b><span class="mono">${label}</span></div>`),
+      new RegExp(`<div><b>[\\d,]+</b><span class="mono">${escapeRe(label)}</span></div>`),
       () => `<div><b>${fmt(value)}</b><span class="mono">${label}</span></div>`,
     );
   counter("Published repos", published);
-  counter("Contributions", oss.github.contributions);
-  counter("Commits", oss.github.commits);
-  counter("NPM packages", ranked.length);
+  counter("NPM packages · Sep 2026→", ranked.length);
 
   const max = ranked[0]?.downloads ?? 0;
   const rows = ranked
@@ -96,12 +90,12 @@ export function stampHtml(html) {
   const feat = (repo, text) =>
     rep(
       `featured ${repo}`,
-      new RegExp(`(<h3>${repo}</h3>\\s*<p class="dl">)[^<]*(</p>)`),
+      new RegExp(`(<h3>${escapeRe(repo)}</h3>\\s*<p class="dl">)[^<]*(</p>)`),
       (_m, open, close) => `${open}${text}${close}`,
     );
-  feat("puppet", `${fmt(dlOf("puppet-mcp"))} downloads`);
-  feat("hand", `${fmt(dlOf("hand-mcp"))} downloads`);
-  feat("oc-collections", "single npm workspace");
+  feat("hand", `${fmt(dlOf("hand-mcp"))} ↓`);
+  feat("gladius", `${fmt(dlOf("gladius-mcp"))} ↓`);
+  feat("puppet", `${fmt(dlOf("puppet-mcp"))} ↓`);
 
   return out;
 }

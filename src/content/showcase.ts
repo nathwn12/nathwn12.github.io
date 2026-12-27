@@ -16,6 +16,8 @@ const CLAIMS: Readonly<Record<string, string>> = {
   "aimp-discord-presence": "Local playback, published as presence.",
   "vencord-bootstrap": "One line to install, repair, or dry-run.",
   bytefry: "Offline image crush, entirely on the machine.",
+  tinypowers: "An offline router over 17 embedded manuals.",
+  "opencode3-wrapper": "A 2.7 MB Rust launcher that updates — and rolls back — itself.",
 };
 
 const handTools =
@@ -26,13 +28,13 @@ if (!handTools) throw new Error("showcase.ts: hand tool count is missing");
 
 const DETAILS: Readonly<Record<string, string>> = {
   hand:
-    `Shipped through 2026. The browser engine drives Chromium over CDP and the desktop engine works in the background without moving the pointer or stealing focus — ${handTools} my own harness calls every day.`,
+    `Shipped through 2026. ${handTools} — five browser tools over CDP, five desktop tools over UI Automation and hand_status — in one Rust binary; 46 deprecated v1 aliases route to their replacements, and ledger-driven stdio eval HG-001..HG-009 checks the surface.`,
   puppet:
-    "Seven narrow tools, including diff, each target-locked to a window revalidated before every call. Clipboard writes are refused unless explicitly allowed.",
+    "Four UIA tools — list_windows, elements, screenshot and do — each target-locked to a window revalidated before every call, with a deny-by-default clipboard and no foreground fallback.",
   gladius:
-    "One native binary drives the active page over CDP; clicks and keys ride the protocol, so no cursor moves and no window is raised.",
+    "Fourteen CDP tools in one native binary: accessibility snapshots with stable refs, layout assertions, network and storage reads, and element and clip screenshots. No Playwright; the pinned Chromium is SHA-256-verified and a Node shim (>=22.14) spawns the binary.",
   "oc-collections":
-    "Ten packages plus the index — seven plugins, one MCP server (janua) and two CLIs — developed together as one npm-workspaces monorepo and installed one at a time.",
+    "Ten packages plus the index — seven plugins, one MCP server (janua) and two CLIs — with live session cost, token, cache and context telemetry, a V1-to-V2 hook bridge and consent-first setup (dry-run manifest, doctor gate, clean uninstall); developed as one npm-workspaces monorepo and installed one at a time.",
   "my-chromium-extensions":
     "Four manifests in one workspace; the presence reporters hand watch state to a native host because a browser cannot open the Discord pipe itself.",
   "spotify-playlist-to-youtube":
@@ -47,6 +49,10 @@ const DETAILS: Readonly<Record<string, string>> = {
     "Detects stable, PTB, Canary and Development installs, then pulls the official engine at run time so the driver never pins a stale copy.",
   bytefry:
     "A WinForms window around WebView2 with the page's network policy closed; save and copy refuse while a render is still in flight.",
+  tinypowers:
+    "A dependency-free Go binary forked from obra/superpowers, embedding 17 skill manuals (15 upstream plus 2 original) with OpenCode and Muse plugins and routing a task to a workflow mode and procedure — fully offline.",
+  "opencode3-wrapper":
+    "A ~2.7 MB native Rust launcher/self-updater for the OpenCode native client: SHA-256-verified downloads, rollback on a failed update, doctor/maintain/compat checks and a plugin TUI compatibility layer.",
 };
 
 export const STACK_ALLOWLIST = [

@@ -2,7 +2,7 @@
 
 **Live site:** [https://nathwn12.github.io](https://nathwn12.github.io) · **Source:** [github.com/nathwn12/nathwn12.github.io](https://github.com/nathwn12/nathwn12.github.io) · **Issues:** [open an issue](https://github.com/nathwn12/nathwn12.github.io/issues)
 
-The portfolio of Nathaniel Nikolai Ladero, an AI Forward Engineer building MCP servers, browser and desktop agents, and retrieval tooling — with a .NET backend background and remote from the Philippines. One page carries the resume, the flagship repos with measured signals, and the work itself; there is no separate marketing layer to maintain.
+The portfolio of Nathaniel Nikolai Ladero, an AI Forward Engineer building MCP servers, browser and desktop agents, and agent tooling — with a .NET backend background and remote from the Philippines. One page carries the resume, the flagship repos with measured signals, and the work itself; there is no separate marketing layer to maintain.
 
 ## Stack
 

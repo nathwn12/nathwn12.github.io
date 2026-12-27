@@ -20,12 +20,13 @@ tolerances:
   stack_overlap_ratio: 0.5
 
 anchor_targets:
-  - '.site-rail .rail-link'
-  - '.phone-dock .dock-link'
+  - '.topbar .chapters a'
+  - '.topbar .brand'
 anchor_rule: >-
-  Click every visible anchor in the two selector groups, wait for scroll to settle, then assert
-  the target section's heading ink does not intersect .site-rail or .phone-dock. The target heading
-  is the first .chapter-name, else the first h1/h2/h3 inside the linked section.
+  Click every visible anchor in the two selector groups (the four chapter links and the brand
+  link to #top), wait for scroll to settle, then assert the target section's heading ink does not
+  intersect the sticky .topbar box. The target heading is the first h1/h2/h3 inside the linked
+  section (main#top resolves to the hero h1.hero-name).
 
 invariants:
   INV1:
@@ -37,10 +38,10 @@ invariants:
       boxes are never compared. Compare only leaf text containers, never a node against its own
       ancestor or descendant. Ignore zero-size and hidden elements. Count an intersection only
       when the vertical overlap exceeds 1px and the horizontal overlap exceeds 0.5px. aria-hidden
-      decoration is non-text for this invariant: the ghost numerals are layered behind their
-      chapter headings by design (W2 §6), and the visually-hidden heat dates list is clipped
-      assistive text, not visual ink — both are excluded from the leaf set by the probe, in
-      place of the retired seal exemption. There are no INV1 exemptions.
+      decoration is non-text for this invariant: dither strips, download bars, the dither
+      canvas, the progress bar and the blinking cursor block carry no visual text, and the
+      visually-hidden .vh figure note is clipped assistive text — all are excluded from the
+      leaf set by the probe. There are no INV1 exemptions.
     measured: glyph-ink overlap depth in px
     expected: 0 glyph-ink overlap (vertical tol 1px)
 
@@ -53,50 +54,46 @@ invariants:
       (for example a focus-only skip link) is not. The offsetParent layout box is not the host:
       an ancestor clip may legitimately extend beyond it. scrollWidth overflow counts only when
       the element's overflow-x is visible and no overflow-hidden/clip ancestor contains it —
-      contained overflow is judged by the clipped visible box. Designed bleeds (the ultra-width
-      lifetime figure, hero media) are contained by their section's overflow:hidden, so their
-      visible boxes stay inside the document. Every .chapter-inner content box lies inside its
-      parent section.
+      contained overflow is judged by the clipped visible box. Every .hero-copy, .plate,
+      .cold > section and .mod-head content box lies inside its parent.
     measured: visible overflow in px past the document box
     expected: 0 visible overflow (tol 1px)
 
   INV3:
     name: no divergence
     rule: >-
-      The layout is asymmetric by design (rail offset, hero plate on the gutter axis), so edge
-      agreement is specified where the design claims one axis: at each width, the left edges of
-      every .ghost-numeral, .chapter-name and .debris-coordinate agree within 1.5px (all three
-      ride the chapter-inner left edge). The right edge of every .streaks, .featured-list,
-      .index-list, .stream, .heat-block, .counters-strip and .footer-strip equals the first
-      .chapter-inner content right edge within 1.5px. The hero name rides the hero-plate gutter
-      axis and is deliberately outside this agreement.
+      The layout is asymmetric by design (hero copy on the left column, dither plate on the
+      right), so edge agreement is specified where the design claims one axis: at each width,
+      the left edges of .hero-kicker, .hero-name, .hero-body, .hero-cells and .hero-foot agree
+      within 1.5px (all ride the hero column left edge). The .hero-lede is deliberately
+      right-aligned above 899px (align-self:flex-end) and sits outside the agreement. The right edge of every
+      full-width block (.mod-head, .figrow, .srow, .life, .counters, .pktable, .feat,
+      .oss-note, .specrow, .reads, .creds, .email, .next, .foot-links, .foot-note,
+      .dither-strip) equals the main content right edge within 1.5px. The .plate sits in the
+      right grid column and is deliberately outside the main-edge agreement.
     measured: max left spread in px, or |right edge - inner content right| in px
     expected: <= 1.5px
 
   INV4:
     name: no mixing
     rule: >-
-      Ink clearance between vertically adjacent text blocks is >= 1px at every width. The
-      retired ledger's 12px/10px floors belonged to its type system and were not carried into
-      the W2 direction: display figures set at 0.9 leading (W2 §3) with comma descenders sit
-      ~1-2px above their captions by design, and the smallest designed stacking gap is the
-      --space-4 step. The re-derived law is therefore the no-touch floor: stacked glyph ink
+      Ink clearance between vertically adjacent text blocks is >= 1px at every width. Paper
+      Mono sets display figures at line-height 1 with captions 8-10px below, and the space law
+      is one 4px unit scale (DESIGN.md). The law is the no-touch floor: stacked glyph ink
       never meets. Only pairs whose glyph-ink horizontal ranges overlap by at least 50% of
       the narrower range count as vertical stacking; adjacent inline runs on one baseline are
       excluded. Use glyph ink, not element boxes, and exclude ancestor/descendant pairs.
-      aria-hidden decoration and visually-hidden text are excluded with the INV1 leaf set
-      (the ghost numeral sits behind its heading by design).
+      aria-hidden decoration and visually-hidden text are excluded with the INV1 leaf set.
     measured: vertical glyph-ink clearance in px
     expected: >= 1px at every width
 
   INV5:
     name: no occlusion
     rule: >-
-      For every visible anchor in .site-rail .rail-link and .phone-dock .dock-link: click it,
-      wait for scroll to settle, and assert the target heading's glyph ink does not intersect
-      the fixed .site-rail box or the fixed .phone-dock box. Mid-scroll transit is not a
-      violation; a landed anchor with the heading hidden is. Text inside the obstacle itself
-      is excluded.
+      For every visible anchor in .topbar .chapters a and .topbar .brand: click it, wait for
+      scroll to settle, and assert the target heading's glyph ink does not intersect the
+      sticky .topbar box. Mid-scroll transit is not a violation; a landed anchor with the
+      heading hidden under the topbar is. Text inside the obstacle itself is excluded.
     measured: glyph-ink overlap depth in px with the obstacle box
     expected: 0 glyph-ink overlap (tol 0.5px)
 

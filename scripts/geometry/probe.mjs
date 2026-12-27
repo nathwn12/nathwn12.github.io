@@ -241,7 +241,7 @@ function checkStatic({ width, mode, exemptions, tol }) {
       push('INV2', [pathOf(e)], `scrollWidth ${e.scrollWidth} > clientWidth ${e.clientWidth}`,
         'scrollWidth <= clientWidth + 1');
   }
-  for (const f of document.querySelectorAll('.chapter-inner')) {
+  for (const f of document.querySelectorAll('.hero-copy, .plate, .cold > section, .mod-head')) {
     const cs = getComputedStyle(f);
     const box = visibleBoxOf(f);
     const cb = {
@@ -259,8 +259,7 @@ function checkStatic({ width, mode, exemptions, tol }) {
     if (issues.length) push('INV2', [pathOf(f)], `field content ${issues.join(', ')}`, 'inside parent (tol 1px)');
   }
 
-  const leftEls = ['.ghost-numeral', '.chapter-name', '.debris-coordinate']
-    .flatMap((s) => [...document.querySelectorAll(s)]);
+  const leftEls = [...document.querySelectorAll('.hero-kicker, .hero-name, .hero-body, .hero-cells, .hero-foot')];
   const lefts = leftEls.map((e) => ({ e, x: e.getBoundingClientRect().left }));
   if (lefts.length > 1) {
     const xs = lefts.map((o) => o.x);
@@ -272,19 +271,19 @@ function checkStatic({ width, mode, exemptions, tol }) {
         `${f1(spread)}px left spread (${f1(lo.x)}..${f1(hi.x)})`, '<= 1.5px');
     }
   }
-  const field = document.querySelector('.chapter-inner');
+  const field = document.querySelector('main');
   if (field) {
     const fcs = getComputedStyle(field);
     const fr = field.getBoundingClientRect();
     const contentRight = fr.right - (parseFloat(fcs.paddingRight) || 0) - (parseFloat(fcs.borderRightWidth) || 0);
-    for (const s of ['.streaks', '.featured-list', '.index-list', '.stream', '.heat-block', '.counters-strip', '.footer-strip']) {
+    for (const s of ['.mod-head', '.figrow', '.srow', '.life', '.counters', '.pktable', '.feat', '.oss-note', '.specrow', '.reads', '.creds', '.email', '.next', '.foot-links', '.foot-note', '.dither-strip']) {
       for (const e of document.querySelectorAll(s)) {
         const r = e.getBoundingClientRect();
         if (r.width < 1 || !visible(e)) continue;
         const d = Math.abs(r.right - contentRight);
         if (d > DIV)
           push('INV3', [pathOf(e)],
-            `right ${f1(r.right)} vs field content right ${f1(contentRight)} (delta ${f1(d)})`, '<= 1.5px');
+            `right ${f1(r.right)} vs main content right ${f1(contentRight)} (delta ${f1(d)})`, '<= 1.5px');
       }
     }
   }
@@ -320,8 +319,7 @@ function checkAnchor({ href, group, index, width, mode }) {
   const V = [];
   const obstacles = [];
   for (const [sel, el] of [
-    ['.site-rail', document.querySelector('.site-rail')],
-    ['.phone-dock', document.querySelector('.phone-dock')],
+    ['.topbar', document.querySelector('.topbar')],
   ]) {
     if (!el) continue;
     const b = el.getBoundingClientRect();
@@ -330,7 +328,7 @@ function checkAnchor({ href, group, index, width, mode }) {
   const sec = href && href.startsWith('#') ? document.querySelector(href) : null;
   if (!sec) return [{ invariant: 'INV5', elements: [`${group}[${index}] ${href}`, 'missing target'],
                      width, mode, anchor: href, measured: 'target missing', expected: 'target exists' }];
-  const heading = sec.querySelector('.chapter-name') || sec.querySelector('h1,h2,h3') || sec;
+  const heading = sec.querySelector('h1,h2,h3') || sec;
   for (const r of inkOf(heading)) {
     for (const o of obstacles) {
       const ox = Math.min(r.r, o.r) - Math.max(r.l, o.l);
@@ -344,16 +342,14 @@ function checkAnchor({ href, group, index, width, mode }) {
   return V;
 }
 
-const CSS_INJECTS = { edge: '.streaks{transform:translateX(20px)!important}' };
+const CSS_INJECTS = { edge: '.srow{transform:translateX(20px)!important}' };
 function injectOverlap() {
-  const p = document.querySelector('.debris-stack p');
-  if (p) p.style.setProperty('transform', 'translateY(20px)', 'important');
+  const h = document.querySelector('.hero-name');
+  if (h) h.style.setProperty('transform', 'translateY(64px)', 'important');
 }
 function injectOcclude() {
   const s = document.querySelector('#work');
-  const h = document.querySelector('#work-title');
-  if (s) s.style.setProperty('scroll-margin-top', '-100px', 'important');
-  if (h) h.style.setProperty('transform', 'translateY(-20px)', 'important');
+  if (s) s.style.setProperty('scroll-margin-top', '-70px', 'important');
 }
 
 const browser = await chromium.launch();
@@ -370,8 +366,7 @@ try {
     const page = await ctx.newPage();
     await page.goto(url, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForSelector('.chapter-name', { timeout: 10000 });
-    await page.addStyleTag({ content: '.chapter.is-armed,.cold-read.is-armed{transform:none!important}' });
+    await page.waitForSelector('.mod-head h2', { timeout: 10000 });
     await page.waitForTimeout(350);
     if (inject === 'edge' || inject === 'all') await page.addStyleTag({ content: CSS_INJECTS.edge });
     if (inject === 'overlap' || inject === 'all') await page.evaluate(injectOverlap);

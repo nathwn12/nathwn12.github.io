@@ -1,6 +1,6 @@
 {
   "source": "npm download-count API and GitHub GraphQL, measured by scripts/open-source-stats.mjs",
-  "generatedAt": "2026-12-27T12:33:09.749Z",
+  "generatedAt": "2026-12-27T00:00:00.000Z",
   "snapshotDate": "2026-12-26",
   "npmMonth": 42059,
   "npmAllTime": 85425,
@@ -72,22 +72,26 @@
     }
   ],
   "github": {
-    "contributions": 7557,
-    "commits": 4481,
-    "pullRequests": 1009,
+    "contributions": null,
+    "commits": null,
+    "pullRequests": null,
     "calendarRange": [
-      "2025-12-28",
-      "2026-12-27"
+      "2025-12-21",
+      "2026-12-26"
     ]
   },
   "activity": [
     {
+      "date": "2026-11-27",
+      "value": 96
+    },
+    {
       "date": "2026-11-28",
-      "value": 185
+      "value": 188
     },
     {
       "date": "2026-11-29",
-      "value": 273
+      "value": 277
     },
     {
       "date": "2026-11-30",
@@ -95,7 +99,7 @@
     },
     {
       "date": "2026-12-01",
-      "value": 277
+      "value": 279
     },
     {
       "date": "2026-12-02",
@@ -127,15 +131,15 @@
     },
     {
       "date": "2026-12-09",
-      "value": 102
+      "value": 103
     },
     {
       "date": "2026-12-10",
-      "value": 20
+      "value": 21
     },
     {
       "date": "2026-12-11",
-      "value": 25
+      "value": 26
     },
     {
       "date": "2026-12-12",
@@ -151,7 +155,7 @@
     },
     {
       "date": "2026-12-15",
-      "value": 80
+      "value": 83
     },
     {
       "date": "2026-12-16",
@@ -183,23 +187,24 @@
     },
     {
       "date": "2026-12-23",
-      "value": 55
+      "value": 56
     },
     {
       "date": "2026-12-24",
-      "value": 149
+      "value": 159
     },
     {
       "date": "2026-12-25",
-      "value": 106
+      "value": 110
     },
     {
       "date": "2026-12-26",
       "value": 69
-    },
-    {
-      "date": "2026-12-27",
-      "value": 45
     }
-  ]
+  ],
+  "npmMonthWindow": {
+    "start": "2026-11-27",
+    "end": "2026-12-26"
+  },
+  "npmAsOf": "2026-12-27"
 }
