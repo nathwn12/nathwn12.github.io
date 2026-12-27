@@ -9,13 +9,13 @@
     "month": "https://api.npmjs.org/downloads/point/last-month/{package}"
   },
   "coverage": {
-    "asOf": "2026-12-27T12:32:47.959Z",
+    "asOf": "2026-12-27T21:48:50.432Z",
     "through": "2026-12-26",
     "anchor": {
       "endpoint": "https://api.npmjs.org/downloads/point/last-day",
       "day": "2026-12-26"
     },
-    "note": "npm's newest reported UTC day is 2026-12-26 as of 2026-12-27T12:32:47.959Z. Later days are provisional and unrepresented in npm's API, so they are not counted; a later read counts each one exactly once when npm reports it."
+    "note": "npm's newest reported UTC day is 2026-12-26 as of 2026-12-27T21:48:50.432Z. Later days are provisional and unrepresented in npm's API, so they are not counted; a later read counts each one exactly once when npm reports it."
   },
   "snapshotDate": "2026-12-26",
   "total": 85425,
