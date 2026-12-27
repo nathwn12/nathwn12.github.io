@@ -8,7 +8,9 @@
   "isFork": false,
   "parent": null,
   "topics": [
-    "Rust"
+    "Rust",
+    "OpenCode",
+    "SHA-256"
   ],
   "stack": [
     "Rust"

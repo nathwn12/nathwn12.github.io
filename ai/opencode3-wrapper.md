@@ -4,7 +4,7 @@ repo: opencode3-wrapper
 url: https://github.com/nathwn12/opencode3-wrapper
 one_line: Native Rust launcher and self-updater for the OpenCode native client (cli-rs) with plugin TUI compat layer
 stack: [Rust]
-topics: [Rust]
+topics: [Rust, OpenCode, SHA-256]
 language: Rust
 status: active
 since: 2026-12-17
