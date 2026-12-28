@@ -4,31 +4,31 @@
   "url": "https://github.com/nathwn12/nathwn12",
   "one_line": "Profile README. The work lives in the repos linked below.",
   "description": "Profile README. The work lives in the repos linked below.",
-  "language": "JavaScript",
+  "language": "HTML",
   "isFork": false,
   "parent": null,
   "topics": [
-    "JavaScript"
+    "HTML"
   ],
   "stack": [
-    "JavaScript"
+    "HTML"
   ],
   "capabilities": [],
   "limits": [],
   "status": "active",
   "since": "2026-10-02",
-  "updated": "2026-12-19",
+  "updated": "2026-12-28",
   "draft": false,
   "stale": false,
   "vanished": false,
   "npm": null,
   "dates": {
     "createdAt": "2026-10-02",
-    "pushedAt": "2026-12-19"
+    "pushedAt": "2026-12-28"
   },
   "measuredAt": {
-    "repos": "2026-12-22",
-    "summaries": "2026-12-22",
-    "stats": "2026-12-26"
+    "repos": "2026-12-28",
+    "summaries": "2026-12-28",
+    "stats": "2026-12-27"
   }
 }

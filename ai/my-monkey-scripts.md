@@ -2,7 +2,7 @@
 project: my-monkey-scripts
 repo: my-monkey-scripts
 url: https://github.com/nathwn12/my-monkey-scripts
-one_line: Collects my daily-driver userscripts for Tampermonkey users — vanilla JavaScript.
+one_line: Daily-driver Tampermonkey userscripts in vanilla JavaScript - TikTok, Kick & YouTube Music optimizers, Nyaa multi-copy magnet links, NPM download stats
 stack: []
 topics: []
 language: JavaScript
@@ -10,19 +10,19 @@ status: draft
 since: 2026-10
 capabilities: []
 limits: []
-updated: 2026-12-22
+updated: 2026-12-28
 draft: true
-measured: 2026-12-22
+measured: 2026-12-28
 stale: false
 vanished: false
 ---
 
 # my-monkey-scripts
 
-Collects my daily-driver userscripts for Tampermonkey users — vanilla JavaScript.
+Daily-driver Tampermonkey userscripts in vanilla JavaScript - TikTok, Kick & YouTube Music optimizers, Nyaa multi-copy magnet links, NPM download stats
 
-GitHub description: Collects my daily-driver userscripts for Tampermonkey users — vanilla JavaScript.
+GitHub description: Daily-driver Tampermonkey userscripts in vanilla JavaScript - TikTok, Kick & YouTube Music optimizers, Nyaa multi-copy magnet links, NPM download stats
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-22 · summaries 2026-12-22 · stats 2026-12-26. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-28 · summaries 2026-12-28 · stats 2026-12-27. Schema nathwn12/ai-card/1.

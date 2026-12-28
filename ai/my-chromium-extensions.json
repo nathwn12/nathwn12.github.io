@@ -2,8 +2,8 @@
   "schema": "nathwn12/ai-card/1",
   "project": "my-chromium-extensions",
   "url": "https://github.com/nathwn12/my-chromium-extensions",
-  "one_line": "Normalize per-site loudness, slow playback with reverb, and report Crunchyroll and YouTube Music presence.",
-  "description": "Normalize per-site loudness, slow playback with reverb, and report Crunchyroll and YouTube Music presence.",
+  "one_line": "Manifest V3 Chromium extensions for Chrome, Edge & Brave: per-site loudness normalization, slowed reverb for YouTube Music, Discord Rich Presence for YouTube Music & Crunchyroll",
+  "description": "Manifest V3 Chromium extensions for Chrome, Edge & Brave: per-site loudness normalization, slowed reverb for YouTube Music, Discord Rich Presence for YouTube Music & Crunchyroll",
   "language": "JavaScript",
   "isFork": false,
   "parent": null,
@@ -21,18 +21,18 @@
   "limits": [],
   "status": "active",
   "since": "2026-11-02",
-  "updated": "2026-12-20",
+  "updated": "2026-12-28",
   "draft": false,
   "stale": false,
   "vanished": false,
   "npm": null,
   "dates": {
     "createdAt": "2026-11-02",
-    "pushedAt": "2026-12-20"
+    "pushedAt": "2026-12-28"
   },
   "measuredAt": {
-    "repos": "2026-12-22",
-    "summaries": "2026-12-22",
-    "stats": "2026-12-26"
+    "repos": "2026-12-28",
+    "summaries": "2026-12-28",
+    "stats": "2026-12-27"
   }
 }

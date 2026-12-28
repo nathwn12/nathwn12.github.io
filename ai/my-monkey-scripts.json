@@ -2,8 +2,8 @@
   "schema": "nathwn12/ai-card/1",
   "project": "my-monkey-scripts",
   "url": "https://github.com/nathwn12/my-monkey-scripts",
-  "one_line": "Collects my daily-driver userscripts for Tampermonkey users — vanilla JavaScript.",
-  "description": "Collects my daily-driver userscripts for Tampermonkey users — vanilla JavaScript.",
+  "one_line": "Daily-driver Tampermonkey userscripts in vanilla JavaScript - TikTok, Kick & YouTube Music optimizers, Nyaa multi-copy magnet links, NPM download stats",
+  "description": "Daily-driver Tampermonkey userscripts in vanilla JavaScript - TikTok, Kick & YouTube Music optimizers, Nyaa multi-copy magnet links, NPM download stats",
   "language": "JavaScript",
   "isFork": false,
   "parent": null,
@@ -13,18 +13,18 @@
   "limits": [],
   "status": "draft",
   "since": "2026-10",
-  "updated": "2026-12-22",
+  "updated": "2026-12-28",
   "draft": true,
   "stale": false,
   "vanished": false,
   "npm": null,
   "dates": {
     "createdAt": "2026-10-19",
-    "pushedAt": "2026-12-20"
+    "pushedAt": "2026-12-26"
   },
   "measuredAt": {
-    "repos": "2026-12-22",
-    "summaries": "2026-12-22",
-    "stats": "2026-12-26"
+    "repos": "2026-12-28",
+    "summaries": "2026-12-28",
+    "stats": "2026-12-27"
   }
 }

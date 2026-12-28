@@ -288,11 +288,11 @@
       "sourceField": "repos[name=aimp-discord-presence]",
       "sourceUrl": "https://github.com/nathwn12/aimp-discord-presence",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-26",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Show what AIMP is playing as a Discord Rich Presence with artist, track and album art."
+      "rendered": "Show what AIMP is playing as a Discord Rich Presence with artist, track and matched album art. Maintenance fork of Exle/aimp-discord-presence."
     },
     {
       "id": "project.arc-installer",
@@ -301,11 +301,11 @@
       "sourceField": "repos[name=arc-installer]",
       "sourceUrl": "https://github.com/nathwn12/arc-installer",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-17",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Install, remove, and repair the ARC icon theme on Windows 10 and 11."
+      "rendered": "Install, remove and repair the ARC icon theme on portable Rust exe for Windows 10/11 - embedded payload, 5 variants, CLI + GUI, no runtime needed"
     },
     {
       "id": "project.bytefry",
@@ -314,11 +314,24 @@
       "sourceField": "repos[name=bytefry]",
       "sourceUrl": "https://github.com/nathwn12/bytefry",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-16",
+      "sourceDate": "2026-12-26",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Deep-fry images locally on Windows with repeat JPEG crush, a bulge and five filters."
+      "rendered": "Deep-fry images locally on Windows with repeat JPEG crush, a bulge pinch and five filters - offline C#/WinForms + WebView2 desktop app, no uploads"
+    },
+    {
+      "id": "project.forgers",
+      "label": "listed project forgers",
+      "sourceFile": "src/content/repos.probe.json",
+      "sourceField": "repos[name=forgers]",
+      "sourceUrl": "https://github.com/nathwn12/forgers",
+      "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
+      "sourceDate": "2026-12-28",
+      "period": null,
+      "status": "fresh",
+      "value": null,
+      "rendered": "Three model-agnostic read/write CLI wrappers (Python, Go, Rust) forged to one spec and raced; Rust default, Python fallback"
     },
     {
       "id": "project.gladius",
@@ -327,11 +340,11 @@
       "sourceField": "repos[name=gladius]",
       "sourceUrl": "https://github.com/nathwn12/gladius",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Give agents a headless browser over MCP/CDP to test, screenshot, and check layout — no Node or Playwright in the runtime."
+      "rendered": "MCP server giving AI agents a headless browser over CDP: navigate, snapshot, click, screenshot, layout checks — one Rust binary, pinned Chromium, no Playwright in the runtime. Model Context Protocol browser automation."
     },
     {
       "id": "project.hand",
@@ -340,11 +353,11 @@
       "sourceField": "repos[name=hand]",
       "sourceUrl": "https://github.com/nathwn12/hand",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Give an AI agent one MCP server for headless Chrome and the Windows desktop: 11 tools, one Rust binary, background-first delivery, no pointer steal."
+      "rendered": "MCP server for AI agents: headless browser automation (CDP) + Windows desktop automation in one Rust binary — 11 tools, background-first, no pointer steal. Model Context Protocol server for computer use."
     },
     {
       "id": "project.my-chromium-extensions",
@@ -353,11 +366,11 @@
       "sourceField": "repos[name=my-chromium-extensions]",
       "sourceUrl": "https://github.com/nathwn12/my-chromium-extensions",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Normalize per-site loudness, slow playback with reverb, and report Crunchyroll and YouTube Music presence."
+      "rendered": "Manifest V3 Chromium extensions for Chrome, Edge & Brave: per-site loudness normalization, slowed reverb for YouTube Music, Discord Rich Presence for YouTube Music & Crunchyroll"
     },
     {
       "id": "project.my-monkey-scripts",
@@ -366,11 +379,11 @@
       "sourceField": "repos[name=my-monkey-scripts]",
       "sourceUrl": "https://github.com/nathwn12/my-monkey-scripts",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-26",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Collects my daily-driver userscripts for Tampermonkey users — vanilla JavaScript."
+      "rendered": "Daily-driver Tampermonkey userscripts in vanilla JavaScript - TikTok, Kick & YouTube Music optimizers, Nyaa multi-copy magnet links, NPM download stats"
     },
     {
       "id": "project.nathwn12",
@@ -379,7 +392,7 @@
       "sourceField": "repos[name=nathwn12]",
       "sourceUrl": "https://github.com/nathwn12/nathwn12",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-19",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
@@ -392,11 +405,11 @@
       "sourceField": "repos[name=nathwn12.github.io]",
       "sourceUrl": "https://github.com/nathwn12/nathwn12.github.io",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-22",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "AI Forward Engineer portfolio: agentic systems, MCP servers, resume and measured work — one page."
+      "rendered": "AI Forward Engineer portfolio — MCP servers, agentic systems, browser & desktop agents, OpenCode tooling, resume. Live GitHub Pages site."
     },
     {
       "id": "project.oc-collections",
@@ -405,37 +418,24 @@
       "sourceField": "repos[name=oc-collections]",
       "sourceUrl": "https://github.com/nathwn12/oc-collections",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-22",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Install OpenCode plugins, MCP servers, and CLIs one package at a time from a single npm workspace."
+      "rendered": "OpenCode plugins, MCP servers & CLIs in one npm/Bun monorepo - install individually: oc-flight-deck, oc-talk, oc-phone-link, janua, oc-title & more (OpenCode 2)"
     },
     {
-      "id": "project.opencode3-wrapper",
-      "label": "listed project opencode3-wrapper",
+      "id": "project.opencode3-rust",
+      "label": "listed project opencode3-rust",
       "sourceFile": "src/content/repos.probe.json",
-      "sourceField": "repos[name=opencode3-wrapper]",
-      "sourceUrl": "https://github.com/nathwn12/opencode3-wrapper",
+      "sourceField": "repos[name=opencode3-rust]",
+      "sourceUrl": "https://github.com/nathwn12/opencode3-rust",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-17",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
       "rendered": "Native Rust launcher and self-updater for the OpenCode native client (cli-rs) with plugin TUI compat layer"
-    },
-    {
-      "id": "project.pear-slowed-reverb",
-      "label": "listed project pear-slowed-reverb",
-      "sourceFile": "src/content/repos.probe.json",
-      "sourceField": "repos[name=pear-slowed-reverb]",
-      "sourceUrl": "https://github.com/nathwn12/pear-slowed-reverb",
-      "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
-      "period": null,
-      "status": "fresh",
-      "value": null,
-      "rendered": "Play YouTube Music on Windows with a maintained Pear Desktop fork that ships its own builds."
     },
     {
       "id": "project.potflix",
@@ -444,11 +444,11 @@
       "sourceField": "repos[name=potflix]",
       "sourceUrl": "https://github.com/nathwn12/potflix",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Show what PotPlayer is playing on your Discord profile with matched artwork and episode details."
+      "rendered": "Show what PotPlayer is playing on your Discord profile with matched artwork and episode details - Rust Windows tray app using Discord Rich Presence"
     },
     {
       "id": "project.puppet",
@@ -457,24 +457,37 @@
       "sourceField": "repos[name=puppet]",
       "sourceUrl": "https://github.com/nathwn12/puppet",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Drive Windows apps over MCP without stealing focus or moving the pointer: screenshot, windows, input, and cursor."
+      "rendered": "MCP server to drive Windows apps for AI agents without stealing focus or moving the pointer: list windows, read elements, screenshot, act in background. Rust Model Context Protocol desktop automation / computer use."
     },
     {
-      "id": "project.slowburn",
-      "label": "listed project slowburn",
+      "id": "project.resume-generator",
+      "label": "listed project resume-generator",
       "sourceFile": "src/content/repos.probe.json",
-      "sourceField": "repos[name=slowburn]",
-      "sourceUrl": "https://github.com/nathwn12/slowburn",
+      "sourceField": "repos[name=resume-generator]",
+      "sourceUrl": "https://github.com/nathwn12/resume-generator",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-21",
+      "sourceDate": "2026-12-27",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Slow tracks, add reverb, and save an A-B loop per song on Windows."
+      "rendered": "Markdown-to-PDF resume and CV generator with versioned sources, design tokens, auto-fit layout, and ATS-friendly templates"
+    },
+    {
+      "id": "project.shimmering",
+      "label": "listed project shimmering",
+      "sourceFile": "src/content/repos.probe.json",
+      "sourceField": "repos[name=shimmering]",
+      "sourceUrl": "https://github.com/nathwn12/shimmering",
+      "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
+      "sourceDate": "2026-12-26",
+      "period": null,
+      "status": "fresh",
+      "value": null,
+      "rendered": "Never-breaks launchers for moving AI/MCP upstreams: muse, hand-mcp, donsetch & rea-agents behind stable pin/bare modes, with fallback to local installs. MCP stdio, OpenCode, Claude Code, Cursor."
     },
     {
       "id": "project.spotify-playlist-to-youtube",
@@ -483,11 +496,11 @@
       "sourceField": "repos[name=spotify-playlist-to-youtube]",
       "sourceUrl": "https://github.com/nathwn12/spotify-playlist-to-youtube",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Copy a public Spotify playlist into YouTube Music without an API key."
+      "rendered": "Copy a public Spotify playlist into YouTube Music without an API key — native Windows Rust desktop app."
     },
     {
       "id": "project.super-agency",
@@ -496,7 +509,7 @@
       "sourceField": "repos[name=super-agency]",
       "sourceUrl": "https://github.com/nathwn12/super-agency",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-22",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
@@ -509,11 +522,11 @@
       "sourceField": "repos[name=tinypowers]",
       "sourceUrl": "https://github.com/nathwn12/tinypowers",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-19",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "An agentic skills framework & software development methodology that works."
+      "rendered": "One-binary task router for AI agents: routes any prompt to the right workflow mode (human/agent/ultra) and skill procedure. 17 embedded manuals, Go, OpenCode + Muse plugins."
     },
     {
       "id": "project.vencord-bootstrap",
@@ -522,11 +535,11 @@
       "sourceField": "repos[name=vencord-bootstrap]",
       "sourceUrl": "https://github.com/nathwn12/vencord-bootstrap",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-26",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Install and repair Vencord from the official upstream release with one PowerShell line."
+      "rendered": "Install and repair Vencord from the official upstream release with one PowerShell line"
     },
     {
       "id": "repos.public",
@@ -535,11 +548,11 @@
       "sourceField": "publicRepos",
       "sourceUrl": "https://github.com/nathwn12?tab=repositories",
       "sourceCommand": "gh api users/nathwn12 --jq .public_repos",
-      "sourceDate": "2026-12-22",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
-      "value": 19,
-      "rendered": "19"
+      "value": 20,
+      "rendered": "20"
     },
     {
       "id": "repos.published",
@@ -548,11 +561,11 @@
       "sourceField": "publishedRepos",
       "sourceUrl": "https://github.com/nathwn12?tab=repositories",
       "sourceCommand": "gh api users/nathwn12 --jq .public_repos",
-      "sourceDate": "2026-12-22",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
-      "value": 19,
-      "rendered": "19"
+      "value": 20,
+      "rendered": "20"
     },
     {
       "id": "repos.shown",
@@ -561,11 +574,11 @@
       "sourceField": "repos.length",
       "sourceUrl": "https://github.com/nathwn12?tab=repositories",
       "sourceCommand": "gh api users/nathwn12 --jq .public_repos",
-      "sourceDate": "2026-12-22",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
-      "value": 19,
-      "rendered": "19"
+      "value": 20,
+      "rendered": "20"
     }
   ]
 }
