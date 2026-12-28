@@ -2,8 +2,8 @@
   "schema": "nathwn12/ai-card/1",
   "project": "bytefry",
   "url": "https://github.com/nathwn12/bytefry",
-  "one_line": "Deep-fry images locally on Windows with repeat JPEG crush, a bulge and five filters.",
-  "description": "Deep-fry images locally on Windows with repeat JPEG crush, a bulge and five filters.",
+  "one_line": "Deep-fry images locally on Windows with repeat JPEG crush, a bulge pinch and five filters - offline C#/WinForms + WebView2 desktop app, no uploads",
+  "description": "Deep-fry images locally on Windows with repeat JPEG crush, a bulge pinch and five filters - offline C#/WinForms + WebView2 desktop app, no uploads",
   "language": "JavaScript",
   "isFork": false,
   "parent": null,
@@ -21,18 +21,18 @@
   "limits": [],
   "status": "active",
   "since": "2026-11-16",
-  "updated": "2026-12-16",
+  "updated": "2026-12-26",
   "draft": false,
   "stale": false,
   "vanished": false,
   "npm": null,
   "dates": {
     "createdAt": "2026-11-16",
-    "pushedAt": "2026-12-16"
+    "pushedAt": "2026-12-26"
   },
   "measuredAt": {
-    "repos": "2026-12-22",
-    "summaries": "2026-12-22",
-    "stats": "2026-12-26"
+    "repos": "2026-12-28",
+    "summaries": "2026-12-28",
+    "stats": "2026-12-27"
   }
 }

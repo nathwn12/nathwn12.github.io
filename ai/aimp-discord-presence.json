@@ -2,8 +2,8 @@
   "schema": "nathwn12/ai-card/1",
   "project": "aimp-discord-presence",
   "url": "https://github.com/nathwn12/aimp-discord-presence",
-  "one_line": "Show what AIMP is playing as a Discord Rich Presence with artist, track and album art.",
-  "description": "Show what AIMP is playing as a Discord Rich Presence with artist, track and album art.",
+  "one_line": "Show what AIMP is playing as a Discord Rich Presence with artist, track and matched album art. Maintenance fork of Exle/aimp-discord-presence.",
+  "description": "Show what AIMP is playing as a Discord Rich Presence with artist, track and matched album art. Maintenance fork of Exle/aimp-discord-presence.",
   "language": "C++",
   "isFork": true,
   "parent": "Exle/aimp-discord-presence",
@@ -20,18 +20,18 @@
   "limits": [],
   "status": "active",
   "since": "2026-10-01",
-  "updated": "2026-12-20",
+  "updated": "2026-12-26",
   "draft": false,
   "stale": false,
   "vanished": false,
   "npm": null,
   "dates": {
     "createdAt": "2026-10-01",
-    "pushedAt": "2026-12-20"
+    "pushedAt": "2026-12-26"
   },
   "measuredAt": {
-    "repos": "2026-12-22",
-    "summaries": "2026-12-22",
-    "stats": "2026-12-26"
+    "repos": "2026-12-28",
+    "summaries": "2026-12-28",
+    "stats": "2026-12-27"
   }
 }

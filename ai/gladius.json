@@ -2,8 +2,8 @@
   "schema": "nathwn12/ai-card/1",
   "project": "gladius",
   "url": "https://github.com/nathwn12/gladius",
-  "one_line": "Give agents a headless browser over MCP/CDP to test, screenshot, and check layout — no Node or Playwright in the runtime.",
-  "description": "Give agents a headless browser over MCP/CDP to test, screenshot, and check layout — no Node or Playwright in the runtime.",
+  "one_line": "MCP server giving AI agents a headless browser over CDP: navigate, snapshot, click, screenshot, layout checks — one Rust binary, pinned Chromium, no Playwright in the runtime. Model Context Protocol browser automation.",
+  "description": "MCP server giving AI agents a headless browser over CDP: navigate, snapshot, click, screenshot, layout checks — one Rust binary, pinned Chromium, no Playwright in the runtime. Model Context Protocol browser automation.",
   "language": "Rust",
   "isFork": false,
   "parent": null,
@@ -21,18 +21,18 @@
   "limits": [],
   "status": "active",
   "since": "2026-10-11",
-  "updated": "2026-12-20",
+  "updated": "2026-12-28",
   "draft": false,
   "stale": false,
   "vanished": false,
   "npm": null,
   "dates": {
     "createdAt": "2026-10-11",
-    "pushedAt": "2026-12-20"
+    "pushedAt": "2026-12-28"
   },
   "measuredAt": {
-    "repos": "2026-12-22",
-    "summaries": "2026-12-22",
-    "stats": "2026-12-26"
+    "repos": "2026-12-28",
+    "summaries": "2026-12-28",
+    "stats": "2026-12-27"
   }
 }

@@ -2,8 +2,8 @@
   "schema": "nathwn12/ai-card/1",
   "project": "nathwn12.github.io",
   "url": "https://github.com/nathwn12/nathwn12.github.io",
-  "one_line": "AI Forward Engineer portfolio: agentic systems, MCP servers, resume and measured work — one page.",
-  "description": "AI Forward Engineer portfolio: agentic systems, MCP servers, resume and measured work — one page.",
+  "one_line": "AI Forward Engineer portfolio — MCP servers, agentic systems, browser & desktop agents, OpenCode tooling, resume. Live GitHub Pages site.",
+  "description": "AI Forward Engineer portfolio — MCP servers, agentic systems, browser & desktop agents, OpenCode tooling, resume. Live GitHub Pages site.",
   "language": "TypeScript",
   "isFork": false,
   "parent": null,
@@ -17,18 +17,18 @@
   "limits": [],
   "status": "active",
   "since": "2026-04-05",
-  "updated": "2026-12-22",
+  "updated": "2026-12-28",
   "draft": false,
   "stale": false,
   "vanished": false,
   "npm": null,
   "dates": {
     "createdAt": "2026-04-05",
-    "pushedAt": "2026-12-22"
+    "pushedAt": "2026-12-28"
   },
   "measuredAt": {
-    "repos": "2026-12-22",
-    "summaries": "2026-12-22",
-    "stats": "2026-12-26"
+    "repos": "2026-12-28",
+    "summaries": "2026-12-28",
+    "stats": "2026-12-27"
   }
 }

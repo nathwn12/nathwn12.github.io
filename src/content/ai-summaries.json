@@ -1,10 +1,10 @@
 {
-  "measuredAt": "2026-12-22",
+  "measuredAt": "2026-12-28",
   "summaries": [
     {
       "repo": "aimp-discord-presence",
       "project": "aimp-discord-presence",
-      "one_line": "Show what AIMP is playing as a Discord Rich Presence with artist, track and album art.",
+      "one_line": "Show what AIMP is playing as a Discord Rich Presence with artist, track and matched album art. Maintenance fork of Exle/aimp-discord-presence.",
       "stack": [
         "C++"
       ],
@@ -12,9 +12,9 @@
       "since": "2026-10-01",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-20",
+      "updated": "2026-12-26",
       "draft": false,
-      "pushedAt": "2026-12-20",
+      "pushedAt": "2026-12-26",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -22,7 +22,7 @@
     {
       "repo": "arc-installer",
       "project": "arc-installer",
-      "one_line": "Install, remove, and repair the ARC icon theme on Windows 10 and 11.",
+      "one_line": "Install, remove and repair the ARC icon theme on portable Rust exe for Windows 10/11 - embedded payload, 5 variants, CLI + GUI, no runtime needed",
       "stack": [
         "Rust"
       ],
@@ -30,9 +30,9 @@
       "since": "2026-10-14",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-17",
+      "updated": "2026-12-28",
       "draft": false,
-      "pushedAt": "2026-12-17",
+      "pushedAt": "2026-12-28",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -40,7 +40,7 @@
     {
       "repo": "bytefry",
       "project": "bytefry",
-      "one_line": "Deep-fry images locally on Windows with repeat JPEG crush, a bulge and five filters.",
+      "one_line": "Deep-fry images locally on Windows with repeat JPEG crush, a bulge pinch and five filters - offline C#/WinForms + WebView2 desktop app, no uploads",
       "stack": [
         "JavaScript"
       ],
@@ -48,9 +48,27 @@
       "since": "2026-11-16",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-16",
+      "updated": "2026-12-26",
       "draft": false,
-      "pushedAt": "2026-12-16",
+      "pushedAt": "2026-12-26",
+      "stale": false,
+      "vanished": false,
+      "lastSeen": null
+    },
+    {
+      "repo": "forgers",
+      "project": "forgers",
+      "one_line": "Three model-agnostic read/write CLI wrappers (Python, Go, Rust) forged to one spec and raced; Rust default, Python fallback",
+      "stack": [
+        "Python"
+      ],
+      "status": "active",
+      "since": "2026-12-24",
+      "capabilities": [],
+      "limits": [],
+      "updated": "2026-12-28",
+      "draft": false,
+      "pushedAt": "2026-12-28",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -58,7 +76,7 @@
     {
       "repo": "gladius",
       "project": "gladius",
-      "one_line": "Give agents a headless browser over MCP/CDP to test, screenshot, and check layout — no Node or Playwright in the runtime.",
+      "one_line": "MCP server giving AI agents a headless browser over CDP: navigate, snapshot, click, screenshot, layout checks — one Rust binary, pinned Chromium, no Playwright in the runtime. Model Context Protocol browser automation.",
       "stack": [
         "Rust"
       ],
@@ -66,9 +84,9 @@
       "since": "2026-10-11",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-20",
+      "updated": "2026-12-28",
       "draft": false,
-      "pushedAt": "2026-12-20",
+      "pushedAt": "2026-12-28",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -76,7 +94,7 @@
     {
       "repo": "hand",
       "project": "hand",
-      "one_line": "Give an AI agent one MCP server for headless Chrome and the Windows desktop: 11 tools, one Rust binary, background-first delivery, no pointer steal.",
+      "one_line": "MCP server for AI agents: headless browser automation (CDP) + Windows desktop automation in one Rust binary — 11 tools, background-first, no pointer steal. Model Context Protocol server for computer use.",
       "stack": [
         "Rust"
       ],
@@ -84,9 +102,9 @@
       "since": "2026-11-17",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-20",
+      "updated": "2026-12-28",
       "draft": false,
-      "pushedAt": "2026-12-20",
+      "pushedAt": "2026-12-28",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -94,7 +112,7 @@
     {
       "repo": "my-chromium-extensions",
       "project": "my-chromium-extensions",
-      "one_line": "Normalize per-site loudness, slow playback with reverb, and report Crunchyroll and YouTube Music presence.",
+      "one_line": "Manifest V3 Chromium extensions for Chrome, Edge & Brave: per-site loudness normalization, slowed reverb for YouTube Music, Discord Rich Presence for YouTube Music & Crunchyroll",
       "stack": [
         "JavaScript"
       ],
@@ -102,9 +120,9 @@
       "since": "2026-11-02",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-20",
+      "updated": "2026-12-28",
       "draft": false,
-      "pushedAt": "2026-12-20",
+      "pushedAt": "2026-12-28",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -114,15 +132,15 @@
       "project": "nathwn12",
       "one_line": "Profile README. The work lives in the repos linked below.",
       "stack": [
-        "JavaScript"
+        "HTML"
       ],
       "status": "active",
       "since": "2026-10-02",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-19",
+      "updated": "2026-12-28",
       "draft": false,
-      "pushedAt": "2026-12-19",
+      "pushedAt": "2026-12-28",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -130,7 +148,7 @@
     {
       "repo": "nathwn12.github.io",
       "project": "nathwn12.github.io",
-      "one_line": "AI Forward Engineer portfolio: agentic systems, MCP servers, resume and measured work — one page.",
+      "one_line": "AI Forward Engineer portfolio — MCP servers, agentic systems, browser & desktop agents, OpenCode tooling, resume. Live GitHub Pages site.",
       "stack": [
         "TypeScript"
       ],
@@ -138,9 +156,9 @@
       "since": "2026-04-05",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-22",
+      "updated": "2026-12-28",
       "draft": false,
-      "pushedAt": "2026-12-22",
+      "pushedAt": "2026-12-28",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -148,7 +166,7 @@
     {
       "repo": "oc-collections",
       "project": "oc-collections",
-      "one_line": "Install OpenCode plugins, MCP servers, and CLIs one package at a time from a single npm workspace.",
+      "one_line": "OpenCode plugins, MCP servers & CLIs in one npm/Bun monorepo - install individually: oc-flight-deck, oc-talk, oc-phone-link, janua, oc-title & more (OpenCode 2)",
       "stack": [
         "JavaScript"
       ],
@@ -156,16 +174,16 @@
       "since": "2026-10-08",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-22",
+      "updated": "2026-12-28",
       "draft": false,
-      "pushedAt": "2026-12-22",
+      "pushedAt": "2026-12-28",
       "stale": false,
       "vanished": false,
       "lastSeen": null
     },
     {
-      "repo": "opencode3-wrapper",
-      "project": "opencode3-wrapper",
+      "repo": "opencode3-rust",
+      "project": "opencode3-rust",
       "one_line": "Native Rust launcher and self-updater for the OpenCode native client (cli-rs) with plugin TUI compat layer",
       "stack": [
         "Rust"
@@ -174,9 +192,9 @@
       "since": "2026-12-17",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-17",
+      "updated": "2026-12-28",
       "draft": false,
-      "pushedAt": "2026-12-17",
+      "pushedAt": "2026-12-28",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -184,7 +202,7 @@
     {
       "repo": "potflix",
       "project": "potflix",
-      "one_line": "Show what PotPlayer is playing on your Discord profile with matched artwork and episode details.",
+      "one_line": "Show what PotPlayer is playing on your Discord profile with matched artwork and episode details - Rust Windows tray app using Discord Rich Presence",
       "stack": [
         "Rust"
       ],
@@ -192,9 +210,9 @@
       "since": "2026-10-04",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-20",
+      "updated": "2026-12-28",
       "draft": false,
-      "pushedAt": "2026-12-20",
+      "pushedAt": "2026-12-28",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -202,7 +220,7 @@
     {
       "repo": "puppet",
       "project": "puppet",
-      "one_line": "Drive Windows apps over MCP without stealing focus or moving the pointer: screenshot, windows, input, and cursor.",
+      "one_line": "MCP server to drive Windows apps for AI agents without stealing focus or moving the pointer: list windows, read elements, screenshot, act in background. Rust Model Context Protocol desktop automation / computer use.",
       "stack": [
         "Rust"
       ],
@@ -210,9 +228,45 @@
       "since": "2026-10-11",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-20",
+      "updated": "2026-12-28",
       "draft": false,
-      "pushedAt": "2026-12-20",
+      "pushedAt": "2026-12-28",
+      "stale": false,
+      "vanished": false,
+      "lastSeen": null
+    },
+    {
+      "repo": "resume-generator",
+      "project": "resume-generator",
+      "one_line": "Markdown-to-PDF resume and CV generator with versioned sources, design tokens, auto-fit layout, and ATS-friendly templates",
+      "stack": [
+        "TypeScript"
+      ],
+      "status": "active",
+      "since": "2026-12-27",
+      "capabilities": [],
+      "limits": [],
+      "updated": "2026-12-27",
+      "draft": false,
+      "pushedAt": "2026-12-27",
+      "stale": false,
+      "vanished": false,
+      "lastSeen": null
+    },
+    {
+      "repo": "shimmering",
+      "project": "shimmering",
+      "one_line": "Never-breaks launchers for moving AI/MCP upstreams: muse, hand-mcp, donsetch & rea-agents behind stable pin/bare modes, with fallback to local installs. MCP stdio, OpenCode, Claude Code, Cursor.",
+      "stack": [
+        "JavaScript"
+      ],
+      "status": "active",
+      "since": "2026-12-26",
+      "capabilities": [],
+      "limits": [],
+      "updated": "2026-12-26",
+      "draft": false,
+      "pushedAt": "2026-12-26",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -220,7 +274,7 @@
     {
       "repo": "spotify-playlist-to-youtube",
       "project": "spotify-playlist-to-youtube",
-      "one_line": "Copy a public Spotify playlist into YouTube Music without an API key.",
+      "one_line": "Copy a public Spotify playlist into YouTube Music without an API key — native Windows Rust desktop app.",
       "stack": [
         "Rust"
       ],
@@ -228,9 +282,9 @@
       "since": "2026-11-11",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-20",
+      "updated": "2026-12-28",
       "draft": false,
-      "pushedAt": "2026-12-20",
+      "pushedAt": "2026-12-28",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -240,15 +294,15 @@
       "project": "super-agency",
       "one_line": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.",
       "stack": [
-        "Shell"
+        "Python"
       ],
       "status": "active",
       "since": "2026-12-21",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-22",
+      "updated": "2026-12-28",
       "draft": false,
-      "pushedAt": "2026-12-22",
+      "pushedAt": "2026-12-28",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -256,17 +310,17 @@
     {
       "repo": "tinypowers",
       "project": "tinypowers",
-      "one_line": "An agentic skills framework & software development methodology that works.",
+      "one_line": "One-binary task router for AI agents: routes any prompt to the right workflow mode (human/agent/ultra) and skill procedure. 17 embedded manuals, Go, OpenCode + Muse plugins.",
       "stack": [
-        "Shell"
+        "JavaScript"
       ],
       "status": "active",
       "since": "2026-12-17",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-19",
+      "updated": "2026-12-28",
       "draft": false,
-      "pushedAt": "2026-12-19",
+      "pushedAt": "2026-12-28",
       "stale": false,
       "vanished": false,
       "lastSeen": null
@@ -274,7 +328,7 @@
     {
       "repo": "vencord-bootstrap",
       "project": "vencord-bootstrap",
-      "one_line": "Install and repair Vencord from the official upstream release with one PowerShell line.",
+      "one_line": "Install and repair Vencord from the official upstream release with one PowerShell line",
       "stack": [
         "PowerShell"
       ],
@@ -282,9 +336,9 @@
       "since": "2026-09-26",
       "capabilities": [],
       "limits": [],
-      "updated": "2026-12-20",
+      "updated": "2026-12-26",
       "draft": false,
-      "pushedAt": "2026-12-20",
+      "pushedAt": "2026-12-26",
       "stale": false,
       "vanished": false,
       "lastSeen": null

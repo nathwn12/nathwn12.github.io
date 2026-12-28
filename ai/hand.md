@@ -2,7 +2,7 @@
 project: hand
 repo: hand
 url: https://github.com/nathwn12/hand
-one_line: Give an AI agent one MCP server for headless Chrome and the Windows desktop: 11 tools, one Rust binary, background-first delivery, no pointer steal.
+one_line: MCP server for AI agents: headless browser automation (CDP) + Windows desktop automation in one Rust binary — 11 tools, background-first, no pointer steal. Model Context Protocol server for computer use.
 stack: [Rust]
 topics: [Rust, MCP stdio, CDP, Win32, UIA]
 language: Rust
@@ -10,19 +10,19 @@ status: active
 since: 2026-11-17
 capabilities: []
 limits: []
-updated: 2026-12-20
+updated: 2026-12-28
 draft: false
-measured: 2026-12-22
+measured: 2026-12-28
 stale: false
 vanished: false
 ---
 
 # hand
 
-Give an AI agent one MCP server for headless Chrome and the Windows desktop: 11 tools, one Rust binary, background-first delivery, no pointer steal.
+MCP server for AI agents: headless browser automation (CDP) + Windows desktop automation in one Rust binary — 11 tools, background-first, no pointer steal. Model Context Protocol server for computer use.
 
-GitHub description: Give an AI agent one MCP server for headless Chrome and the Windows desktop: 11 tools, one Rust binary, background-first delivery, no pointer steal.
+GitHub description: MCP server for AI agents: headless browser automation (CDP) + Windows desktop automation in one Rust binary — 11 tools, background-first, no pointer steal. Model Context Protocol server for computer use.
 
-npm: hand-mcp — 30-day 6625, all-time 8396 (snapshot 2026-12-26).
+npm: hand-mcp — 30-day 6652, all-time 8468 (snapshot 2026-12-27).
 
-Measured: repos 2026-12-22 · summaries 2026-12-22 · stats 2026-12-26. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-28 · summaries 2026-12-28 · stats 2026-12-27. Schema nathwn12/ai-card/1.
