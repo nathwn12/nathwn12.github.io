@@ -316,8 +316,8 @@ export const projects: ProjectLore[] = [
   {
     id: "17",
     name: "opencode3-rust",
-    dir: "opencode3-wrapper",
-    url: "https://github.com/nathwn12/opencode3-wrapper",
+    dir: "opencode3-rust",
+    url: "https://github.com/nathwn12/opencode3-rust",
     kind: "Tool",
     role: "Own brand",
     year: "2026",
