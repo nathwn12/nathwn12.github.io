@@ -11,9 +11,14 @@ permissions:
   contents: read
   pull-requests: read
 
+concurrency:
+  group: docs-report-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
+
 jobs:
   docs-report:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Scope
         id: scope

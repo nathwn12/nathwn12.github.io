@@ -18,6 +18,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -46,7 +47,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           branch="chore/ai-cards-$(date -u +%Y%m%d%H%M%S)"
           git checkout -b "$branch"
-          git add ai/*.json ai/*.md ai/llms.txt
+          git add -A -- ai
           git commit -m "chore: refresh the per-repository ai cards"
           git push --set-upstream origin "$branch"
           existing_pr=$(gh pr list --head "$branch" --state open --json url --jq '.[0].url // empty')

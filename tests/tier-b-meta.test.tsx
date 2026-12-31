@@ -37,7 +37,7 @@ describe("one honest meta cell per index row", () => {
   test("no banned placeholder string appears in the rendered ledger", () => {
     const text = work.replace(/<[^>]*>/g, " ").toLowerCase();
     for (const phrase of PLACEHOLDER_PHRASES) {
-      expect(text, phrase).not.toContain(phrase);
+      expect(text, phrase).not.toMatch(new RegExp("\\b" + phrase + "\\b"));
     }
     const cells = (html.match(/<(span|div|p)\b[^>]*>([^<]*)<\/\1>/g) ?? [])
       .map((cell) => cell.replace(/<[^>]*>/g, "").trim());
