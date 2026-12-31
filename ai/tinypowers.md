@@ -27,4 +27,4 @@ Fork of obra/superpowers.
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-28 · summaries 2026-12-28 · stats 2026-12-27. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-28 · summaries 2026-12-28 · stats 2026-12-30. Schema nathwn12/ai-card/1.
