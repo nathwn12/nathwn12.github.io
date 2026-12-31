@@ -1,6 +1,6 @@
 {
   "source": "npm download-count API and GitHub GraphQL, measured by scripts/open-source-stats.mjs",
-  "generatedAt": "2026-12-31T13:48:39.887Z",
+  "generatedAt": "2026-12-31T23:04:06.264Z",
   "snapshotDate": "2026-12-30",
   "npmMonth": 33813,
   "npmAllTime": 88200,
@@ -72,9 +72,9 @@
     }
   ],
   "github": {
-    "contributions": 7838,
-    "commits": 4577,
-    "pullRequests": 1060,
+    "contributions": 7878,
+    "commits": 4600,
+    "pullRequests": 1077,
     "calendarRange": [
       "2025-12-28",
       "2026-12-31"
@@ -199,7 +199,7 @@
     },
     {
       "date": "2026-12-31",
-      "value": 57
+      "value": 97
     }
   ]
 }
