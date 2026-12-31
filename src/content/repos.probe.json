@@ -1,9 +1,9 @@
 {
-  "measuredAt": "2026-12-22",
+  "measuredAt": "2026-12-28",
   "command": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
   "accountCommand": "gh api users/nathwn12 --jq .public_repos",
-  "publicRepos": 19,
-  "publishedRepos": 19,
+  "publicRepos": 20,
+  "publishedRepos": 20,
   "repos": [
     {
       "name": "aimp-discord-presence",
@@ -13,8 +13,8 @@
       "parent": "Exle/aimp-discord-presence",
       "primaryLanguage": "C++",
       "createdAt": "2026-10-01",
-      "pushedAt": "2026-12-20",
-      "description": "Show what AIMP is playing as a Discord Rich Presence with artist, track and album art."
+      "pushedAt": "2026-12-26",
+      "description": "Show what AIMP is playing as a Discord Rich Presence with artist, track and matched album art. Maintenance fork of Exle/aimp-discord-presence."
     },
     {
       "name": "arc-installer",
@@ -24,8 +24,8 @@
       "parent": null,
       "primaryLanguage": "Rust",
       "createdAt": "2026-10-14",
-      "pushedAt": "2026-12-17",
-      "description": "Install, remove, and repair the ARC icon theme on Windows 10 and 11."
+      "pushedAt": "2026-12-28",
+      "description": "Install, remove and repair the ARC icon theme on portable Rust exe for Windows 10/11 - embedded payload, 5 variants, CLI + GUI, no runtime needed"
     },
     {
       "name": "bytefry",
@@ -35,8 +35,19 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-11-16",
-      "pushedAt": "2026-12-16",
-      "description": "Deep-fry images locally on Windows with repeat JPEG crush, a bulge and five filters."
+      "pushedAt": "2026-12-26",
+      "description": "Deep-fry images locally on Windows with repeat JPEG crush, a bulge pinch and five filters - offline C#/WinForms + WebView2 desktop app, no uploads"
+    },
+    {
+      "name": "forgers",
+      "isArchived": false,
+      "visibility": "PUBLIC",
+      "isFork": false,
+      "parent": null,
+      "primaryLanguage": "Python",
+      "createdAt": "2026-12-24",
+      "pushedAt": "2026-12-28",
+      "description": "Three model-agnostic read/write CLI wrappers (Python, Go, Rust) forged to one spec and raced; Rust default, Python fallback"
     },
     {
       "name": "gladius",
@@ -46,8 +57,8 @@
       "parent": null,
       "primaryLanguage": "Rust",
       "createdAt": "2026-10-11",
-      "pushedAt": "2026-12-20",
-      "description": "Give agents a headless browser over MCP/CDP to test, screenshot, and check layout — no Node or Playwright in the runtime."
+      "pushedAt": "2026-12-28",
+      "description": "MCP server giving AI agents a headless browser over CDP: navigate, snapshot, click, screenshot, layout checks — one Rust binary, pinned Chromium, no Playwright in the runtime. Model Context Protocol browser automation."
     },
     {
       "name": "hand",
@@ -57,8 +68,8 @@
       "parent": null,
       "primaryLanguage": "Rust",
       "createdAt": "2026-11-17",
-      "pushedAt": "2026-12-20",
-      "description": "Give an AI agent one MCP server for headless Chrome and the Windows desktop: 11 tools, one Rust binary, background-first delivery, no pointer steal."
+      "pushedAt": "2026-12-28",
+      "description": "MCP server for AI agents: headless browser automation (CDP) + Windows desktop automation in one Rust binary — 11 tools, background-first, no pointer steal. Model Context Protocol server for computer use."
     },
     {
       "name": "my-chromium-extensions",
@@ -68,8 +79,8 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-11-02",
-      "pushedAt": "2026-12-20",
-      "description": "Normalize per-site loudness, slow playback with reverb, and report Crunchyroll and YouTube Music presence."
+      "pushedAt": "2026-12-28",
+      "description": "Manifest V3 Chromium extensions for Chrome, Edge & Brave: per-site loudness normalization, slowed reverb for YouTube Music, Discord Rich Presence for YouTube Music & Crunchyroll"
     },
     {
       "name": "my-monkey-scripts",
@@ -79,8 +90,8 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-10-19",
-      "pushedAt": "2026-12-20",
-      "description": "Collects my daily-driver userscripts for Tampermonkey users — vanilla JavaScript."
+      "pushedAt": "2026-12-26",
+      "description": "Daily-driver Tampermonkey userscripts in vanilla JavaScript - TikTok, Kick & YouTube Music optimizers, Nyaa multi-copy magnet links, NPM download stats"
     },
     {
       "name": "nathwn12",
@@ -88,9 +99,9 @@
       "visibility": "PUBLIC",
       "isFork": false,
       "parent": null,
-      "primaryLanguage": "JavaScript",
+      "primaryLanguage": "HTML",
       "createdAt": "2026-10-02",
-      "pushedAt": "2026-12-19",
+      "pushedAt": "2026-12-28",
       "description": "Profile README. The work lives in the repos linked below."
     },
     {
@@ -101,8 +112,8 @@
       "parent": null,
       "primaryLanguage": "TypeScript",
       "createdAt": "2026-04-05",
-      "pushedAt": "2026-12-22",
-      "description": "AI Forward Engineer portfolio: agentic systems, MCP servers, resume and measured work — one page."
+      "pushedAt": "2026-12-28",
+      "description": "AI Forward Engineer portfolio — MCP servers, agentic systems, browser & desktop agents, OpenCode tooling, resume. Live GitHub Pages site."
     },
     {
       "name": "oc-collections",
@@ -112,30 +123,19 @@
       "parent": null,
       "primaryLanguage": "JavaScript",
       "createdAt": "2026-10-08",
-      "pushedAt": "2026-12-22",
-      "description": "Install OpenCode plugins, MCP servers, and CLIs one package at a time from a single npm workspace."
+      "pushedAt": "2026-12-28",
+      "description": "OpenCode plugins, MCP servers & CLIs in one npm/Bun monorepo - install individually: oc-flight-deck, oc-talk, oc-phone-link, janua, oc-title & more (OpenCode 2)"
     },
     {
-      "name": "opencode3-wrapper",
+      "name": "opencode3-rust",
       "isArchived": false,
       "visibility": "PUBLIC",
       "isFork": false,
       "parent": null,
       "primaryLanguage": "Rust",
       "createdAt": "2026-12-17",
-      "pushedAt": "2026-12-17",
+      "pushedAt": "2026-12-28",
       "description": "Native Rust launcher and self-updater for the OpenCode native client (cli-rs) with plugin TUI compat layer"
-    },
-    {
-      "name": "pear-slowed-reverb",
-      "isArchived": false,
-      "visibility": "PUBLIC",
-      "isFork": true,
-      "parent": "pear-devs/pear-desktop",
-      "primaryLanguage": "TypeScript",
-      "createdAt": "2026-09-04",
-      "pushedAt": "2026-12-20",
-      "description": "Play YouTube Music on Windows with a maintained Pear Desktop fork that ships its own builds."
     },
     {
       "name": "potflix",
@@ -145,8 +145,8 @@
       "parent": null,
       "primaryLanguage": "Rust",
       "createdAt": "2026-10-04",
-      "pushedAt": "2026-12-20",
-      "description": "Show what PotPlayer is playing on your Discord profile with matched artwork and episode details."
+      "pushedAt": "2026-12-28",
+      "description": "Show what PotPlayer is playing on your Discord profile with matched artwork and episode details - Rust Windows tray app using Discord Rich Presence"
     },
     {
       "name": "puppet",
@@ -156,19 +156,30 @@
       "parent": null,
       "primaryLanguage": "Rust",
       "createdAt": "2026-10-11",
-      "pushedAt": "2026-12-20",
-      "description": "Drive Windows apps over MCP without stealing focus or moving the pointer: screenshot, windows, input, and cursor."
+      "pushedAt": "2026-12-28",
+      "description": "MCP server to drive Windows apps for AI agents without stealing focus or moving the pointer: list windows, read elements, screenshot, act in background. Rust Model Context Protocol desktop automation / computer use."
     },
     {
-      "name": "slowburn",
+      "name": "resume-generator",
       "isArchived": false,
       "visibility": "PUBLIC",
       "isFork": false,
       "parent": null,
       "primaryLanguage": "TypeScript",
-      "createdAt": "2026-10-05",
-      "pushedAt": "2026-12-21",
-      "description": "Slow tracks, add reverb, and save an A-B loop per song on Windows."
+      "createdAt": "2026-12-27",
+      "pushedAt": "2026-12-27",
+      "description": "Markdown-to-PDF resume and CV generator with versioned sources, design tokens, auto-fit layout, and ATS-friendly templates"
+    },
+    {
+      "name": "shimmering",
+      "isArchived": false,
+      "visibility": "PUBLIC",
+      "isFork": false,
+      "parent": null,
+      "primaryLanguage": "JavaScript",
+      "createdAt": "2026-12-26",
+      "pushedAt": "2026-12-26",
+      "description": "Never-breaks launchers for moving AI/MCP upstreams: muse, hand-mcp, donsetch & rea-agents behind stable pin/bare modes, with fallback to local installs. MCP stdio, OpenCode, Claude Code, Cursor."
     },
     {
       "name": "spotify-playlist-to-youtube",
@@ -178,8 +189,8 @@
       "parent": null,
       "primaryLanguage": "Rust",
       "createdAt": "2026-11-11",
-      "pushedAt": "2026-12-20",
-      "description": "Copy a public Spotify playlist into YouTube Music without an API key."
+      "pushedAt": "2026-12-28",
+      "description": "Copy a public Spotify playlist into YouTube Music without an API key — native Windows Rust desktop app."
     },
     {
       "name": "super-agency",
@@ -187,9 +198,9 @@
       "visibility": "PUBLIC",
       "isFork": true,
       "parent": "msitarzewski/agency-agents",
-      "primaryLanguage": "Shell",
+      "primaryLanguage": "Python",
       "createdAt": "2026-12-21",
-      "pushedAt": "2026-12-22",
+      "pushedAt": "2026-12-28",
       "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables."
     },
     {
@@ -198,10 +209,10 @@
       "visibility": "PUBLIC",
       "isFork": true,
       "parent": "obra/superpowers",
-      "primaryLanguage": "Shell",
+      "primaryLanguage": "JavaScript",
       "createdAt": "2026-12-17",
-      "pushedAt": "2026-12-19",
-      "description": "An agentic skills framework & software development methodology that works."
+      "pushedAt": "2026-12-28",
+      "description": "One-binary task router for AI agents: routes any prompt to the right workflow mode (human/agent/ultra) and skill procedure. 17 embedded manuals, Go, OpenCode + Muse plugins."
     },
     {
       "name": "vencord-bootstrap",
@@ -211,8 +222,8 @@
       "parent": "Vencord/Installer",
       "primaryLanguage": "PowerShell",
       "createdAt": "2026-09-26",
-      "pushedAt": "2026-12-20",
-      "description": "Install and repair Vencord from the official upstream release with one PowerShell line."
+      "pushedAt": "2026-12-26",
+      "description": "Install and repair Vencord from the official upstream release with one PowerShell line"
     }
   ]
 }

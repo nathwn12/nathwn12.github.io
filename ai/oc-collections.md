@@ -2,7 +2,7 @@
 project: oc-collections
 repo: oc-collections
 url: https://github.com/nathwn12/oc-collections
-one_line: Install OpenCode plugins, MCP servers, and CLIs one package at a time from a single npm workspace.
+one_line: OpenCode plugins, MCP servers & CLIs in one npm/Bun monorepo - install individually: oc-flight-deck, oc-talk, oc-phone-link, janua, oc-title & more (OpenCode 2)
 stack: [JavaScript]
 topics: [JavaScript, TypeScript, npm workspaces, OpenCode plugin API, MCP]
 language: JavaScript
@@ -10,19 +10,19 @@ status: active
 since: 2026-10-08
 capabilities: []
 limits: []
-updated: 2026-12-22
+updated: 2026-12-28
 draft: false
-measured: 2026-12-22
+measured: 2026-12-28
 stale: false
 vanished: false
 ---
 
 # oc-collections
 
-Install OpenCode plugins, MCP servers, and CLIs one package at a time from a single npm workspace.
+OpenCode plugins, MCP servers & CLIs in one npm/Bun monorepo - install individually: oc-flight-deck, oc-talk, oc-phone-link, janua, oc-title & more (OpenCode 2)
 
-GitHub description: Install OpenCode plugins, MCP servers, and CLIs one package at a time from a single npm workspace.
+GitHub description: OpenCode plugins, MCP servers & CLIs in one npm/Bun monorepo - install individually: oc-flight-deck, oc-talk, oc-phone-link, janua, oc-title & more (OpenCode 2)
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-22 · summaries 2026-12-22 · stats 2026-12-26. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-28 · summaries 2026-12-28 · stats 2026-12-27. Schema nathwn12/ai-card/1.

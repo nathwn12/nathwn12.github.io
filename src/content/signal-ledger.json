@@ -15,8 +15,8 @@
       "sourceField": "activity[].value",
       "sourceUrl": "https://docs.github.com/en/graphql",
       "sourceCommand": "node scripts/open-source-stats.mjs",
-      "sourceDate": "2026-12-26",
-      "period": "through 2026-12-26",
+      "sourceDate": "2026-12-27",
+      "period": "through 2026-12-28",
       "status": "fresh",
       "value": 30,
       "rendered": "30"
@@ -28,11 +28,11 @@
       "sourceField": "github.commits",
       "sourceUrl": "https://docs.github.com/en/graphql",
       "sourceCommand": "node scripts/open-source-stats.mjs",
-      "sourceDate": "2026-12-26",
-      "period": "annual through 2026-12-26",
+      "sourceDate": "2026-12-28",
+      "period": "annual through 2026-12-28",
       "status": "fresh",
-      "value": null,
-      "rendered": "unavailable"
+      "value": 4500,
+      "rendered": "4,500"
     },
     {
       "id": "github.contributions",
@@ -41,11 +41,11 @@
       "sourceField": "github.contributions",
       "sourceUrl": "https://docs.github.com/en/graphql",
       "sourceCommand": "node scripts/open-source-stats.mjs",
-      "sourceDate": "2026-12-26",
-      "period": "annual through 2026-12-26",
+      "sourceDate": "2026-12-28",
+      "period": "annual through 2026-12-28",
       "status": "fresh",
-      "value": null,
-      "rendered": "unavailable"
+      "value": 7609,
+      "rendered": "7,609"
     },
     {
       "id": "github.pullRequests",
@@ -54,228 +54,228 @@
       "sourceField": "github.pullRequests",
       "sourceUrl": "https://docs.github.com/en/graphql",
       "sourceCommand": "node scripts/open-source-stats.mjs",
-      "sourceDate": "2026-12-26",
-      "period": "annual through 2026-12-26",
+      "sourceDate": "2026-12-28",
+      "period": "annual through 2026-12-28",
       "status": "fresh",
-      "value": null,
-      "rendered": "unavailable"
+      "value": 1017,
+      "rendered": "1,017"
     },
     {
       "id": "npm.lifetime",
       "label": "npm lifetime downloads",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "total",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
       "status": "fresh",
-      "value": 85425,
-      "rendered": "85,425"
+      "value": 85945,
+      "rendered": "85,945"
     },
     {
       "id": "npm.month",
       "label": "npm downloads in the newest 30-day window",
       "sourceFile": "src/content/open-source-stats.json",
       "sourceField": "npmMonth",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/open-source-stats.mjs",
-      "sourceDate": "2026-12-26",
-      "period": "30 days through 2026-12-26",
+      "sourceDate": "2026-12-27",
+      "period": "30 days through 2026-12-27",
       "status": "fresh",
-      "value": 42059,
-      "rendered": "42,059"
+      "value": 41438,
+      "rendered": "41,438"
     },
     {
       "id": "npm.newest",
       "label": "newest npm-reported day",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "packages[].daily[last]",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "one UTC day, provisional while npm settles it",
       "status": "provisional",
-      "value": 545,
-      "rendered": "545"
+      "value": 520,
+      "rendered": "520"
     },
     {
       "id": "npm.package.@nathwn12/janua",
       "label": "lifetime downloads for @nathwn12/janua",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "packages[name=@nathwn12/janua].downloads",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
       "status": "fresh",
-      "value": 5502,
-      "rendered": "5,502"
+      "value": 5557,
+      "rendered": "5,557"
     },
     {
       "id": "npm.package.@nathwn12/oc-bifrost",
       "label": "lifetime downloads for @nathwn12/oc-bifrost",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "packages[name=@nathwn12/oc-bifrost].downloads",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
       "status": "fresh",
-      "value": 9943,
-      "rendered": "9,943"
+      "value": 9957,
+      "rendered": "9,957"
     },
     {
       "id": "npm.package.gladius-mcp",
       "label": "lifetime downloads for gladius-mcp",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "packages[name=gladius-mcp].downloads",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
       "status": "fresh",
-      "value": 5752,
-      "rendered": "5,752"
+      "value": 5799,
+      "rendered": "5,799"
     },
     {
       "id": "npm.package.hand-mcp",
       "label": "lifetime downloads for hand-mcp",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "packages[name=hand-mcp].downloads",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
       "status": "fresh",
-      "value": 8396,
-      "rendered": "8,396"
+      "value": 8468,
+      "rendered": "8,468"
     },
     {
       "id": "npm.package.oc-discord-rpc",
       "label": "lifetime downloads for oc-discord-rpc",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "packages[name=oc-discord-rpc].downloads",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
       "status": "fresh",
-      "value": 3513,
-      "rendered": "3,513"
+      "value": 3520,
+      "rendered": "3,520"
     },
     {
       "id": "npm.package.oc-flight-deck",
       "label": "lifetime downloads for oc-flight-deck",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "packages[name=oc-flight-deck].downloads",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
       "status": "fresh",
-      "value": 15079,
-      "rendered": "15,079"
+      "value": 15179,
+      "rendered": "15,179"
     },
     {
       "id": "npm.package.oc-harness-setup",
       "label": "lifetime downloads for oc-harness-setup",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "packages[name=oc-harness-setup].downloads",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
       "status": "fresh",
-      "value": 6039,
-      "rendered": "6,039"
+      "value": 6071,
+      "rendered": "6,071"
     },
     {
       "id": "npm.package.oc-phone-link",
       "label": "lifetime downloads for oc-phone-link",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "packages[name=oc-phone-link].downloads",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
       "status": "fresh",
-      "value": 3755,
-      "rendered": "3,755"
+      "value": 3795,
+      "rendered": "3,795"
     },
     {
       "id": "npm.package.oc-plugin-view",
       "label": "lifetime downloads for oc-plugin-view",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "packages[name=oc-plugin-view].downloads",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
       "status": "fresh",
-      "value": 2626,
-      "rendered": "2,626"
+      "value": 2644,
+      "rendered": "2,644"
     },
     {
       "id": "npm.package.oc-talk",
       "label": "lifetime downloads for oc-talk",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "packages[name=oc-talk].downloads",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
       "status": "fresh",
-      "value": 7675,
-      "rendered": "7,675"
+      "value": 7683,
+      "rendered": "7,683"
     },
     {
       "id": "npm.package.oc-title",
       "label": "lifetime downloads for oc-title",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "packages[name=oc-title].downloads",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
       "status": "fresh",
-      "value": 3574,
-      "rendered": "3,574"
+      "value": 3602,
+      "rendered": "3,602"
     },
     {
       "id": "npm.package.puppet-mcp",
       "label": "lifetime downloads for puppet-mcp",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "packages[name=puppet-mcp].downloads",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
       "status": "fresh",
-      "value": 8217,
-      "rendered": "8,217"
+      "value": 8264,
+      "rendered": "8,264"
     },
     {
       "id": "npm.package.rea-shim",
       "label": "lifetime downloads for rea-shim",
       "sourceFile": "src/content/npm-downloads.json",
       "sourceField": "packages[name=rea-shim].downloads",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": "every npm-reported daily download bucket from each package's creation day through npm's newest reported UTC day",
       "status": "fresh",
-      "value": 5354,
-      "rendered": "5,354"
+      "value": 5406,
+      "rendered": "5,406"
     },
     {
       "id": "npm.packages",
       "label": "tracked npm packages",
       "sourceFile": "src/content/npm-packages.json",
       "sourceField": "length",
-      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-26/<package>",
+      "sourceUrl": "https://api.npmjs.org/downloads/point/2000-01-01:2026-12-27/<package>",
       "sourceCommand": "node scripts/npm-downloads.mjs",
-      "sourceDate": "2026-12-26",
+      "sourceDate": "2026-12-27",
       "period": null,
       "status": "fresh",
       "value": 13,
@@ -288,11 +288,11 @@
       "sourceField": "repos[name=aimp-discord-presence]",
       "sourceUrl": "https://github.com/nathwn12/aimp-discord-presence",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-26",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Show what AIMP is playing as a Discord Rich Presence with artist, track and album art."
+      "rendered": "Show what AIMP is playing as a Discord Rich Presence with artist, track and matched album art. Maintenance fork of Exle/aimp-discord-presence."
     },
     {
       "id": "project.arc-installer",
@@ -301,11 +301,11 @@
       "sourceField": "repos[name=arc-installer]",
       "sourceUrl": "https://github.com/nathwn12/arc-installer",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-17",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Install, remove, and repair the ARC icon theme on Windows 10 and 11."
+      "rendered": "Install, remove and repair the ARC icon theme on portable Rust exe for Windows 10/11 - embedded payload, 5 variants, CLI + GUI, no runtime needed"
     },
     {
       "id": "project.bytefry",
@@ -314,11 +314,24 @@
       "sourceField": "repos[name=bytefry]",
       "sourceUrl": "https://github.com/nathwn12/bytefry",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-16",
+      "sourceDate": "2026-12-26",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Deep-fry images locally on Windows with repeat JPEG crush, a bulge and five filters."
+      "rendered": "Deep-fry images locally on Windows with repeat JPEG crush, a bulge pinch and five filters - offline C#/WinForms + WebView2 desktop app, no uploads"
+    },
+    {
+      "id": "project.forgers",
+      "label": "listed project forgers",
+      "sourceFile": "src/content/repos.probe.json",
+      "sourceField": "repos[name=forgers]",
+      "sourceUrl": "https://github.com/nathwn12/forgers",
+      "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
+      "sourceDate": "2026-12-28",
+      "period": null,
+      "status": "fresh",
+      "value": null,
+      "rendered": "Three model-agnostic read/write CLI wrappers (Python, Go, Rust) forged to one spec and raced; Rust default, Python fallback"
     },
     {
       "id": "project.gladius",
@@ -327,11 +340,11 @@
       "sourceField": "repos[name=gladius]",
       "sourceUrl": "https://github.com/nathwn12/gladius",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Give agents a headless browser over MCP/CDP to test, screenshot, and check layout — no Node or Playwright in the runtime."
+      "rendered": "MCP server giving AI agents a headless browser over CDP: navigate, snapshot, click, screenshot, layout checks — one Rust binary, pinned Chromium, no Playwright in the runtime. Model Context Protocol browser automation."
     },
     {
       "id": "project.hand",
@@ -340,11 +353,11 @@
       "sourceField": "repos[name=hand]",
       "sourceUrl": "https://github.com/nathwn12/hand",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Give an AI agent one MCP server for headless Chrome and the Windows desktop: 11 tools, one Rust binary, background-first delivery, no pointer steal."
+      "rendered": "MCP server for AI agents: headless browser automation (CDP) + Windows desktop automation in one Rust binary — 11 tools, background-first, no pointer steal. Model Context Protocol server for computer use."
     },
     {
       "id": "project.my-chromium-extensions",
@@ -353,11 +366,11 @@
       "sourceField": "repos[name=my-chromium-extensions]",
       "sourceUrl": "https://github.com/nathwn12/my-chromium-extensions",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Normalize per-site loudness, slow playback with reverb, and report Crunchyroll and YouTube Music presence."
+      "rendered": "Manifest V3 Chromium extensions for Chrome, Edge & Brave: per-site loudness normalization, slowed reverb for YouTube Music, Discord Rich Presence for YouTube Music & Crunchyroll"
     },
     {
       "id": "project.my-monkey-scripts",
@@ -366,11 +379,11 @@
       "sourceField": "repos[name=my-monkey-scripts]",
       "sourceUrl": "https://github.com/nathwn12/my-monkey-scripts",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-26",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Collects my daily-driver userscripts for Tampermonkey users — vanilla JavaScript."
+      "rendered": "Daily-driver Tampermonkey userscripts in vanilla JavaScript - TikTok, Kick & YouTube Music optimizers, Nyaa multi-copy magnet links, NPM download stats"
     },
     {
       "id": "project.nathwn12",
@@ -379,7 +392,7 @@
       "sourceField": "repos[name=nathwn12]",
       "sourceUrl": "https://github.com/nathwn12/nathwn12",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-19",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
@@ -392,11 +405,11 @@
       "sourceField": "repos[name=nathwn12.github.io]",
       "sourceUrl": "https://github.com/nathwn12/nathwn12.github.io",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-22",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "AI Forward Engineer portfolio: agentic systems, MCP servers, resume and measured work — one page."
+      "rendered": "AI Forward Engineer portfolio — MCP servers, agentic systems, browser & desktop agents, OpenCode tooling, resume. Live GitHub Pages site."
     },
     {
       "id": "project.oc-collections",
@@ -405,37 +418,24 @@
       "sourceField": "repos[name=oc-collections]",
       "sourceUrl": "https://github.com/nathwn12/oc-collections",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-22",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Install OpenCode plugins, MCP servers, and CLIs one package at a time from a single npm workspace."
+      "rendered": "OpenCode plugins, MCP servers & CLIs in one npm/Bun monorepo - install individually: oc-flight-deck, oc-talk, oc-phone-link, janua, oc-title & more (OpenCode 2)"
     },
     {
-      "id": "project.opencode3-wrapper",
-      "label": "listed project opencode3-wrapper",
+      "id": "project.opencode3-rust",
+      "label": "listed project opencode3-rust",
       "sourceFile": "src/content/repos.probe.json",
-      "sourceField": "repos[name=opencode3-wrapper]",
-      "sourceUrl": "https://github.com/nathwn12/opencode3-wrapper",
+      "sourceField": "repos[name=opencode3-rust]",
+      "sourceUrl": "https://github.com/nathwn12/opencode3-rust",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-17",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
       "rendered": "Native Rust launcher and self-updater for the OpenCode native client (cli-rs) with plugin TUI compat layer"
-    },
-    {
-      "id": "project.pear-slowed-reverb",
-      "label": "listed project pear-slowed-reverb",
-      "sourceFile": "src/content/repos.probe.json",
-      "sourceField": "repos[name=pear-slowed-reverb]",
-      "sourceUrl": "https://github.com/nathwn12/pear-slowed-reverb",
-      "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
-      "period": null,
-      "status": "fresh",
-      "value": null,
-      "rendered": "Play YouTube Music on Windows with a maintained Pear Desktop fork that ships its own builds."
     },
     {
       "id": "project.potflix",
@@ -444,11 +444,11 @@
       "sourceField": "repos[name=potflix]",
       "sourceUrl": "https://github.com/nathwn12/potflix",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Show what PotPlayer is playing on your Discord profile with matched artwork and episode details."
+      "rendered": "Show what PotPlayer is playing on your Discord profile with matched artwork and episode details - Rust Windows tray app using Discord Rich Presence"
     },
     {
       "id": "project.puppet",
@@ -457,24 +457,37 @@
       "sourceField": "repos[name=puppet]",
       "sourceUrl": "https://github.com/nathwn12/puppet",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Drive Windows apps over MCP without stealing focus or moving the pointer: screenshot, windows, input, and cursor."
+      "rendered": "MCP server to drive Windows apps for AI agents without stealing focus or moving the pointer: list windows, read elements, screenshot, act in background. Rust Model Context Protocol desktop automation / computer use."
     },
     {
-      "id": "project.slowburn",
-      "label": "listed project slowburn",
+      "id": "project.resume-generator",
+      "label": "listed project resume-generator",
       "sourceFile": "src/content/repos.probe.json",
-      "sourceField": "repos[name=slowburn]",
-      "sourceUrl": "https://github.com/nathwn12/slowburn",
+      "sourceField": "repos[name=resume-generator]",
+      "sourceUrl": "https://github.com/nathwn12/resume-generator",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-21",
+      "sourceDate": "2026-12-27",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Slow tracks, add reverb, and save an A-B loop per song on Windows."
+      "rendered": "Markdown-to-PDF resume and CV generator with versioned sources, design tokens, auto-fit layout, and ATS-friendly templates"
+    },
+    {
+      "id": "project.shimmering",
+      "label": "listed project shimmering",
+      "sourceFile": "src/content/repos.probe.json",
+      "sourceField": "repos[name=shimmering]",
+      "sourceUrl": "https://github.com/nathwn12/shimmering",
+      "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
+      "sourceDate": "2026-12-26",
+      "period": null,
+      "status": "fresh",
+      "value": null,
+      "rendered": "Never-breaks launchers for moving AI/MCP upstreams: muse, hand-mcp, donsetch & rea-agents behind stable pin/bare modes, with fallback to local installs. MCP stdio, OpenCode, Claude Code, Cursor."
     },
     {
       "id": "project.spotify-playlist-to-youtube",
@@ -483,11 +496,11 @@
       "sourceField": "repos[name=spotify-playlist-to-youtube]",
       "sourceUrl": "https://github.com/nathwn12/spotify-playlist-to-youtube",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Copy a public Spotify playlist into YouTube Music without an API key."
+      "rendered": "Copy a public Spotify playlist into YouTube Music without an API key — native Windows Rust desktop app."
     },
     {
       "id": "project.super-agency",
@@ -496,7 +509,7 @@
       "sourceField": "repos[name=super-agency]",
       "sourceUrl": "https://github.com/nathwn12/super-agency",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-22",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
@@ -509,11 +522,11 @@
       "sourceField": "repos[name=tinypowers]",
       "sourceUrl": "https://github.com/nathwn12/tinypowers",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-19",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "An agentic skills framework & software development methodology that works."
+      "rendered": "One-binary task router for AI agents: routes any prompt to the right workflow mode (human/agent/ultra) and skill procedure. 17 embedded manuals, Go, OpenCode + Muse plugins."
     },
     {
       "id": "project.vencord-bootstrap",
@@ -522,11 +535,11 @@
       "sourceField": "repos[name=vencord-bootstrap]",
       "sourceUrl": "https://github.com/nathwn12/vencord-bootstrap",
       "sourceCommand": "gh repo list nathwn12 --limit 200 --json name,isFork,isArchived,visibility,primaryLanguage,createdAt,pushedAt,description",
-      "sourceDate": "2026-12-20",
+      "sourceDate": "2026-12-26",
       "period": null,
       "status": "fresh",
       "value": null,
-      "rendered": "Install and repair Vencord from the official upstream release with one PowerShell line."
+      "rendered": "Install and repair Vencord from the official upstream release with one PowerShell line"
     },
     {
       "id": "repos.public",
@@ -535,11 +548,11 @@
       "sourceField": "publicRepos",
       "sourceUrl": "https://github.com/nathwn12?tab=repositories",
       "sourceCommand": "gh api users/nathwn12 --jq .public_repos",
-      "sourceDate": "2026-12-22",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
-      "value": 19,
-      "rendered": "19"
+      "value": 20,
+      "rendered": "20"
     },
     {
       "id": "repos.published",
@@ -548,11 +561,11 @@
       "sourceField": "publishedRepos",
       "sourceUrl": "https://github.com/nathwn12?tab=repositories",
       "sourceCommand": "gh api users/nathwn12 --jq .public_repos",
-      "sourceDate": "2026-12-22",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
-      "value": 19,
-      "rendered": "19"
+      "value": 20,
+      "rendered": "20"
     },
     {
       "id": "repos.shown",
@@ -561,11 +574,11 @@
       "sourceField": "repos.length",
       "sourceUrl": "https://github.com/nathwn12?tab=repositories",
       "sourceCommand": "gh api users/nathwn12 --jq .public_repos",
-      "sourceDate": "2026-12-22",
+      "sourceDate": "2026-12-28",
       "period": null,
       "status": "fresh",
-      "value": 19,
-      "rendered": "19"
+      "value": 20,
+      "rendered": "20"
     }
   ]
 }

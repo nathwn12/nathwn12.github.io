@@ -2,7 +2,7 @@
 project: my-chromium-extensions
 repo: my-chromium-extensions
 url: https://github.com/nathwn12/my-chromium-extensions
-one_line: Normalize per-site loudness, slow playback with reverb, and report Crunchyroll and YouTube Music presence.
+one_line: Manifest V3 Chromium extensions for Chrome, Edge & Brave: per-site loudness normalization, slowed reverb for YouTube Music, Discord Rich Presence for YouTube Music & Crunchyroll
 stack: [JavaScript]
 topics: [JavaScript, Chrome Extensions, Web Audio API, Native messaging, Discord IPC]
 language: JavaScript
@@ -10,19 +10,19 @@ status: active
 since: 2026-11-02
 capabilities: []
 limits: []
-updated: 2026-12-20
+updated: 2026-12-28
 draft: false
-measured: 2026-12-22
+measured: 2026-12-28
 stale: false
 vanished: false
 ---
 
 # my-chromium-extensions
 
-Normalize per-site loudness, slow playback with reverb, and report Crunchyroll and YouTube Music presence.
+Manifest V3 Chromium extensions for Chrome, Edge & Brave: per-site loudness normalization, slowed reverb for YouTube Music, Discord Rich Presence for YouTube Music & Crunchyroll
 
-GitHub description: Normalize per-site loudness, slow playback with reverb, and report Crunchyroll and YouTube Music presence.
+GitHub description: Manifest V3 Chromium extensions for Chrome, Edge & Brave: per-site loudness normalization, slowed reverb for YouTube Music, Discord Rich Presence for YouTube Music & Crunchyroll
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-22 · summaries 2026-12-22 · stats 2026-12-26. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-28 · summaries 2026-12-28 · stats 2026-12-27. Schema nathwn12/ai-card/1.

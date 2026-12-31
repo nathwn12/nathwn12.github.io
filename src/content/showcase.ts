@@ -17,7 +17,7 @@ const CLAIMS: Readonly<Record<string, string>> = {
   "vencord-bootstrap": "One line to install, repair, or dry-run.",
   bytefry: "Offline image crush, entirely on the machine.",
   tinypowers: "An offline router over 17 embedded manuals.",
-  "opencode3-wrapper": "A 2.7 MB Rust launcher that updates — and rolls back — itself.",
+  "opencode3-rust": "A 2.7 MB Rust launcher that updates — and rolls back — itself.",
 };
 
 const handTools =
@@ -51,7 +51,7 @@ const DETAILS: Readonly<Record<string, string>> = {
     "A WinForms window around WebView2 with the page's network policy closed; save and copy refuse while a render is still in flight.",
   tinypowers:
     "A dependency-free Go binary forked from obra/superpowers, embedding 17 skill manuals (15 upstream plus 2 original) with OpenCode and Muse plugins and routing a task to a workflow mode and procedure — fully offline.",
-  "opencode3-wrapper":
+  "opencode3-rust":
     "A ~2.7 MB native Rust launcher/self-updater for the OpenCode native client: SHA-256-verified downloads, rollback on a failed update, doctor/maintain/compat checks and a plugin TUI compatibility layer.",
 };
 

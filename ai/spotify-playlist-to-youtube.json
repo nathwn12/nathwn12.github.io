@@ -2,8 +2,8 @@
   "schema": "nathwn12/ai-card/1",
   "project": "spotify-playlist-to-youtube",
   "url": "https://github.com/nathwn12/spotify-playlist-to-youtube",
-  "one_line": "Copy a public Spotify playlist into YouTube Music without an API key.",
-  "description": "Copy a public Spotify playlist into YouTube Music without an API key.",
+  "one_line": "Copy a public Spotify playlist into YouTube Music without an API key — native Windows Rust desktop app.",
+  "description": "Copy a public Spotify playlist into YouTube Music without an API key — native Windows Rust desktop app.",
   "language": "Rust",
   "isFork": false,
   "parent": null,
@@ -21,18 +21,18 @@
   "limits": [],
   "status": "active",
   "since": "2026-11-11",
-  "updated": "2026-12-20",
+  "updated": "2026-12-28",
   "draft": false,
   "stale": false,
   "vanished": false,
   "npm": null,
   "dates": {
     "createdAt": "2026-11-11",
-    "pushedAt": "2026-12-20"
+    "pushedAt": "2026-12-28"
   },
   "measuredAt": {
-    "repos": "2026-12-22",
-    "summaries": "2026-12-22",
-    "stats": "2026-12-26"
+    "repos": "2026-12-28",
+    "summaries": "2026-12-28",
+    "stats": "2026-12-27"
   }
 }

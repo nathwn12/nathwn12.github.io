@@ -2,12 +2,12 @@
   "schema": "nathwn12/ai-index/1",
   "owner": "nathwn12",
   "site": "https://nathwn12.github.io",
-  "publicRepos": 19,
-  "cards": 19,
+  "publicRepos": 20,
+  "cards": 20,
   "measuredAt": {
-    "repos": "2026-12-22",
-    "summaries": "2026-12-22",
-    "stats": "2026-12-26"
+    "repos": "2026-12-28",
+    "summaries": "2026-12-28",
+    "stats": "2026-12-27"
   },
   "repos": [
     {
@@ -24,6 +24,11 @@
       "name": "bytefry",
       "json": "ai/bytefry.json",
       "md": "ai/bytefry.md"
+    },
+    {
+      "name": "forgers",
+      "json": "ai/forgers.json",
+      "md": "ai/forgers.md"
     },
     {
       "name": "gladius",
@@ -61,14 +66,9 @@
       "md": "ai/oc-collections.md"
     },
     {
-      "name": "opencode3-wrapper",
-      "json": "ai/opencode3-wrapper.json",
-      "md": "ai/opencode3-wrapper.md"
-    },
-    {
-      "name": "pear-slowed-reverb",
-      "json": "ai/pear-slowed-reverb.json",
-      "md": "ai/pear-slowed-reverb.md"
+      "name": "opencode3-rust",
+      "json": "ai/opencode3-rust.json",
+      "md": "ai/opencode3-rust.md"
     },
     {
       "name": "potflix",
@@ -81,9 +81,14 @@
       "md": "ai/puppet.md"
     },
     {
-      "name": "slowburn",
-      "json": "ai/slowburn.json",
-      "md": "ai/slowburn.md"
+      "name": "resume-generator",
+      "json": "ai/resume-generator.json",
+      "md": "ai/resume-generator.md"
+    },
+    {
+      "name": "shimmering",
+      "json": "ai/shimmering.json",
+      "md": "ai/shimmering.md"
     },
     {
       "name": "spotify-playlist-to-youtube",

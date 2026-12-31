@@ -237,6 +237,9 @@ describe("the generator contract", () => {
     const stray = run(dir, generator, ["--check"]);
     expect(stray.status).toBe(1);
     expect(stray.stderr).toContain("stray card: ai/stray.md");
+    expect(run(dir, generator).status).toBe(0);
+    expect(existsSync(join(dir, "ai", "stray.md"))).toBe(false);
+    expect(run(dir, generator, ["--check"]).status).toBe(0);
   });
 
   test("the dist copy is committed bytes only, and stale dist files die", () => {
@@ -267,7 +270,7 @@ describe("commit scope", () => {
     const yaml = read(".github/workflows/ai-cards.yml");
     expect(yaml).toMatch(/cron:\s*'30 \*\/6 \* \* \*'/);
     expect(yaml).toContain("workflow_dispatch:");
-    expect(yaml).toContain("git add ai/*.json ai/*.md ai/llms.txt");
+    expect(yaml).toContain("git add -A -- ai");
     expect(yaml).toContain('git status --porcelain -- ai');
     expect(yaml).not.toMatch(/git add[\s\S]*src\//);
     expect(yaml).toContain("node scripts/gen-ai-cards.mjs --check");

@@ -2,8 +2,8 @@
   "schema": "nathwn12/ai-card/1",
   "project": "potflix",
   "url": "https://github.com/nathwn12/potflix",
-  "one_line": "Show what PotPlayer is playing on your Discord profile with matched artwork and episode details.",
-  "description": "Show what PotPlayer is playing on your Discord profile with matched artwork and episode details.",
+  "one_line": "Show what PotPlayer is playing on your Discord profile with matched artwork and episode details - Rust Windows tray app using Discord Rich Presence",
+  "description": "Show what PotPlayer is playing on your Discord profile with matched artwork and episode details - Rust Windows tray app using Discord Rich Presence",
   "language": "Rust",
   "isFork": false,
   "parent": null,
@@ -21,18 +21,18 @@
   "limits": [],
   "status": "active",
   "since": "2026-10-04",
-  "updated": "2026-12-20",
+  "updated": "2026-12-28",
   "draft": false,
   "stale": false,
   "vanished": false,
   "npm": null,
   "dates": {
     "createdAt": "2026-10-04",
-    "pushedAt": "2026-12-20"
+    "pushedAt": "2026-12-28"
   },
   "measuredAt": {
-    "repos": "2026-12-22",
-    "summaries": "2026-12-22",
-    "stats": "2026-12-26"
+    "repos": "2026-12-28",
+    "summaries": "2026-12-28",
+    "stats": "2026-12-27"
   }
 }

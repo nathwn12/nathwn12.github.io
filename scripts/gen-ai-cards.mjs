@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -249,6 +249,18 @@ function writeFiles(files) {
   return changed;
 }
 
+function pruneStrays(files) {
+  const expected = new Set([...files.keys()].map((name) => name.slice(3)));
+  const removed = [];
+  for (const name of readdirSync(paths.ai).sort()) {
+    if (!/\.(json|md)$/.test(name)) continue;
+    if (name === "llms.txt" || expected.has(name)) continue;
+    unlinkSync(resolve(paths.ai, name));
+    removed.push("ai/" + name);
+  }
+  return removed;
+}
+
 function checkFiles(files, record, llms) {
   const problems = [];
   if (llms !== null) {
@@ -299,11 +311,15 @@ function main() {
     return;
   }
   const changed = writeFiles(files);
+  const removed = pruneStrays(files);
+  const notes = [];
+  if (changed.length) notes.push(changed.length + " changed");
+  if (removed.length) notes.push(removed.length + " pruned");
   console.log(
     "generated " +
       files.size +
       " ai files from committed snapshots" +
-      (changed.length ? " (" + changed.length + " changed)" : "; all unchanged"),
+      (notes.length ? " (" + notes.join(", ") + ")" : "; all unchanged"),
   );
 }
 
