@@ -31,8 +31,8 @@
       "sourceDate": "2027-01-01",
       "period": "annual through 2027-01-01",
       "status": "fresh",
-      "value": 4558,
-      "rendered": "4,558"
+      "value": 4654,
+      "rendered": "4,654"
     },
     {
       "id": "github.contributions",
@@ -44,8 +44,8 @@
       "sourceDate": "2027-01-01",
       "period": "annual through 2027-01-01",
       "status": "fresh",
-      "value": 7922,
-      "rendered": "7,922"
+      "value": 7935,
+      "rendered": "7,935"
     },
     {
       "id": "github.pullRequests",
@@ -57,8 +57,8 @@
       "sourceDate": "2027-01-01",
       "period": "annual through 2027-01-01",
       "status": "fresh",
-      "value": 1072,
-      "rendered": "1,072"
+      "value": 1077,
+      "rendered": "1,077"
     },
     {
       "id": "npm.lifetime",
