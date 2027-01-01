@@ -23,6 +23,6 @@ MCP server for AI agents: headless browser automation (CDP) + Windows desktop au
 
 GitHub description: MCP server for AI agents: headless browser automation (CDP) + Windows desktop automation in one Rust binary — 11 tools, background-first, no pointer steal. Model Context Protocol server for computer use.
 
-npm: hand-mcp — 30-day 5485, all-time 8950 (snapshot 2026-12-30).
+npm: hand-mcp — 30-day 5181, all-time 9017 (snapshot 2026-12-31).
 
-Measured: repos 2026-12-28 · summaries 2026-12-28 · stats 2026-12-30. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-28 · summaries 2026-12-28 · stats 2026-12-31. Schema nathwn12/ai-card/1.

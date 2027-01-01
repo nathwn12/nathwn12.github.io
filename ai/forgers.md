@@ -25,4 +25,4 @@ GitHub description: Three model-agnostic read/write CLI wrappers (Python, Go, Ru
 
 npm: no published package in the committed snapshot.
 
-Measured: repos 2026-12-28 · summaries 2026-12-28 · stats 2026-12-30. Schema nathwn12/ai-card/1.
+Measured: repos 2026-12-28 · summaries 2026-12-28 · stats 2026-12-31. Schema nathwn12/ai-card/1.
